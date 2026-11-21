@@ -15,25 +15,7 @@ import {
 import { computed } from "vue";
 import z from "zod";
 
-import {
-  IconChevronDown,
-  IconClose,
-  IconFormatH1,
-  IconFormatH2,
-  IconFormatH3,
-  IconFormatH4,
-  IconFormatH5,
-  IconFormatH6,
-  IconFormatBold,
-  IconFormatItalic,
-  IconFormatUnderlined,
-  IconFormatListBulleted,
-  IconFormatListNumbered,
-  IconFormatLink,
-  IconFormatImage,
-  IconFormatTable,
-  IconFormatAttachPatternOxs,
-} from "~/assets/icons/";
+import { useI18n } from "~/composables/";
 
 const props = defineProps<{
   currentSelection?: string;
@@ -56,30 +38,42 @@ const emit = defineEmits<{
 }>();
 
 const confirm = useConfirm();
+const { fluent } = useI18n();
 
 const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelection));
+
+const linkSchema = computed(() =>
+  z.object({
+    url: z.url(fluent.$t("pdf-export-format-link-url-invalid")),
+    displayText: z.string().optional(),
+  }),
+);
+
+const imageSchema = computed(() =>
+  z.object({
+    fileName: z.string(fluent.$t("pdf-export-format-image-file-invalid")),
+    alt: z.string().optional(),
+  }),
+);
+
+const headerItems = computed(() =>
+  [1, 2, 3, 4, 5, 6].map((level) => ({
+    icon: "format-h" + level,
+    label: fluent.$t("pdf-export-format-heading-n", { level }),
+    onSelect: () => emit("toggle-heading", level),
+  })),
+);
+
+async function attachPatternOxs() {
+  const accepted = await confirm.open(fluent.$ta("pdf-export-format-attach-pattern-oxs-confirmation")).result;
+  if (accepted) emit("attach-pattern-oxs");
+}
 </script>
 
 <template>
   <div :class="$style.root">
-    <DropdownMenu
-      :items="
-        [IconFormatH1, IconFormatH2, IconFormatH3, IconFormatH4, IconFormatH5, IconFormatH6].map((icon, index) => {
-          const level = index + 1;
-          return {
-            icon,
-            label: $t('pdf-export-format-heading-n', { level }),
-            onSelect: () => emit('toggle-heading', level),
-          };
-        })
-      "
-    >
-      <Button
-        variant="ghost"
-        color="neutral"
-        :trailing-icon="IconChevronDown"
-        :label="$t('pdf-export-format-heading')"
-      />
+    <DropdownMenu :items="headerItems">
+      <Button variant="ghost" color="neutral" trailing-icon="chevron-down" :label="$t('pdf-export-format-heading')" />
     </DropdownMenu>
 
     <Separator orientation="vertical" />
@@ -87,21 +81,21 @@ const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelec
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatBold"
+      icon="format-bold"
       :tooltip="$t('pdf-export-format-bold')"
       @click="emit('toggle-bold-text')"
     />
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatItalic"
+      icon="format-italic"
       :tooltip="$t('pdf-export-format-italic')"
       @click="emit('toggle-italic-text')"
     />
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatUnderlined"
+      icon="format-underlined"
       :tooltip="$t('pdf-export-format-underlined')"
       @click="emit('toggle-underlined-text')"
     />
@@ -111,14 +105,14 @@ const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelec
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatListBulleted"
+      icon="format-list-bulleted"
       :tooltip="$t('pdf-export-format-bulleted-list')"
       @click="emit('toggle-bulleted-list')"
     />
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatListNumbered"
+      icon="format-list-numbered"
       :tooltip="$t('pdf-export-format-numbered-list')"
       @click="emit('toggle-numbered-list')"
     />
@@ -130,19 +124,14 @@ const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelec
         <ButtonIcon
           color="neutral"
           :variant="open ? 'soft' : 'ghost'"
-          :icon="open ? IconClose : IconFormatLink"
+          :icon="open ? 'close' : 'format-link'"
           :tooltip="$t('pdf-export-format-link')"
         />
       </template>
 
       <template #content="{ close }">
         <Form
-          :schema="
-            z.object({
-              url: z.url($t('pdf-export-format-link-url-invalid')),
-              displayText: z.string().optional(),
-            })
-          "
+          :schema="linkSchema"
           :class="$style.form"
           @submit="
             ({ url, displayText }) => {
@@ -177,19 +166,14 @@ const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelec
         <ButtonIcon
           color="neutral"
           :variant="open ? 'soft' : 'ghost'"
-          :icon="open ? IconClose : IconFormatImage"
+          :icon="open ? 'close' : 'format-image'"
           :tooltip="$t('pdf-export-format-image')"
         />
       </template>
 
       <template #content="{ close }">
         <Form
-          :schema="
-            z.object({
-              fileName: z.string($t('pdf-export-format-image-file-invalid')),
-              alt: z.string().optional(),
-            })
-          "
+          :schema="imageSchema"
           :class="$style.form"
           @submit="
             ({ fileName, alt }) => {
@@ -219,21 +203,16 @@ const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelec
       </template>
     </Popover>
 
-    <ButtonIcon variant="ghost" color="neutral" :icon="IconFormatTable" :tooltip="$t('pdf-export-format-table')" />
+    <ButtonIcon variant="ghost" color="neutral" icon="format-table" :tooltip="$t('pdf-export-format-table')" />
 
     <Separator orientation="vertical" />
 
     <ButtonIcon
       variant="ghost"
       color="neutral"
-      :icon="IconFormatAttachPatternOxs"
+      icon="format-attach-pattern-oxs"
       :tooltip="$t('pdf-export-format-attach-pattern-oxs')"
-      @click="
-        async () => {
-          const accepted = await confirm.open($ta('pdf-export-format-attach-pattern-oxs-confirmation')).result;
-          if (accepted) emit('attach-pattern-oxs');
-        }
-      "
+      @click="attachPatternOxs"
     />
   </div>
 </template>

@@ -2,10 +2,8 @@
 import { Select } from "reka-ui/namespaced";
 import { computed, toRef } from "vue";
 
-import { useComponentIcons } from "../../composables/useComponentIcons.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import { usePortal } from "../../composables/usePortal.ts";
-import type { IconValue } from "../../types/icons.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface SelectItemObject {
@@ -18,7 +16,7 @@ export interface SelectItemObject {
   value?: string | number;
 
   /** An icon to display before the label. */
-  icon?: IconValue;
+  icon?: string;
 
   /** Whether the item is disabled. */
   disabled?: boolean;
@@ -68,7 +66,6 @@ const props = withDefaults(defineProps<SelectProps<T>>(), {
   portal: true,
 });
 
-const { icons } = useComponentIcons();
 const locale = useLocale();
 
 const portalProps = usePortal(toRef(() => props.portal));
@@ -113,11 +110,11 @@ function normalizeItem(item: SelectItem): SelectItemObject {
       <Select.Icon as-child>
         <Icon
           v-if="loading"
-          :name="icons.loading"
+          name="loader-circle"
           data-slot="trailing-icon"
           :class="[$style.trailingIcon, $style.loading]"
         />
-        <Icon v-else :name="icons.chevronDown" data-slot="trailing-icon" :class="$style.trailingIcon" />
+        <Icon v-else name="chevron-down" data-slot="trailing-icon" :class="$style.trailingIcon" />
       </Select.Icon>
     </Select.Trigger>
 
@@ -164,7 +161,7 @@ function normalizeItem(item: SelectItem): SelectItemObject {
                     {{ item.label }}
                   </Select.ItemText>
                   <Select.ItemIndicator as-child>
-                    <Icon :name="icons.check" data-slot="item-indicator" :class="$style.itemIndicator" />
+                    <Icon name="check" data-slot="item-indicator" :class="$style.itemIndicator" />
                   </Select.ItemIndicator>
                 </Select.Item>
               </template>
