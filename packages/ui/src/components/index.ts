@@ -29,6 +29,7 @@ export { default as InputDimensions, type InputDimensionsProps } from "./InputDi
 export { default as InputFile, type InputFileProps } from "./InputFile/InputFile.vue";
 export { default as InputNumber, type InputNumberProps } from "./InputNumber/InputNumber.vue";
 export { default as InputNumberSlider, type InputNumberSliderProps } from "./InputNumberSlider/InputNumberSlider.vue";
+export { default as InputTags } from "./InputTags/InputTags.vue";
 export {
   default as Listbox,
   type ListboxProps,

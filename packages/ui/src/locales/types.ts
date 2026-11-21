@@ -27,6 +27,9 @@ export type Messages = {
     increment: string;
     decrement: string;
   };
+  inputTags: {
+    deleteItem: string;
+  };
   listbox: {
     search: string;
     empty: string;

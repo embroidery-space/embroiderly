@@ -24,6 +24,9 @@ export default Object.freeze<Locale>({
       increment: "Increment",
       decrement: "Decrement",
     },
+    inputTags: {
+      deleteItem: "Delete item",
+    },
     listbox: {
       search: "Search…",
       empty: "No items",

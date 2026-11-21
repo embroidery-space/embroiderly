@@ -24,6 +24,9 @@ export default Object.freeze<Locale>({
       increment: "Збільшити",
       decrement: "Зменшити",
     },
+    inputTags: {
+      deleteItem: "Видалити елемент",
+    },
     listbox: {
       search: "Пошук…",
       empty: "Немає елементів",
