@@ -1,4 +1,4 @@
-import type { Locale } from "../types/locale.ts";
+import type { Locale } from "./types.ts";
 
 export default Object.freeze<Locale>({
   name: "Українська",
