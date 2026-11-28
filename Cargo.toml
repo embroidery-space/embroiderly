@@ -66,28 +66,19 @@ cargo = { level = "allow", priority = -1 }
 redundant_feature_names = "deny"
 wildcard_dependencies = "deny"
 
-[patch.crates-io]
-tauri = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef" }
-tauri-plugin = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef" }
-
 [workspace.dependencies]
 # Tauri
-tauri = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef", default-features = false, features = [
-  "compression",
-  "config-json5",
-] }
-tauri-build = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef", default-features = false, features = [
-  "config-json5",
-] }
-tauri-runtime-wry = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef", default-features = false }
-tauri-runtime-cef = { git = "https://github.com/tauri-apps/tauri", branch = "feat/cef", default-features = false }
+tauri = { version = "3.0.0-alpha.6", default-features = false, features = ["compression", "config-json5"] }
+tauri-build = { version = "3.0.0-alpha.4", default-features = false, features = ["config-json5"] }
+tauri-runtime-wry = { version = "3.0.0-alpha.6", default-features = false }
+tauri-runtime-cef = { version = "3.0.0-alpha.7", default-features = false }
 ## Official Tauri plugins
-tauri-plugin-fs = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "feat/cef" }
-tauri-plugin-opener = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "feat/cef" }
-tauri-plugin-process = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "feat/cef" }
-tauri-plugin-updater = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "feat/cef" }
+tauri-plugin-fs = "3.0.0-alpha.3"
+tauri-plugin-opener = "3.0.0-alpha.3"
+tauri-plugin-process = "3.0.0-alpha.3"
+tauri-plugin-updater = "3.0.0-alpha.3"
 ## Third-party Tauri plugins
-tauri-plugin-prevent-default = "5.0.2"
+# tauri-plugin-prevent-default = "6.0.1" # Return back once Tauri v3 is stable and the plugin uses it.
 
 # Embroiderly Core
 embroiderly_editor = { path = "crates/embroiderly-editor" }
