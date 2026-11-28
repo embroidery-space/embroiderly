@@ -1152,8 +1152,7 @@ async fn auto_save_tick(persistence: Rc<PersistenceManager>, callback: js_sys::F
     cell
       .borrow()
       .as_ref()
-      .map(embroiderly_editor::Editor::project_ids)
-      .unwrap_or_default()
+      .map_or_default(embroiderly_editor::Editor::project_ids)
   });
   if project_ids.is_empty() {
     tracing::debug!("No patterns to save");

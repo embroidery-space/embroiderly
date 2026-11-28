@@ -232,8 +232,7 @@ impl PersistenceManager {
 
         let data = existing
           .and_then(|v| ProjectEntry::try_from(v).ok())
-          .map(|e| e.data)
-          .unwrap_or_default();
+          .map_or_default(|e| e.data);
 
         store
           .put(&JsValue::from(ProjectEntry {
