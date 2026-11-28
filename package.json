@@ -29,7 +29,7 @@
     "test:unit": "pnpm -r test:unit"
   },
   "devDependencies": {
-    "@tauri-apps/cli-cef": "catalog:",
+    "@tauri-apps/cli": "catalog:",
     "@vitest/eslint-plugin": "catalog:",
     "@vue/eslint-config-prettier": "catalog:",
     "@vue/eslint-config-typescript": "catalog:",

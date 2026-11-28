@@ -40,14 +40,14 @@ fn setup_app<R: tauri::Runtime>(mut builder: tauri::Builder<R>) -> tauri::App<R>
     Ok(())
   });
 
-  {
-    use tauri_plugin_prevent_default::Flags;
-    builder = builder.plugin(
-      tauri_plugin_prevent_default::Builder::new()
-        .with_flags(Flags::all().difference(Flags::DEV_TOOLS | Flags::RELOAD))
-        .build(),
-    );
-  }
+  // {
+  //   use tauri_plugin_prevent_default::Flags;
+  //   builder = builder.plugin(
+  //     tauri_plugin_prevent_default::Builder::new()
+  //       .with_flags(Flags::all().difference(Flags::DEV_TOOLS | Flags::RELOAD))
+  //       .build(),
+  //   );
+  // }
 
   builder = builder
     .plugin(tauri_plugin_fs::init())

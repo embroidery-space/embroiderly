@@ -7,8 +7,6 @@ import TreeStates from "./stories/TreeStates.vue";
 import Tree from "./Tree.vue";
 import type { TreeItem } from "./Tree.vue";
 
-const sizes = ["sm", "md", "lg"] as const;
-
 const items: TreeItem[] = [
   {
     label: "My Layers",
@@ -70,9 +68,6 @@ const meta = {
   title: "Data/Tree",
   // @ts-expect-error `Tree` is a generic component.
   component: Tree,
-  argTypes: {
-    size: { control: "select", options: sizes },
-  },
 } satisfies Meta<typeof Tree>;
 
 export default meta;
@@ -97,6 +92,23 @@ export const Nested: Story = {
     setup: () => ({ nestedItems }),
     template: `<TreeDemo :items="nestedItems" />`,
   }),
+};
+
+export const EmptyNested: Story = {
+  args: {
+    items: [
+      { label: "Item 1", nested: false },
+      { label: "Item 2", nested: true },
+    ],
+  },
+  tags: ["!autodocs", "!snapshot"],
+  async play({ canvas }) {
+    const item1 = canvas.getByRole("treeitem", { name: "Item 1" });
+    await expect(item1.querySelector("button")).toBeNull();
+
+    const item2 = canvas.getByRole("treeitem", { name: "Item 2" });
+    await expect(item2.querySelector("button")).not.toBeNull();
+  },
 };
 
 export const Sizes: Story = {

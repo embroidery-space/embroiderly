@@ -11,13 +11,13 @@ catalogMode: strict
 cleanupUnusedCatalogs: true
 catalog:
   # Tauri
-  "@tauri-apps/api": 2.12.4
-  "@tauri-apps/cli-cef": 3.0.0-alpha.27
+  "@tauri-apps/api": next
+  "@tauri-apps/cli": next
   ## Official Tauri plugins
-  "@tauri-apps/plugin-fs": 2.7.1
-  "@tauri-apps/plugin-opener": 2.7.2
-  "@tauri-apps/plugin-process": 2.4.0
-  "@tauri-apps/plugin-updater": 2.14.1
+  "@tauri-apps/plugin-fs": next
+  "@tauri-apps/plugin-opener": next
+  "@tauri-apps/plugin-process": next
+  "@tauri-apps/plugin-updater": next
 
   # Vue
   "@tanstack/vue-hotkeys": 0.13.0
@@ -41,13 +41,6 @@ catalog:
   "@lezer/highlight": 1.2.5
   "@uiw/codemirror-themes": 4.25.12
   "codemirror-lang-typst": 0.6.0
-
-  # Icons
-  "@iconify/vue": 5.0.5
-  "@iconify-json/lucide": 1.2.151
-  "@iconify-json/material-symbols": 1.2.97
-  "@iconify-json/mdi": 1.2.3
-  "unplugin-icons": 24.0.0
 
   # Localization
   "@fluent/bundle": 0.19.1
