@@ -159,6 +159,28 @@ export function insertImage(view: EditorView, fileName: string, alt?: string) {
   view.focus();
 }
 
+export function insertTable(view: EditorView, columns: string[], rows: number) {
+  const headerCells = columns.map((column) => `[*${column}*]`).join(", ");
+  const emptyRow = `  ${columns.map(() => "[]").join(", ")},\n`;
+
+  const start = `#table(\n  columns: ${columns.length},\n  table.header(${headerCells}),\n`;
+  const insert = start + emptyRow.repeat(rows) + ")";
+
+  // Puts the cursors in the first empty cell.
+  const cursorOffset = rows > 0 ? start.length + "  [".length : insert.length;
+
+  const transaction = view.state.changeByRange((range) => {
+    const { from, to } = range;
+    return {
+      changes: [{ from, to, insert }],
+      range: EditorSelection.cursor(from + cursorOffset),
+    };
+  });
+
+  view.dispatch(transaction);
+  view.focus();
+}
+
 export function attachPatternOxs(view: EditorView) {
   const transaction = view.state.changeByRange((range) => {
     const { from, to } = range;

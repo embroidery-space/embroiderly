@@ -1,23 +1,15 @@
 <script setup lang="ts">
-import {
-  Button,
-  ButtonIcon,
-  DropdownMenu,
-  Form,
-  FormField,
-  Input,
-  Popover,
-  Select,
-  Separator,
-  useConfirm,
-} from "@embroiderly/ui";
+import { Button, ButtonIcon, DropdownMenu, Popover, Separator, useConfirm } from "@embroiderly/ui";
 
 import { computed } from "vue";
-import z from "zod";
 
 import { useI18n } from "~/composables/";
 
-const props = defineProps<{
+import TypstImageForm from "./TypstImageForm.vue";
+import TypstLinkForm from "./TypstLinkForm.vue";
+import TypstTableForm from "./TypstTableForm.vue";
+
+defineProps<{
   currentSelection?: string;
   images?: string[];
 }>();
@@ -33,28 +25,13 @@ const emit = defineEmits<{
 
   "insert-link": [url: string, displayText?: string];
   "insert-image": [fileName: string, alt?: string];
+  "insert-table": [columns: string[], rows: number];
 
   "attach-pattern-oxs": [];
 }>();
 
 const confirm = useConfirm();
 const { fluent } = useI18n();
-
-const currentSelectionIsURL = computed(() => z.url().validate(props.currentSelection));
-
-const linkSchema = computed(() =>
-  z.object({
-    url: z.url(fluent.$t("pdf-export-format-link-url-invalid")),
-    displayText: z.string().optional(),
-  }),
-);
-
-const imageSchema = computed(() =>
-  z.object({
-    fileName: z.string(fluent.$t("pdf-export-format-image-file-invalid")),
-    alt: z.string().optional(),
-  }),
-);
 
 const headerItems = computed(() =>
   [1, 2, 3, 4, 5, 6].map((level) => ({
@@ -130,34 +107,15 @@ async function attachPatternOxs() {
       </template>
 
       <template #content="{ close }">
-        <Form
-          :schema="linkSchema"
-          :class="$style.form"
+        <TypstLinkForm
+          :current-selection="currentSelection"
           @submit="
-            ({ url, displayText }) => {
+            (url, displayText) => {
               emit('insert-link', url, displayText);
               close();
             }
           "
-        >
-          <FormField name="url" :label="$t('pdf-export-format-link-url')">
-            <Input :default-value="currentSelectionIsURL ? currentSelection : undefined" />
-          </FormField>
-
-          <FormField name="displayText" :label="$t('pdf-export-format-link-display-text')">
-            <Input :default-value="currentSelectionIsURL ? undefined : currentSelection" />
-          </FormField>
-
-          <div :class="$style.formFooter">
-            <Button type="submit" :label="$t('pdf-export-format-insert')" />
-            <Button
-              variant="link"
-              href="https://typst.app/docs/reference/model/link/"
-              target="_blank"
-              :label="$t('pdf-export-format-learn-more')"
-            />
-          </div>
-        </Form>
+        />
       </template>
     </Popover>
 
@@ -172,38 +130,39 @@ async function attachPatternOxs() {
       </template>
 
       <template #content="{ close }">
-        <Form
-          :schema="imageSchema"
-          :class="$style.form"
+        <TypstImageForm
+          :images="images"
           @submit="
-            ({ fileName, alt }) => {
+            (fileName, alt) => {
               emit('insert-image', fileName, alt);
               close();
             }
           "
-        >
-          <FormField name="fileName" v-bind="$ta('pdf-export-format-image-file')">
-            <Select :items="images" />
-          </FormField>
-
-          <FormField name="alt" :label="$t('pdf-export-format-image-alt')">
-            <Input />
-          </FormField>
-
-          <div :class="$style.formFooter">
-            <Button type="submit" :label="$t('pdf-export-format-insert')" />
-            <Button
-              variant="link"
-              href="https://typst.app/docs/reference/visualize/image/"
-              target="blank"
-              :label="$t('pdf-export-format-learn-more')"
-            />
-          </div>
-        </Form>
+        />
       </template>
     </Popover>
 
-    <ButtonIcon variant="ghost" color="neutral" icon="format-table" :tooltip="$t('pdf-export-format-table')" />
+    <Popover pinned>
+      <template #default="{ open }">
+        <ButtonIcon
+          color="neutral"
+          :variant="open ? 'soft' : 'ghost'"
+          :icon="open ? 'close' : 'format-table'"
+          :tooltip="$t('pdf-export-format-table')"
+        />
+      </template>
+
+      <template #content="{ close }">
+        <TypstTableForm
+          @submit="
+            (columns, rows) => {
+              emit('insert-table', columns, rows);
+              close();
+            }
+          "
+        />
+      </template>
+    </Popover>
 
     <Separator orientation="vertical" />
 
@@ -224,22 +183,5 @@ async function attachPatternOxs() {
 
   height: 100%;
   min-height: 0;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  align-items: start;
-
-  width: var(--container-xs);
-
-  padding: calc(var(--spacing) * 2);
-}
-
-.form-footer {
-  display: flex;
-  gap: calc(var(--spacing) * 2);
-  align-items: center;
 }
 </style>

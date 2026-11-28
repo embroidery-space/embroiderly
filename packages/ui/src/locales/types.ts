@@ -41,7 +41,9 @@ export type Messages = {
     nextPage: string;
   };
   select: {
-    empty: string;
+    search: string;
+    noData: string;
+    noMatches: string;
   };
   slider: {
     thumb: string;

@@ -1,18 +1,32 @@
 <script setup lang="ts">
+import type { TagsInputRootProps } from "reka-ui";
 import { TagsInput } from "reka-ui/namespaced";
 
 import { Button } from "..";
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import Input from "../Input/Input.vue";
 
+export type InputTagsProps = Omit<TagsInputRootProps, "modelValue">;
+
 const modelValue = defineModel<string[] | null>();
+const props = defineProps<InputTagsProps>();
 
 const locale = useLocale();
+
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 </script>
 
 <template>
-  <TagsInput.Root v-model="modelValue" data-slot="root" :class="$style.root">
-    <TagsInput.Input :as="Input" data-slot="input" />
+  <TagsInput.Root
+    v-model="modelValue"
+    v-bind="{ ...props, id, disabled }"
+    data-slot="root"
+    :class="$style.root"
+    @update:model-value="validateField('change')"
+    @focusout="validateField('blur')"
+  >
+    <TagsInput.Input :as="Input" v-bind="ariaAttrs" data-slot="input" />
 
     <TagsInput.Item v-for="item in modelValue" :key="item" :value="item" data-slot="item" :class="[$style.item]">
       <TagsInput.ItemText data-slot="item-text" />

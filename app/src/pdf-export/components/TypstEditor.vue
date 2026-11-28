@@ -14,6 +14,7 @@ import {
   toggleList,
   insertLink,
   insertImage,
+  insertTable,
   attachPatternOxs,
 } from "../lib/codemirror/";
 import type { TypstEditorSettings } from "../lib/codemirror/";
@@ -118,6 +119,10 @@ defineExpose({
   insertImage(fileName: string, alt?: string) {
     if (!editor.value) return;
     insertImage(editor.value, fileName, alt);
+  },
+  insertTable(columns: string[], rows: number) {
+    if (!editor.value) return;
+    insertTable(editor.value, columns, rows);
   },
 
   attachPatternOxs() {

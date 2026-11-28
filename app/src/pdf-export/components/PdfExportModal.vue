@@ -356,6 +356,7 @@ onUnmounted(() => service.destroy());
           @toggle-numbered-list="typstEditor?.toggleNumberedList"
           @insert-link="typstEditor?.insertLink"
           @insert-image="typstEditor?.insertImage"
+          @insert-table="typstEditor?.insertTable"
           @attach-pattern-oxs="typstEditor?.attachPatternOxs"
         />
 

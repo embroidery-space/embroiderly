@@ -1,10 +1,15 @@
 <script setup lang="ts" generic="T extends SelectItem">
-import { Select } from "reka-ui/namespaced";
-import { computed, toRef } from "vue";
+import defu from "defu";
+import { useFilter } from "reka-ui";
+import { Combobox } from "reka-ui/namespaced";
+import { computed, ref, toRef } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import { usePortal } from "../../composables/usePortal.ts";
 import Icon from "../Icon/Icon.vue";
+import Input from "../Input/Input.vue";
+import type { InputProps } from "../Input/Input.vue";
 
 export interface SelectItemObject {
   /** The type of the item. */
@@ -33,6 +38,13 @@ export interface SelectProps<T extends SelectItem = SelectItem> {
 
   /** The placeholder text when no value is selected. */
   placeholder?: string;
+
+  /**
+   * Whether to show a search input in the dropdown.
+   * Pass an object with `placeholder` to customize the search input placeholder.
+   * @default false
+   */
+  searchInput?: boolean | InputProps;
 
   /**
    * The style variant of the select.
@@ -66,9 +78,18 @@ const props = withDefaults(defineProps<SelectProps<T>>(), {
   portal: true,
 });
 
+const { contains } = useFilter({ sensitivity: "base" });
 const locale = useLocale();
 
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
+
 const portalProps = usePortal(toRef(() => props.portal));
+const searchInputProps = toRef(
+  () => defu(props.searchInput, { placeholder: locale.value.messages.select.search }) as InputProps,
+);
+
+const open = ref(props.defaultOpen ?? false);
+const searchValue = ref("");
 
 const normalizedGroups = computed<SelectItemObject[][]>(() => {
   if (!props.items?.length) return [];
@@ -76,6 +97,18 @@ const normalizedGroups = computed<SelectItemObject[][]>(() => {
     return (props.items as SelectItem[][]).map((group) => group.map((item) => normalizeItem(item)));
   }
   return [(props.items as SelectItem[]).map((item) => normalizeItem(item))];
+});
+
+const filteredGroups = computed<SelectItemObject[][]>(() => {
+  if (!props.searchInput || !searchValue.value) return normalizedGroups.value;
+  return normalizedGroups.value
+    .map((group) =>
+      group.filter((item) => {
+        if (item.type === "separator" || item.type === "label") return false;
+        return contains(item.label ?? "", searchValue.value);
+      }),
+    )
+    .filter((group) => group.length > 0);
 });
 
 const displayValue = computed(() => {
@@ -93,21 +126,40 @@ function normalizeItem(item: SelectItem): SelectItemObject {
 </script>
 
 <template>
-  <Select.Root v-model="modelValue" :default-open="defaultOpen" :disabled="disabled">
-    <Select.Trigger
-      v-bind="$attrs"
-      :disabled="disabled"
-      data-slot="base"
-      :class="[$style.base, $style[`variant-${variant}`], disabled && $style.disabled]"
-    >
-      <Select.Value
-        :data-slot="displayValue ? 'value' : 'placeholder'"
-        :class="displayValue ? $style.value : $style.placeholder"
+  <Combobox.Root
+    v-model="modelValue"
+    :open="open"
+    :disabled="disabled"
+    :ignore-filter="!searchInput"
+    :reset-search-term-on-blur="false"
+    data-slot="root"
+    :class="[$style.root, $style[`variant-${variant}`], disabled && $style.disabled]"
+    @update:model-value="validateField('change')"
+    @update:open="
+      (value) => {
+        open = value;
+        if (!value) {
+          searchValue = '';
+          validateField('blur');
+        }
+      }
+    "
+  >
+    <Combobox.Anchor as-child>
+      <Combobox.Trigger
+        :id="id"
+        v-bind="{ ...$attrs, ...ariaAttrs }"
+        :disabled="disabled"
+        data-slot="base"
+        :class="$style.base"
       >
-        {{ displayValue ?? placeholder }}
-      </Select.Value>
+        <span v-if="displayValue" data-slot="value" :class="$style.value">
+          {{ displayValue }}
+        </span>
+        <span v-else data-slot="placeholder" :class="$style.placeholder">
+          {{ placeholder }}
+        </span>
 
-      <Select.Icon as-child>
         <Icon
           v-if="loading"
           name="loader-circle"
@@ -115,71 +167,75 @@ function normalizeItem(item: SelectItem): SelectItemObject {
           :class="[$style.trailingIcon, $style.loading]"
         />
         <Icon v-else name="chevron-down" data-slot="trailing-icon" :class="$style.trailingIcon" />
-      </Select.Icon>
-    </Select.Trigger>
+      </Combobox.Trigger>
+    </Combobox.Anchor>
 
-    <Select.Portal v-bind="portalProps">
-      <Select.Content
+    <Combobox.Portal v-bind="portalProps">
+      <Combobox.Content
         position="popper"
         :side-offset="4"
         :collision-padding="4"
         data-slot="content"
         :class="$style.content"
       >
-        <Select.Viewport data-slot="viewport" :class="$style.viewport">
-          <template v-if="normalizedGroups.length">
-            <Select.Group
-              v-for="(group, groupIndex) in normalizedGroups"
-              :key="`group-${groupIndex}`"
-              data-slot="group"
-            >
-              <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
-                <Select.Separator
-                  v-if="item.type === 'separator'"
-                  data-slot="separator"
-                  :class="[$style.separator, item.class]"
+        <Combobox.Input v-if="!!searchInput" v-model="searchValue" as-child>
+          <Input v-bind="searchInputProps" autofocus autocomplete="off" data-slot="input" />
+        </Combobox.Input>
+
+        <Combobox.Viewport data-slot="viewport" :class="$style.viewport">
+          <Combobox.Empty data-slot="empty" :class="$style.empty">
+            {{ searchValue ? locale.messages.select.noMatches : locale.messages.select.noData }}
+          </Combobox.Empty>
+
+          <Combobox.Group v-for="(group, groupIndex) in filteredGroups" :key="`group-${groupIndex}`" data-slot="group">
+            <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
+              <Combobox.Separator
+                v-if="item.type === 'separator'"
+                data-slot="separator"
+                :class="[$style.separator, item.class]"
+              />
+
+              <Combobox.Label v-else-if="item.type === 'label'" data-slot="label" :class="[$style.label, item.class]">
+                {{ item.label }}
+              </Combobox.Label>
+
+              <Combobox.Item
+                v-else
+                :value="item.value!"
+                :disabled="item.disabled"
+                data-slot="item"
+                :class="[$style.item, item.class]"
+              >
+                <Icon
+                  v-if="item.icon"
+                  :name="item.icon"
+                  data-slot="item-leading-icon"
+                  :class="$style.itemLeadingIcon"
                 />
-
-                <Select.Label v-else-if="item.type === 'label'" data-slot="label" :class="[$style.label, item.class]">
+                <span data-slot="item-label" :class="$style.itemLabel">
                   {{ item.label }}
-                </Select.Label>
-
-                <Select.Item
-                  v-else
-                  :value="item.value!"
-                  :disabled="item.disabled"
-                  data-slot="item"
-                  :class="[$style.item, item.class]"
-                >
-                  <Icon
-                    v-if="item.icon"
-                    :name="item.icon"
-                    data-slot="item-leading-icon"
-                    :class="$style.itemLeadingIcon"
-                  />
-                  <Select.ItemText data-slot="item-label" :class="$style.itemLabel">
-                    {{ item.label }}
-                  </Select.ItemText>
-                  <Select.ItemIndicator as-child>
-                    <Icon name="check" data-slot="item-indicator" :class="$style.itemIndicator" />
-                  </Select.ItemIndicator>
-                </Select.Item>
-              </template>
-            </Select.Group>
-          </template>
-          <p v-else data-slot="empty" :class="$style.empty">
-            {{ locale.messages.select.empty }}
-          </p>
-        </Select.Viewport>
-      </Select.Content>
-    </Select.Portal>
-  </Select.Root>
+                </span>
+                <Combobox.ItemIndicator>
+                  <Icon name="check" data-slot="item-indicator" :class="$style.itemIndicator" />
+                </Combobox.ItemIndicator>
+              </Combobox.Item>
+            </template>
+          </Combobox.Group>
+        </Combobox.Viewport>
+      </Combobox.Content>
+    </Combobox.Portal>
+  </Combobox.Root>
 </template>
 
 <style module>
-.base {
+.root {
   position: relative;
 
+  display: inline-flex;
+  align-items: center;
+}
+
+.base {
   display: inline-flex;
 
   gap: calc(var(--spacing) * 1.5);
@@ -215,20 +271,25 @@ function normalizeItem(item: SelectItem): SelectItemObject {
     opacity: 75%;
   }
 
-  &.variant-subtle {
+  .variant-subtle > & {
     background-color: var(--background-color-elevated);
     box-shadow: inset 0 0 0 1px var(--border-color-accented);
   }
 
-  &.variant-outline {
+  .variant-outline > & {
     background-color: var(--background-color-default);
     box-shadow: inset 0 0 0 1px var(--border-color-accented);
   }
 
-  &.disabled {
+  .disabled > & {
     cursor: not-allowed;
 
     opacity: 75%;
+  }
+
+  .variant-subtle > &[aria-invalid="true"],
+  .variant-outline > &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--color-error);
   }
 }
 
@@ -263,14 +324,14 @@ function normalizeItem(item: SelectItem): SelectItemObject {
 .content {
   pointer-events: auto;
 
-  transform-origin: var(--reka-select-content-transform-origin);
+  transform-origin: var(--reka-combobox-content-transform-origin);
 
   overflow: hidden;
   display: flex;
   flex-direction: column;
 
-  min-width: var(--reka-select-trigger-width);
-  max-height: var(--reka-select-content-available-height);
+  min-width: var(--reka-combobox-trigger-width);
+  max-height: var(--reka-combobox-content-available-height);
   border-radius: var(--radius-md);
 
   background-color: var(--background-color-default);
@@ -288,6 +349,19 @@ function normalizeItem(item: SelectItem): SelectItemObject {
 
   &[data-state="open"] {
     animation: global(scale-in) 100ms ease-out;
+  }
+
+  & > [data-slot="root"] {
+    width: 100%;
+
+    padding-block: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 2.5);
+    border-bottom: 1px solid var(--border-color-default);
+
+    font-size: var(--text-sm);
+
+    background-color: var(--background-color-default);
+    outline-style: none;
   }
 }
 

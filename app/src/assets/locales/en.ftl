@@ -599,10 +599,15 @@ pdf-export-format-image = Insert image
 pdf-export-format-image-file =
   .label = File
   .description = Upload your images in the Assets panel
-pdf-export-format-image-alt = Alternative description of the image
 pdf-export-format-image-file-invalid = Select the image
+pdf-export-format-image-alt = Alternative description of the image
 
 pdf-export-format-table = Insert table
+pdf-export-format-table-columns =
+  .label = Columns
+  .description = Type the column title and press Enter to add it.
+pdf-export-format-table-columns-invalid = Specify at least one column.
+pdf-export-format-table-rows = Number of rows
 
 pdf-export-format-attach-pattern-oxs = Attach pattern in the OXS format
 pdf-export-format-attach-pattern-oxs-confirmation =

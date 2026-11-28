@@ -4,6 +4,7 @@ import type { AcceptableValue, ListboxRootProps } from "reka-ui";
 import { Listbox } from "reka-ui/namespaced";
 import { computed } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import Icon from "../Icon/Icon.vue";
 import Input from "../Input/Input.vue";
@@ -70,6 +71,8 @@ defineSlots<ListboxSlots>();
 
 const locale = useLocale();
 
+const { disabled, labelId, ariaAttrs, validateField } = useFormField(props, { bind: false });
+
 const filterInputProps = computed<InputProps>(() =>
   defu(typeof props.filterInput === "object" ? props.filterInput : {}, {
     placeholder: locale.value.messages.listbox.search,
@@ -111,7 +114,8 @@ function compareValues(a: any, b: any): boolean {
 <template>
   <Listbox.Root
     v-model="modelValue as AcceptableValue | undefined"
-    v-bind="$attrs"
+    v-bind="{ ...$attrs, ...ariaAttrs }"
+    :aria-labelledby="labelId"
     :multiple="multiple"
     :selection-behavior="selectionBehavior"
     :highlight-on-hover="highlightOnHover"
@@ -120,6 +124,8 @@ function compareValues(a: any, b: any): boolean {
     :disabled="disabled"
     data-slot="root"
     :class="[$style.root, { [$style.disabled]: disabled }]"
+    @update:model-value="validateField('change')"
+    @focusout="validateField('blur')"
     @highlight="emit('highlight', $event as any)"
   >
     <Listbox.Filter v-if="filterInput" v-model="filterValue" as-child>

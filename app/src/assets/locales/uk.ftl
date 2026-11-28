@@ -607,6 +607,11 @@ pdf-export-format-image-alt = Альтернативний опис зображ
 pdf-export-format-image-file-invalid = Виберіть зображення
 
 pdf-export-format-table = Вставити таблицю
+pdf-export-format-table-columns =
+  .label = Стовпці
+  .description = Введіть заголовок стовпця і натисніть Enter, щоб додати його.
+pdf-export-format-table-columns-invalid = Вкажіть принаймні один стовпець.
+pdf-export-format-table-rows = Кількість рядків
 
 pdf-export-format-attach-pattern-oxs = Прикріпити схему у форматі OXS
 pdf-export-format-attach-pattern-oxs-confirmation =

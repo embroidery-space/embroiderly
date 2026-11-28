@@ -2,6 +2,7 @@
 import { NumberField } from "reka-ui/namespaced";
 import { computed } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
 
@@ -11,6 +12,9 @@ export interface InputNumberProps {
    * @default "subtle"
    */
   variant?: "subtle" | "outline";
+
+  /** The default value of the input. */
+  defaultValue?: number;
 
   /** Whether the input is disabled. */
   disabled?: boolean;
@@ -63,12 +67,21 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
 
 const locale = useLocale();
 
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
+
+function onUpdateModelValue(value: number | null | undefined) {
+  modelValue.value = value;
+  validateField("change");
+}
+
 const hasButtons = computed(() => props.increment || props.decrement);
 </script>
 
 <template>
   <NumberField.Root
-    v-model="modelValue"
+    :id="id"
+    :model-value="modelValue"
+    :default-value="defaultValue"
     :min="min"
     :max="max"
     :step="step"
@@ -77,8 +90,14 @@ const hasButtons = computed(() => props.increment || props.decrement);
     :disabled="disabled"
     data-slot="root"
     :class="[$style.root, $style[`variant-${variant}`], hasButtons && $style.hasButtons]"
+    @update:model-value="onUpdateModelValue"
   >
-    <NumberField.Input v-bind="$attrs" data-slot="base" :class="$style.base" />
+    <NumberField.Input
+      v-bind="{ ...$attrs, ...ariaAttrs }"
+      data-slot="base"
+      :class="$style.input"
+      @blur="validateField('blur')"
+    />
 
     <div v-if="hasButtons" data-slot="buttons" :class="$style.buttons">
       <NumberField.Increment v-if="increment" as-child :disabled="disabled">
@@ -112,7 +131,7 @@ const hasButtons = computed(() => props.increment || props.decrement);
   align-items: center;
 }
 
-.base {
+.input {
   width: 100%;
 
   padding-block: calc(var(--spacing) * 1.5);
@@ -154,6 +173,11 @@ const hasButtons = computed(() => props.increment || props.decrement);
 
   &:not(.has-buttons > &) {
     padding-inline-end: calc(var(--spacing) * 2.5);
+  }
+
+  .variant-subtle > &[aria-invalid="true"],
+  .variant-outline > &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--color-error);
   }
 }
 

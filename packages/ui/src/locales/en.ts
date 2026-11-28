@@ -38,7 +38,9 @@ export default Object.freeze<Locale>({
       nextPage: "Next page",
     },
     select: {
-      empty: "No items",
+      search: "Search…",
+      noData: "No data",
+      noMatches: "No matches",
     },
     slider: {
       thumb: "Thumb",

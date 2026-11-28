@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { Field, Switch } from "reka-ui/namespaced";
+import { Label } from "reka-ui";
+import { Switch } from "reka-ui/namespaced";
+
+import { useFormField } from "../../composables/useFormField.ts";
 
 export interface SwitchProps {
   /** The label of the switch. */
@@ -14,24 +17,35 @@ export interface SwitchProps {
 defineOptions({ inheritAttrs: false });
 
 const modelValue = defineModel<boolean>();
-defineProps<SwitchProps>();
+const props = defineProps<SwitchProps>();
+
+const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(props);
 </script>
 
 <template>
-  <Field.Root data-slot="root" :class="[$style.root, { [$style.disabled]: disabled }]">
+  <div data-slot="root" :class="[$style.root, { [$style.disabled]: disabled }]">
     <div data-slot="container" :class="$style.container">
-      <Switch.Root v-model="modelValue" v-bind="$attrs" :disabled="disabled" data-slot="base" :class="$style.base">
+      <Switch.Root
+        :id="id"
+        v-model="modelValue"
+        v-bind="{ ...$attrs, ...ariaAttrs }"
+        :disabled="disabled"
+        data-slot="base"
+        :class="$style.base"
+        @update:model-value="validateField('change')"
+        @blur="validateField('blur')"
+      >
         <Switch.Thumb data-slot="thumb" :class="$style.thumb" />
       </Switch.Root>
     </div>
 
     <div v-if="label || description" data-slot="wrapper" :class="$style.wrapper">
-      <Field.Label v-if="label" data-slot="label" :class="$style.label">{{ label }}</Field.Label>
-      <Field.Description v-if="description" data-slot="description" :class="$style.description">
+      <Label v-if="label" :for="id" data-slot="label" :class="$style.label">{{ label }}</Label>
+      <p v-if="description" :id="descriptionId" data-slot="description" :class="$style.description">
         {{ description }}
-      </Field.Description>
+      </p>
     </div>
-  </Field.Root>
+  </div>
 </template>
 
 <style module>

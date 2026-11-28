@@ -6,13 +6,13 @@ defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <FormField id="select-demo">
+  <FormField class="select-demo">
     <Select v-bind="$attrs" />
   </FormField>
 </template>
 
 <style>
-#select-demo [data-slot="container"] > [data-slot="base"] {
+.select-demo [data-slot="container"] > [data-slot="root"] {
   width: calc(var(--spacing) * 48);
 }
 </style>

@@ -38,7 +38,9 @@ export default Object.freeze<Locale>({
       nextPage: "Наступна сторінка",
     },
     select: {
-      empty: "Немає елементів",
+      search: "Пошук…",
+      noData: "Немає даних",
+      noMatches: "Збігів не знайдено",
     },
     slider: {
       thumb: "Повзунок",
