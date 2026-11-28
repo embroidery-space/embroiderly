@@ -11,5 +11,5 @@ runs:
     - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
       with:
         cache: true
-        runtime: node@24.21.0
+        runtime: node@24.22.3
         install: ${{ inputs.install-deps }}
