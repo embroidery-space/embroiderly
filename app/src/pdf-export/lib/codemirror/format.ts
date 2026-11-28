@@ -129,6 +129,7 @@ export function toggleList(view: EditorView, marker: string) {
   });
 
   view.dispatch(transaction);
+  view.focus();
 }
 
 export function insertLink(view: EditorView, url: string, displayText?: string) {
