@@ -1691,7 +1691,6 @@ dependencies = [
  "borsh",
  "embroiderly_pattern",
  "image",
- "js-sys",
  "ordered-float",
  "palette",
  "quantette",

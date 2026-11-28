@@ -346,10 +346,7 @@ fn read_palette<R: io::BufRead>(
           // Read Ursa-like blends.
           let blendcolor = attributes.get_color("blendcolor");
           if name.contains("[+]") && blendcolor.is_some() {
-            let (number1, number2) = name
-              .split_once("[+]")
-              .map(|(a, b)| (Some(a), Some(b)))
-              .unwrap_or_default();
+            let (number1, number2) = name.split_once("[+]").map_or_default(|(a, b)| (Some(a), Some(b)));
 
             let (brand, number) = parse_palette_item_number(number1);
             blends.push(Blend { brand, number });

@@ -34,7 +34,7 @@ runs:
     # Stable Rust must be installed last, so that it is specified as the default one.
     - uses: dtolnay/rust-toolchain@master
       with:
-        toolchain: 1.99.0 # stable
+        toolchain: 1.100.1 # stable
         components: ${{ inputs.stable-components }}
         targets: ${{ inputs.targets }}
     - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3

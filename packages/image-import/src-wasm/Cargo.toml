@@ -26,7 +26,6 @@ anyhow = { workspace = true }
 
 # Wasm
 wasm-bindgen = { workspace = true }
-js-sys = { workspace = true }
 
 # Other
 ordered-float = { workspace = true }
