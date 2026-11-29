@@ -1,8 +1,14 @@
 import { EditorSelection } from "@codemirror/state";
+import type { ChangeSet, SelectionRange } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 
 const TYPST_HEADING_RE = /^(={1,6})\s+/u;
 const TYPST_LIST_RE = /^(\s*)(\d+\.|[+-])(\s+)/u;
+
+/** Maps the range through the changes, so that it never ends up outside of the edited text. */
+function mapRange(range: SelectionRange, changes: ChangeSet) {
+  return EditorSelection.range(changes.mapPos(range.from, 1), changes.mapPos(range.to, 1));
+}
 
 export function toggleHeading(view: EditorView, level: number) {
   const heading = "=".repeat(level) + " ";
@@ -12,22 +18,15 @@ export function toggleHeading(view: EditorView, level: number) {
 
     const headingMatch = line.text.match(TYPST_HEADING_RE);
     if (headingMatch) {
-      const existingHeading = headingMatch[0]!;
-      if (existingHeading.length === level) {
-        return {
-          changes: [{ from: line.from, to: line.from + existingHeading.length, insert: "" }],
-          range: EditorSelection.range(
-            Math.max(line.from, range.from - existingHeading.length),
-            Math.max(line.from, range.to - existingHeading.length),
-          ),
-        };
-      }
+      const existingHeading = headingMatch[0];
+      const isSameLevel = headingMatch[1]!.length === level;
 
-      const diff = heading.length - existingHeading.length;
-      return {
-        changes: [{ from: line.from, to: line.from + existingHeading.length, insert: heading }],
-        range: EditorSelection.range(range.from + diff, range.to + diff),
-      };
+      const changes = view.state.changes({
+        from: line.from,
+        to: line.from + existingHeading.length,
+        insert: isSameLevel ? "" : heading,
+      });
+      return { changes, range: mapRange(range, changes) };
     }
 
     return {
@@ -98,24 +97,15 @@ export function toggleList(view: EditorView, marker: string) {
       const existingMarker = listMatch[2]!;
       const spacing = listMatch[3]!;
 
-      if (existingMarker === marker) {
-        const removeLength = existingMarker.length + spacing.length;
-        return {
-          changes: [{ from: line.from + indent.length, to: line.from + indent.length + removeLength, insert: "" }],
-          range: EditorSelection.range(
-            Math.max(line.from, range.from - removeLength),
-            Math.max(line.from, range.to - removeLength),
-          ),
-        };
-      }
+      const isSameMarker = existingMarker === marker;
+      const from = line.from + indent.length;
 
-      const diff = marker.length - existingMarker.length;
-      return {
-        changes: [
-          { from: line.from + indent.length, to: line.from + indent.length + existingMarker.length, insert: marker },
-        ],
-        range: EditorSelection.range(range.from + diff, range.to + diff),
-      };
+      const changes = view.state.changes({
+        from,
+        to: from + existingMarker.length + (isSameMarker ? spacing.length : 0),
+        insert: isSameMarker ? "" : marker,
+      });
+      return { changes, range: mapRange(range, changes) };
     }
 
     const indent = line.text.match(/^(\s*)/u)?.[1] ?? "";

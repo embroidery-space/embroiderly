@@ -37,7 +37,7 @@ const schema = computed(() =>
     </FormField>
 
     <FormField name="rows" :label="$t('pdf-export-format-table-rows')">
-      <InputNumber v-model="state.rows" :min="0" />
+      <InputNumber v-model="state.rows" :min="0" :format-options="{ maximumFractionDigits: 0 }" />
     </FormField>
 
     <div :class="$style.footer">
