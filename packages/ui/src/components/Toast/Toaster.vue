@@ -4,7 +4,6 @@ import { ToastPortal, ToastProvider, ToastViewport, useForwardProps } from "reka
 import type { ToastProviderProps } from "reka-ui";
 import { toRef } from "vue";
 
-import { useLocale } from "../../composables/useLocale.ts";
 import { usePortal } from "../../composables/usePortal.ts";
 import { useToast } from "../../composables/useToast.ts";
 
@@ -28,7 +27,6 @@ const props = withDefaults(defineProps<ToasterProps>(), {
 });
 defineSlots<ToasterSlots>();
 
-const locale = useLocale();
 const { toasts, remove } = useToast();
 
 const providerProps = useForwardProps(reactivePick(props, "duration", "label", "swipeThreshold"));
@@ -41,7 +39,7 @@ function onUpdateOpen(value: boolean, id: string | number) {
 </script>
 
 <template>
-  <ToastProvider swipe-direction="right" v-bind="providerProps" :label="locale.messages.toast.notification">
+  <ToastProvider swipe-direction="right" v-bind="providerProps">
     <slot />
 
     <Toast
@@ -62,11 +60,7 @@ function onUpdateOpen(value: boolean, id: string | number) {
     />
 
     <ToastPortal v-bind="portalProps">
-      <ToastViewport
-        :label="locale.messages.toast.focus"
-        data-slot="viewport"
-        :class="[$style.viewport, { [$style.inline]: portal === false }]"
-      />
+      <ToastViewport data-slot="viewport" :class="[$style.viewport, { [$style.inline]: portal === false }]" />
     </ToastPortal>
   </ToastProvider>
 </template>

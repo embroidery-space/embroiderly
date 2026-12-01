@@ -3,9 +3,7 @@ import { useForwardPropsEmits } from "reka-ui";
 import type { PaginationRootEmits, PaginationRootProps } from "reka-ui";
 import { Pagination } from "reka-ui/namespaced";
 
-import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
-import ButtonIcon from "../ButtonIcon/ButtonIcon.vue";
 
 export type PaginationProps = PaginationRootProps;
 export type PaginationEmits = PaginationRootEmits;
@@ -14,8 +12,6 @@ const props = defineProps<PaginationProps>();
 const emit = defineEmits<PaginationEmits>();
 
 const forwarded = useForwardPropsEmits(props, emit);
-
-const locale = useLocale();
 </script>
 
 <template>
@@ -23,25 +19,11 @@ const locale = useLocale();
     <Pagination.List data-slot="list" :class="$style.list">
       <template #default="{ items }">
         <Pagination.First as-child>
-          <ButtonIcon
-            square
-            variant="outline"
-            color="neutral"
-            icon="chevrons-left"
-            data-slot="first"
-            :tooltip="locale.messages.pagination.firstPage"
-          />
+          <Button square variant="outline" color="neutral" icon="chevrons-left" data-slot="first" />
         </Pagination.First>
 
         <Pagination.Prev as-child>
-          <ButtonIcon
-            square
-            variant="outline"
-            color="neutral"
-            icon="chevron-left"
-            data-slot="prev"
-            :tooltip="locale.messages.pagination.prevPage"
-          />
+          <Button square variant="outline" color="neutral" icon="chevron-left" data-slot="prev" />
         </Pagination.Prev>
 
         <template v-for="(item, index) in items" :key="`${item.type}-${item.type === 'page' ? item.value : index}`">
@@ -68,25 +50,11 @@ const locale = useLocale();
         </template>
 
         <Pagination.Next as-child>
-          <ButtonIcon
-            square
-            variant="outline"
-            color="neutral"
-            icon="chevron-right"
-            data-slot="next"
-            :tooltip="locale.messages.pagination.nextPage"
-          />
+          <Button square variant="outline" color="neutral" icon="chevron-right" data-slot="next" />
         </Pagination.Next>
 
         <Pagination.Last as-child>
-          <ButtonIcon
-            square
-            variant="outline"
-            color="neutral"
-            icon="chevrons-right"
-            data-slot="last"
-            :tooltip="locale.messages.pagination.lastPage"
-          />
+          <Button square variant="outline" color="neutral" icon="chevrons-right" data-slot="last" />
         </Pagination.Last>
       </template>
     </Pagination.List>

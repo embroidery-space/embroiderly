@@ -50,7 +50,7 @@ provide(PORTAL_TARGET_INJECTION_KEY, portal);
 </script>
 
 <template>
-  <ConfigProvider :dir="locale.dir" :locale="locale.code" :use-id="useId">
+  <ConfigProvider :dir="locale.dir" :locale="locale.code" :translations="locale.messages.a11y" :use-id="useId">
     <TooltipProvider v-bind="tooltip">
       <Toaster v-if="toaster !== null" v-bind="toaster">
         <slot />

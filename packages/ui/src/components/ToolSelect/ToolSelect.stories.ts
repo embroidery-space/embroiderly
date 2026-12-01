@@ -94,7 +94,7 @@ export const Selected: Story = {
   async play({ canvas, userEvent, args }) {
     await userEvent.click(canvas.getByTestId("tool-selector-dropdown-button"));
     await userEvent.click(canvas.getAllByRole("menuitem")[1]!);
-    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith("eraser");
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith("half");
   },
 };
 
@@ -108,6 +108,6 @@ export const ShortcutSelected: Story = {
   }),
   async play({ userEvent, args }) {
     await userEvent.keyboard("b");
-    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith("brush");
+    await expect(args["onUpdate:modelValue"]).toHaveBeenCalledWith("back");
   },
 };
