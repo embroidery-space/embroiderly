@@ -130,7 +130,7 @@ catalog:
   # Testing
   "@pinia/testing": 2.0.2
   "@vitest/browser-webdriverio": 5.0.0
-  "vitest": 5.1.2
+  "vitest": 5.0.5
   "vitest-browser-vue": 3.1.0
 
   # WebdriverIO
