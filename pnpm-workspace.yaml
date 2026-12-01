@@ -95,8 +95,8 @@ catalog:
   "markdownlint-cli2": 0.24.2
   "oxfmt": 0.80.0
   "oxlint": 1.95.0
-  "stylelint": 17.16.0
-  "stylelint-config-standard": 40.0.0
+  "stylelint": 18.1.0
+  "stylelint-config-standard": 41.1.0
   "stylelint-config-recommended-vue": 2.0.0
   "stylelint-config-clean-order": 10.0.0
 
