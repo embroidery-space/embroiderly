@@ -1,4 +1,4 @@
-import type { Locale } from "../types/locale.ts";
+import type { Locale } from "./types.ts";
 
 export default Object.freeze<Locale>({
   name: "English",
@@ -38,6 +38,9 @@ export default Object.freeze<Locale>({
     inputDimensions: {
       lockAspectRatio: "Lock aspect ratio",
       unlockAspectRatio: "Unlock aspect ratio",
+    },
+    inputTags: {
+      deleteItem: "Delete item",
     },
     listbox: {
       search: "Search…",

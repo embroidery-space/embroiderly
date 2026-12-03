@@ -48,6 +48,12 @@ catalogs:
     '@sentry/vue':
       specifier: 11.20.0
       version: 11.20.0
+    '@standard-schema/spec':
+      specifier: 1.1.0
+      version: 1.1.0
+    '@standard-schema/utils':
+      specifier: 0.3.0
+      version: 0.3.0
     '@storybook/addon-docs':
       specifier: 10.6.9
       version: 10.6.9
@@ -303,6 +309,9 @@ catalogs:
     wrangler:
       specifier: 4.169.0
       version: 4.169.0
+    zod:
+      specifier: 4.6.7
+      version: 4.6.7
 
 importers:
 
@@ -482,6 +491,9 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.5.46(typescript@6.0.3)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@pinia/testing':
         specifier: 'catalog:'
@@ -675,6 +687,12 @@ importers:
 
   packages/ui:
     dependencies:
+      '@standard-schema/spec':
+        specifier: 'catalog:'
+        version: 1.1.0
+      '@standard-schema/utils':
+        specifier: 'catalog:'
+        version: 0.3.0
       '@tanstack/vue-hotkeys':
         specifier: 'catalog:'
         version: 0.13.0(vue@3.5.46(typescript@6.0.3))
@@ -696,6 +714,9 @@ importers:
       vue-component-type-helpers:
         specifier: 'catalog:'
         version: 3.3.14
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@storybook/addon-docs':
         specifier: 'catalog:'
@@ -3038,6 +3059,12 @@ packages:
 
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@standard-schema/utils@0.3.0':
+    resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
   '@storybook/addon-docs@10.6.9':
     resolution: {integrity: sha512-7OkDticuH8CUDRUtsV34Dk1vs6tgbGQ/wUQIGTerV5w4+17l+5r8ZhuSkcdVHhoxhfsodPGhB+x2Nmk5ROAqJg==}
@@ -8041,6 +8068,9 @@ packages:
     resolution: {integrity: sha512-dSvYKdvLsAHCDqPOhIwk/q5CvuWtTB3Dgpoe0uVEFjTzIOAmsQpprX25InCvrvJsirEbu1OHyy67n/kAj1Sw/w==}
     engines: {node: '>=18'}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -10060,6 +10090,10 @@ snapshots:
   '@sindresorhus/merge-streams@4.0.0': {}
 
   '@speed-highlight/core@1.2.24': {}
+
+  '@standard-schema/spec@1.1.0': {}
+
+  '@standard-schema/utils@0.3.0': {}
 
   '@storybook/addon-docs@10.6.9(@types/react@19.3.0)(storybook@10.6.9(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))':
     dependencies:
@@ -16382,5 +16416,7 @@ snapshots:
       compress-commons: 7.0.1
       normalize-path: 3.0.0
       readable-stream: 4.8.0
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

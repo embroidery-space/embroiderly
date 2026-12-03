@@ -2,6 +2,7 @@
 import { Slider } from "reka-ui/namespaced";
 import { computed } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import Tooltip from "../Tooltip/Tooltip.vue";
 import type { TooltipProps } from "../Tooltip/Tooltip.vue";
@@ -22,9 +23,12 @@ export interface SliderProps {
 }
 
 const modelValue = defineModel<number>();
-defineProps<SliderProps>();
+const props = defineProps<SliderProps>();
 
 const locale = useLocale();
+
+// The thumb is not labelable, so the `FormField` label labels the whole slider instead.
+const { disabled, labelId, ariaAttrs, validateField } = useFormField(props, { bind: false });
 
 // Convert single value to array for Reka UI.
 const sliderValue = computed({
@@ -42,13 +46,16 @@ const sliderValue = computed({
 <template>
   <Slider.Root
     v-model="sliderValue"
-    v-bind="$attrs"
+    v-bind="{ ...$attrs, ...ariaAttrs }"
+    :aria-labelledby="labelId"
     :min="min"
     :max="max"
     :step="step"
     :disabled="disabled"
     data-slot="root"
     :class="[$style.root, { [$style.disabled]: disabled }]"
+    @value-commit="validateField('change')"
+    @focusout="validateField('blur')"
   >
     <Slider.Track data-slot="track" :class="$style.track">
       <Slider.Range data-slot="range" :class="$style.range" />

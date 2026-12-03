@@ -43,6 +43,9 @@ export type Messages = {
     lockAspectRatio: string;
     unlockAspectRatio: string;
   };
+  inputTags: {
+    deleteItem: string;
+  };
   listbox: {
     search: string;
     empty: string;

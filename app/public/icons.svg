@@ -466,6 +466,129 @@
     </symbol>
   </defs>
 
+  <!-- Typst Editor -->
+  <defs>
+    <symbol id="format-h1" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h1-rounded -->
+      <path
+        fill="currentColor"
+        d="M5.288 16.713Q5 16.425 5 16V8q0-.425.288-.712T6 7t.713.288T7 8v3h4V8q0-.425.288-.712T12 7t.713.288T13 8v8q0 .425-.288.713T12 17t-.712-.288T11 16v-3H7v3q0 .425-.288.713T6 17t-.712-.288m12 0Q17 16.426 17 16V9h-1q-.425 0-.712-.288T15 8t.288-.712T16 7h2q.425 0 .713.288T19 8v8q0 .425-.288.713T18 17t-.712-.288"
+      ></path>
+    </symbol>
+
+    <symbol id="format-h2" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h2-rounded -->
+      <path
+        fill="currentColor"
+        d="M3.288 16.713Q3 16.425 3 16V8q0-.425.288-.712T4 7t.713.288T5 8v3h4V8q0-.425.288-.712T10 7t.713.288T11 8v8q0 .425-.288.713T10 17t-.712-.288T9 16v-3H5v3q0 .425-.288.713T4 17t-.712-.288M14 17q-.425 0-.712-.288T13 16v-3q0-.825.588-1.412T15 11h4V9h-5q-.425 0-.712-.288T13 8t.288-.712T14 7h5q.825 0 1.413.588T21 9v2q0 .825-.587 1.413T19 13h-4v2h5q.425 0 .713.288T21 16t-.288.713T20 17z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-h3" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h3-rounded -->
+      <path
+        fill="currentColor"
+        d="M3.288 16.713Q3 16.425 3 16V8q0-.425.288-.712T4 7t.713.288T5 8v3h4V8q0-.425.288-.712T10 7t.713.288T11 8v8q0 .425-.288.713T10 17t-.712-.288T9 16v-3H5v3q0 .425-.288.713T4 17t-.712-.288M14 17q-.425 0-.712-.288T13 16t.288-.712T14 15h5v-2h-3q-.425 0-.712-.288T15 12t.288-.712T16 11h3V9h-5q-.425 0-.712-.288T13 8t.288-.712T14 7h5q.825 0 1.413.588T21 9v6q0 .825-.587 1.413T19 17z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-h4" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h4-rounded -->
+      <path
+        fill="currentColor"
+        d="M2.788 16.713Q2.5 16.425 2.5 16V8q0-.425.288-.712T3.5 7t.713.288T4.5 8v3h4V8q0-.425.288-.712T9.5 7t.713.288T10.5 8v8q0 .425-.288.713T9.5 17t-.712-.288T8.5 16v-3h-4v3q0 .425-.288.713T3.5 17t-.712-.288m15 0Q17.5 16.426 17.5 16v-2h-4q-.425 0-.712-.288T12.5 13V8q0-.425.288-.712T13.5 7t.713.288T14.5 8v4h3V8q0-.425.288-.712T18.5 7t.713.288T19.5 8v4h1q.425 0 .713.288T21.5 13t-.288.713T20.5 14h-1v2q0 .425-.288.713T18.5 17t-.712-.288"
+      ></path>
+    </symbol>
+
+    <symbol id="format-h5" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h5-rounded -->
+      <path
+        fill="currentColor"
+        d="M3.288 16.713Q3 16.425 3 16V8q0-.425.288-.712T4 7t.713.288T5 8v3h4V8q0-.425.288-.712T10 7t.713.288T11 8v8q0 .425-.288.713T10 17t-.712-.288T9 16v-3H5v3q0 .425-.288.713T4 17t-.712-.288M14 17q-.425 0-.712-.288T13 16t.288-.712T14 15h5v-2h-5q-.425 0-.712-.288T13 12V8q0-.425.288-.712T14 7h6q.425 0 .713.288T21 8t-.288.713T20 9h-5v2h4q.825 0 1.413.588T21 13v2q0 .825-.587 1.413T19 17z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-h6" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-h6-rounded -->
+      <path
+        fill="currentColor"
+        d="M3.288 16.713Q3 16.425 3 16V8q0-.425.288-.712T4 7t.713.288T5 8v3h4V8q0-.425.288-.712T10 7t.713.288T11 8v8q0 .425-.288.713T10 17t-.712-.288T9 16v-3H5v3q0 .425-.288.713T4 17t-.712-.288M15 17q-.825 0-1.412-.587T13 15V9q0-.825.588-1.412T15 7h5q.425 0 .713.288T21 8t-.288.713T20 9h-5v2h4q.825 0 1.413.588T21 13v2q0 .825-.587 1.413T19 17zm0-4v2h4v-2z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-bold" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-bold-rounded -->
+      <path
+        fill="currentColor"
+        d="M8.8 19q-.825 0-1.412-.587T6.8 17V7q0-.825.588-1.412T8.8 5h3.525q1.625 0 3 1T16.7 8.775q0 1.275-.575 1.963t-1.075.987q.625.275 1.388 1.025T17.2 15q0 2.225-1.625 3.113t-3.05.887zm1.025-2.8h2.6q1.2 0 1.463-.612t.262-.888t-.262-.887t-1.538-.613H9.825zm0-5.7h2.325q.825 0 1.2-.425t.375-.95q0-.6-.425-.975t-1.1-.375H9.825z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-italic" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-italic-rounded -->
+      <path
+        fill="currentColor"
+        d="M6.25 19q-.525 0-.888-.363T5 17.75t.363-.888t.887-.362H9l3-9H9.25q-.525 0-.888-.363T8 6.25t.363-.888T9.25 5h7.5q.525 0 .888.363T18 6.25t-.363.888t-.887.362H14.5l-3 9h2.25q.525 0 .888.363t.362.887t-.363.888t-.887.362z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-underlined" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-underlined-rounded -->
+      <path
+        fill="currentColor"
+        d="M6 21q-.425 0-.712-.288T5 20t.288-.712T6 19h12q.425 0 .713.288T19 20t-.288.713T18 21zm2.075-5.575q-1.4-1.575-1.4-4.175V4.275q0-.525.388-.9T7.975 3t.9.375t.375.9V11.4q0 1.4.7 2.275t2.05.875t2.05-.875t.7-2.275V4.275q0-.525.388-.9T16.05 3t.9.375t.375.9v6.975q0 2.6-1.4 4.175T12 17t-3.925-1.575"
+      ></path>
+    </symbol>
+
+    <symbol id="format-list-bulleted" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-list-bulleted-rounded -->
+      <path
+        fill="currentColor"
+        d="M10 19q-.425 0-.712-.288T9 18t.288-.712T10 17h10q.425 0 .713.288T21 18t-.288.713T20 19zm0-6q-.425 0-.712-.288T9 12t.288-.712T10 11h10q.425 0 .713.288T21 12t-.288.713T20 13zm0-6q-.425 0-.712-.288T9 6t.288-.712T10 5h10q.425 0 .713.288T21 6t-.288.713T20 7zM5 20q-.825 0-1.412-.587T3 18t.588-1.412T5 16t1.413.588T7 18t-.587 1.413T5 20m0-6q-.825 0-1.412-.587T3 12t.588-1.412T5 10t1.413.588T7 12t-.587 1.413T5 14M3.588 7.413Q3 6.825 3 6t.588-1.412T5 4t1.413.588T7 6t-.587 1.413T5 8t-1.412-.587"
+      ></path>
+    </symbol>
+
+    <symbol id="format-list-numbered" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:format-list-numbered-rounded -->
+      <path
+        fill="currentColor"
+        d="M3.75 22q-.325 0-.537-.213T3 21.25t.213-.537t.537-.213H5.5v-.75h-.75q-.325 0-.537-.213T4 19t.213-.537t.537-.213h.75v-.75H3.75q-.325 0-.537-.213T3 16.75t.213-.537T3.75 16H6q.425 0 .713.288T7 17v1q0 .425-.288.713T6 19q.425 0 .713.288T7 20v1q0 .425-.288.713T6 22zm0-7q-.325 0-.537-.213T3 14.25v-2q0-.425.288-.712T4 11.25h1.5v-.75H3.75q-.325 0-.537-.213T3 9.75t.213-.537T3.75 9H6q.425 0 .713.288T7 10v1.75q0 .425-.288.713T6 12.75H4.5v.75h1.75q.325 0 .538.213T7 14.25t-.213.538T6.25 15zm.963-7.212Q4.5 7.575 4.5 7.25V3.5h-.75q-.325 0-.537-.213T3 2.75t.213-.537T3.75 2h1.5q.325 0 .538.213T6 2.75v4.5q0 .325-.213.538T5.25 8t-.537-.213M10 19q-.425 0-.712-.288T9 18t.288-.712T10 17h10q.425 0 .713.288T21 18t-.288.713T20 19zm0-6q-.425 0-.712-.288T9 12t.288-.712T10 11h10q.425 0 .713.288T21 12t-.288.713T20 13zm0-6q-.425 0-.712-.288T9 6t.288-.712T10 5h10q.425 0 .713.288T21 6t-.288.713T20 7z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-link" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:link-2-rounded -->
+      <path
+        fill="currentColor"
+        d="M7.95 21q-2.05 0-3.5-1.45T3 16.05q0-1 .375-1.9t1.075-1.6l2.625-2.625q.3-.3.713-.3t.712.3t.3.7t-.3.7l-2.65 2.65q-.425.425-.637.963T5 16.05q0 1.225.863 2.088T7.95 19q.575 0 1.125-.213t.975-.637l2.625-2.65q.3-.275.7-.275t.7.3t.3.7t-.3.7L11.45 19.55q-.7.7-1.6 1.075T7.95 21m1.25-6.2q-.3-.3-.3-.712t.3-.713L13.375 9.2q.3-.3.713-.3t.712.3t.3.713t-.3.712L10.625 14.8q-.3.3-.712.3t-.713-.3m6.3-.725q-.3-.3-.3-.7t.3-.7l2.65-2.625q.425-.425.625-.95t.2-1.1q0-1.25-.85-2.125T16.025 5q-.575 0-1.112.213t-.963.637L11.325 8.5q-.3.3-.7.3t-.7-.3t-.3-.712t.3-.713L12.55 4.45q.7-.7 1.6-1.075T16.05 3q2.05 0 3.488 1.45t1.437 3.525q0 .975-.363 1.875t-1.062 1.6l-2.625 2.625q-.3.3-.712.3t-.713-.3"
+      ></path>
+    </symbol>
+
+    <symbol id="format-image" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:imagesmode-rounded -->
+      <path
+        fill="currentColor"
+        d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm2-4h10q.3 0 .45-.275t-.05-.525l-2.75-3.675q-.15-.2-.4-.2t-.4.2L11.25 16L9.4 13.525q-.15-.2-.4-.2t-.4.2l-2 2.675q-.2.25-.05.525T7 17m2.563-7.438Q10 9.125 10 8.5t-.437-1.062T8.5 7t-1.062.438T7 8.5t.438 1.063T8.5 10t1.063-.437"
+      ></path>
+    </symbol>
+
+    <symbol id="format-table" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:table -->
+      <path
+        fill="currentColor"
+        d="M11 16H3v3q0 .825.588 1.413T5 21h6zm2 0v5h6q.825 0 1.413-.587T21 19v-3zm-2-2V9H3v5zm2 0h8V9h-8zM3 7h18V5q0-.825-.587-1.412T19 3H5q-.825 0-1.412.588T3 5z"
+      ></path>
+    </symbol>
+
+    <symbol id="format-attach-pattern-oxs" viewBox="0 0 24 24">
+      <!-- https://icones.js.org/collection/material-symbols?icon=material-symbols:heap-snapshot-large-rounded -->
+      <path
+        fill="currentColor"
+        d="M14.5 18.5q.625 0 1.063-.437T16 17t-.437-1.062T14.5 15.5t-1.062.438T13 17t.438 1.063t1.062.437m-5.05-.475q.425 0 .7-.275l5.1-5.1q.275-.275.275-.7t-.275-.7t-.7-.275t-.7.275l-5.1 5.1q-.275.275-.275.7t.275.7t.7.275M9.5 13.5q.625 0 1.063-.438T11 12t-.437-1.062T9.5 10.5t-1.062.438T8 12t.438 1.063T9.5 13.5M6 22q-.825 0-1.412-.587T4 20V4q0-.825.588-1.412T6 2h8l6 6v12q0 .825-.587 1.413T18 22zM18 9l-5-5v3q0 .825.588 1.413T15 9z"
+      ></path>
+    </symbol>
+  </defs>
+
   <!-- Stitches -->
   <defs>
     <symbol id="stitch-full" viewBox="0 0 24 24">

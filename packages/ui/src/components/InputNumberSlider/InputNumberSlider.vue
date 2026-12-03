@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFormField } from "../../composables/useFormField.ts";
 import InputNumber from "../InputNumber/InputNumber.vue";
 import type { InputNumberProps } from "../InputNumber/InputNumber.vue";
 import Slider from "../Slider/Slider.vue";
@@ -36,15 +37,19 @@ export interface InputNumberSliderProps extends Pick<
 }
 
 const modelValue = defineModel<number>();
-withDefaults(defineProps<InputNumberSliderProps>(), {
+const props = withDefaults(defineProps<InputNumberSliderProps>(), {
   increment: false,
   decrement: false,
 });
+
+// The inner controls don't talk to the form: this component does it for both of them.
+const { id, disabled, groupAttrs, validateField } = useFormField(props);
 </script>
 
 <template>
-  <div data-slot="root" :class="$style.root">
+  <div v-bind="groupAttrs" data-slot="root" :class="$style.root" @focusout="validateField('blur')">
     <InputNumber
+      :id="id"
       v-model="modelValue"
       v-bind="inputOptions"
       :min="min"
@@ -54,6 +59,7 @@ withDefaults(defineProps<InputNumberSliderProps>(), {
       :increment="increment"
       :decrement="decrement"
       :disabled="disabled"
+      @update:model-value="validateField('change')"
     />
     <Slider
       v-model="modelValue"
@@ -64,6 +70,7 @@ withDefaults(defineProps<InputNumberSliderProps>(), {
       :step="step"
       :tooltip="tooltip"
       :class="$style.slider"
+      @update:model-value="validateField('change')"
     />
   </div>
 </template>

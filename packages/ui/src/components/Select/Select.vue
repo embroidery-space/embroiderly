@@ -4,6 +4,7 @@ import { useFilter } from "reka-ui";
 import { Combobox } from "reka-ui/namespaced";
 import { computed, ref, toRef } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import { usePortal } from "../../composables/usePortal.ts";
 import Icon from "../Icon/Icon.vue";
@@ -32,8 +33,6 @@ export interface SelectItemObject {
 export type SelectItem = string | number | SelectItemObject;
 
 export interface SelectProps<T extends SelectItem = SelectItem> {
-  id?: string;
-
   /** The items to display in the select. */
   items?: T[] | T[][];
 
@@ -81,6 +80,8 @@ const props = withDefaults(defineProps<SelectProps<T>>(), {
 
 const { contains } = useFilter({ sensitivity: "base" });
 const locale = useLocale();
+
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 
 const portalProps = usePortal(toRef(() => props.portal));
 const searchInputProps = toRef(
@@ -133,15 +134,25 @@ function normalizeItem(item: SelectItem): SelectItemObject {
     :reset-search-term-on-blur="false"
     data-slot="root"
     :class="[$style.root, $style[`variant-${variant}`], disabled && $style.disabled]"
+    @update:model-value="validateField('change')"
     @update:open="
       (value) => {
         open = value;
-        if (!value) searchValue = '';
+        if (!value) {
+          searchValue = '';
+          validateField('blur');
+        }
       }
     "
   >
     <Combobox.Anchor as-child>
-      <Combobox.Trigger :id="id" v-bind="$attrs" :disabled="disabled" data-slot="base" :class="$style.base">
+      <Combobox.Trigger
+        :id="id"
+        v-bind="{ ...$attrs, ...ariaAttrs }"
+        :disabled="disabled"
+        data-slot="base"
+        :class="$style.base"
+      >
         <span v-if="displayValue" data-slot="value" :class="$style.value">
           {{ displayValue }}
         </span>
@@ -274,6 +285,11 @@ function normalizeItem(item: SelectItem): SelectItemObject {
     cursor: not-allowed;
 
     opacity: 75%;
+  }
+
+  .variant-subtle > &[aria-invalid="true"],
+  .variant-outline > &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--color-error);
   }
 }
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Field, Toggle } from "reka-ui/namespaced";
+import { Label } from "reka-ui";
+import { Toggle } from "reka-ui/namespaced";
+import { useId } from "vue";
 
 import { useShortcuts } from "../../composables/useShortcuts.ts";
 import Icon from "../Icon/Icon.vue";
@@ -29,6 +31,8 @@ export interface ToolToggleProps extends Pick<TooltipProps, "delayDuration"> {
 const modelValue = defineModel<boolean>();
 const props = withDefaults(defineProps<ToolToggleProps>(), {});
 
+const id = useId();
+
 useShortcuts(() => {
   if (!props.shortcut) return {};
   return {
@@ -41,10 +45,7 @@ useShortcuts(() => {
 </script>
 
 <template>
-  <Field.Root
-    data-slot="root"
-    :class="[$style.root, disabled && $style.disabled, description && $style.hasDescription]"
-  >
+  <div data-slot="root" :class="[$style.root, disabled && $style.disabled, description && $style.hasDescription]">
     <Tooltip
       v-bind="tooltipOptions"
       :text="label ? undefined : tooltip"
@@ -53,6 +54,7 @@ useShortcuts(() => {
       :delay-duration="delayDuration"
     >
       <Toggle
+        :id="id"
         v-model="modelValue"
         v-bind="$attrs"
         :disabled="disabled"
@@ -65,12 +67,12 @@ useShortcuts(() => {
     </Tooltip>
 
     <div v-if="label || description" data-slot="wrapper" :class="$style.wrapper">
-      <Field.Label v-if="label" data-slot="label" :class="$style.label">{{ label }}</Field.Label>
-      <Field.Description v-if="description" data-slot="description" :class="$style.description">
+      <Label v-if="label" :for="id" data-slot="label" :class="$style.label">{{ label }}</Label>
+      <p v-if="description" data-slot="description" :class="$style.description">
         {{ description }}
-      </Field.Description>
+      </p>
     </div>
-  </Field.Root>
+  </div>
 </template>
 
 <style module>
