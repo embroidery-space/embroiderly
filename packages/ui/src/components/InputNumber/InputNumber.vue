@@ -3,7 +3,6 @@ import { NumberField } from "reka-ui/namespaced";
 import { computed } from "vue";
 
 import { useFormField } from "../../composables/useFormField.ts";
-import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
 
 export interface InputNumberProps {
@@ -65,8 +64,6 @@ const props = withDefaults(defineProps<InputNumberProps>(), {
   decrementIcon: "chevron-down",
 });
 
-const locale = useLocale();
-
 const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 
 function onUpdateModelValue(value: number | null | undefined) {
@@ -101,23 +98,11 @@ const hasButtons = computed(() => props.increment || props.decrement);
 
     <div v-if="hasButtons" data-slot="buttons" :class="$style.buttons">
       <NumberField.Increment v-if="increment" as-child :disabled="disabled">
-        <Button
-          square
-          color="neutral"
-          variant="link"
-          :icon="incrementIcon"
-          :aria-label="locale.messages.inputNumber.increment"
-        />
+        <Button square color="neutral" variant="link" :icon="incrementIcon" />
       </NumberField.Increment>
 
       <NumberField.Decrement v-if="decrement" as-child :disabled="disabled">
-        <Button
-          square
-          color="neutral"
-          variant="link"
-          :icon="decrementIcon"
-          :aria-label="locale.messages.inputNumber.decrement"
-        />
+        <Button square color="neutral" variant="link" :icon="decrementIcon" />
       </NumberField.Decrement>
     </div>
   </NumberField.Root>

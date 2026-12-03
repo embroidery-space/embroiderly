@@ -10,9 +10,9 @@ import ContextMenuOpen from "./stories/ContextMenuOpen.vue";
 function demoItems(showGrid: { value: boolean }, showRulers: { value: boolean }): ContextMenuItem[][] {
   return [
     [
-      { icon: "content-scissors", label: "Cut", shortcut: "Ctrl+X" },
+      { icon: "content-cut", label: "Cut", shortcut: "Ctrl+X" },
       { icon: "content-copy", label: "Copy", shortcut: "Ctrl+C" },
-      { icon: "content-clipboard", label: "Paste", shortcut: "Ctrl+V", disabled: true },
+      { icon: "content-paste", label: "Paste", shortcut: "Ctrl+V", disabled: true },
     ],
     [
       { type: "label", label: "View" },

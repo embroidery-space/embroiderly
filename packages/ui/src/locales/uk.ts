@@ -5,6 +5,25 @@ export default Object.freeze<Locale>({
   code: "uk",
   dir: "ltr",
   messages: {
+    a11y: {
+      comboboxTrigger: "Показати варіанти",
+
+      editableInput: "Поле для редагування",
+
+      numberFieldRoleDescription: "Числове поле",
+      numberFieldIncrement: "Збільшити",
+      numberFieldDecrement: "Зменшити",
+
+      paginationLabel: "Пагінація",
+      paginationFirst: "Перша сторінка",
+      paginationPrev: "Попередня сторінка",
+      paginationNext: "Наступна сторінка",
+      paginationLast: "Остання сторінка",
+      paginationPage: "Сторінка {page}",
+
+      toastLabel: "Повідомлення",
+      toastViewportLabel: "Повідомлення ({hotkey})",
+    },
     confirmDialog: {
       cancel: "Скасувати",
       no: "Ні",
@@ -20,22 +39,12 @@ export default Object.freeze<Locale>({
       lockAspectRatio: "Зафіксувати співвідношення сторін",
       unlockAspectRatio: "Зняти фіксацію співвідношення сторін",
     },
-    inputNumber: {
-      increment: "Збільшити",
-      decrement: "Зменшити",
-    },
     inputTags: {
       deleteItem: "Видалити елемент",
     },
     listbox: {
       search: "Пошук…",
       empty: "Немає елементів",
-    },
-    pagination: {
-      firstPage: "Перша сторінка",
-      lastPage: "Остання сторінка",
-      prevPage: "Попередня сторінка",
-      nextPage: "Наступна сторінка",
     },
     select: {
       search: "Пошук…",
@@ -47,8 +56,6 @@ export default Object.freeze<Locale>({
     },
     toast: {
       close: "Закрити",
-      focus: "Повідомлення ({hotkey})",
-      notification: "Повідомлення",
     },
   },
 });

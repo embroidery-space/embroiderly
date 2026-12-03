@@ -5,6 +5,25 @@ export default Object.freeze<Locale>({
   code: "en",
   dir: "ltr",
   messages: {
+    a11y: {
+      comboboxTrigger: "Show options",
+
+      editableInput: "Editable input",
+
+      numberFieldRoleDescription: "Number field",
+      numberFieldIncrement: "Increment",
+      numberFieldDecrement: "Decrement",
+
+      paginationLabel: "Pagination",
+      paginationFirst: "First page",
+      paginationPrev: "Previous page",
+      paginationNext: "Next page",
+      paginationLast: "Last page",
+      paginationPage: "Page {page}",
+
+      toastLabel: "Notification",
+      toastViewportLabel: "Notifications ({hotkey})",
+    },
     confirmDialog: {
       cancel: "Cancel",
       no: "No",
@@ -20,22 +39,12 @@ export default Object.freeze<Locale>({
       lockAspectRatio: "Lock aspect ratio",
       unlockAspectRatio: "Unlock aspect ratio",
     },
-    inputNumber: {
-      increment: "Increment",
-      decrement: "Decrement",
-    },
     inputTags: {
       deleteItem: "Delete item",
     },
     listbox: {
       search: "Search…",
       empty: "No items",
-    },
-    pagination: {
-      firstPage: "First page",
-      lastPage: "Last page",
-      prevPage: "Previous page",
-      nextPage: "Next page",
     },
     select: {
       search: "Search…",
@@ -47,8 +56,6 @@ export default Object.freeze<Locale>({
     },
     toast: {
       close: "Close",
-      focus: "Notifications ({hotkey})",
-      notification: "Notification",
     },
   },
 });
