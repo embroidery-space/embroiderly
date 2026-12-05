@@ -3,6 +3,7 @@ import type { PostHog, EventName, Properties } from "posthog-js/dist/module.slim
 import { sampleByEvent } from "posthog-js/lib/src/customizations/before-send.js";
 
 import type {
+  BrandPaletteItem,
   DisplaySettings,
   Fabric,
   Grid,
@@ -275,6 +276,13 @@ class MetricsServiceClass {
   capturePaletteItemSymbolSet(symbol?: Symbol) {
     if (symbol) this.#capture("palette_item_symbol_set", { symbol_font: symbol.font });
     else this.#capture("palette_item_symbol_removed");
+  }
+
+  capturePaletteItemThreadReplaced(thread: BrandPaletteItem) {
+    this.#capture("palette_item_thread_replaced", {
+      brand: thread.brand,
+      is_blend: !!thread.blends?.length,
+    });
   }
 
   captureLayerAdded() {

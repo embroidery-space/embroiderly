@@ -16,6 +16,7 @@ import { PaletteCatalog, PaletteDisplaySettings, PaletteList, PaletteListItem } 
 import { StitchSymbols } from "~/components/symbols/";
 import { useI18n } from "~/composables/";
 import { PaletteItem, PaletteSettings, SortPaletteBy, Symbol } from "~/lib/pattern/";
+import type { BrandPaletteItem } from "~/lib/pattern/";
 import { PaletteMode, useEditorStateStore, usePatternStore } from "~/stores/";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -307,6 +308,28 @@ function handleUnsetSymbol({ fontFamily, codePoint }: { fontFamily: string; code
   patternStore.setPaletteItemSymbol(paletteItem.index, undefined);
 }
 
+function handleReplacePaletteItemThread(thread: BrandPaletteItem) {
+  const palindex = editorStateStore.selectedPaletteItemIndex;
+  if (palindex === undefined) {
+    toast.add({ title: fluent.$t("stitch-symbols-no-palitem-selected"), color: "warning" });
+    return;
+  }
+
+  // Merging palette items is not supported, so the color must not be in the palette yet.
+  const existingItem = patternStore.pattern.palette.items.find(
+    (pi) => pi.brand === thread.brand && pi.number === thread.number,
+  );
+  if (existingItem) {
+    // Replacing a color with itself changes nothing.
+    if (existingItem.index === palindex) return;
+
+    toast.add({ title: fluent.$t("palette-catalog-color-already-in-palette"), color: "warning" });
+    return;
+  }
+
+  patternStore.setPaletteItemThread(palindex, thread);
+}
+
 async function handleAddPaletteItem(palitem: PaletteItem) {
   await patternStore.addPaletteItem(palitem);
 
@@ -450,10 +473,12 @@ async function updatePaletteDisplaySettings() {
       v-if="patternStore.pattern.palette && sectionVisibility.paletteCatalog"
       data-tour="add-color"
       :palette="patternStore.pattern.palette.items"
+      :can-replace="editorStateStore.selectedPaletteItemIndex !== undefined"
       :class="$style.section"
       @close="sectionVisibility.paletteCatalog = false"
       @add-palette-item="handleAddPaletteItem"
       @remove-palette-item="handleRemovePaletteItem"
+      @replace-palette-item="handleReplacePaletteItemThread"
     />
 
     <StitchSymbols

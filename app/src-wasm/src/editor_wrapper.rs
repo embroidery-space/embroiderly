@@ -216,6 +216,12 @@ impl EditorWrapper {
     self.set_palette_item_symbol_impl(project_id, symbol_data).await
   }
 
+  /// Replaces the thread (color) of a palette item with another one from a catalog.
+  #[wasm_bindgen(js_name = "setPaletteItemThread")]
+  pub async fn set_palette_item_thread(&self, project_id: &str, thread_data: &[u8]) -> Result<(), Error> {
+    self.set_palette_item_thread_impl(project_id, thread_data).await
+  }
+
   /// Updates pattern info.
   #[wasm_bindgen(js_name = "updatePatternInfo")]
   pub async fn update_pattern_info(&self, project_id: &str, info_data: &[u8]) -> Result<(), Error> {
@@ -842,6 +848,32 @@ impl EditorWrapper {
           palindex,
           symbol,
           old_symbol: None,
+        }),
+      )
+      .await
+  }
+
+  #[tracing::instrument(
+    name = "EditorWrapper::set_palette_item_thread",
+    level = "debug",
+    skip(self, thread_data),
+    err
+  )]
+  async fn set_palette_item_thread_impl(&self, project_id: &str, thread_data: &[u8]) -> Result<(), Error> {
+    #[derive(borsh::BorshDeserialize)]
+    struct SetThreadPayload {
+      palindex: u32,
+      thread: embroiderly_pattern::BrandPaletteItem,
+    }
+    let project_id = project_id.parse::<EmbroiderlyProjectId>()?;
+    let SetThreadPayload { palindex, thread } = borsh::from_slice(thread_data)?;
+    self
+      .dispatch(
+        project_id,
+        EditorAction::Palette(PaletteAction::SetThread {
+          palindex,
+          thread: Box::new(thread),
+          old_palitem: None,
         }),
       )
       .await

@@ -8,6 +8,10 @@ pub enum Error {
   StitchNotFound,
   #[error("Cannot remove last layer")]
   CannotRemoveLastLayer,
+  #[error("Palette item not found: {0}")]
+  PaletteItemNotFound(u32),
+  #[error("Palette item with the same brand and number already exists")]
+  PaletteItemAlreadyExists,
 }
 
 pub type Result<T> = std::result::Result<T, Error>;

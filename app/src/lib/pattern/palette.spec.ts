@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { Blend, Palette, PaletteItem, PaletteSettings } from "./palette.ts";
+import {
+  Blend,
+  BrandPaletteItem,
+  Palette,
+  PaletteItem,
+  PaletteSettings,
+  SetThreadData,
+  UpdatedPaletteItemData,
+} from "./palette.ts";
 
 describe("Palette", () => {
   const PALETTE_ITEMS = {
@@ -299,5 +307,68 @@ describe("Blend", () => {
       expect(BLENDS[0].getTitle(options)).toBe("Anchor 9159");
       expect(BLENDS[1].getTitle(options)).toBe("Madeira 0705");
     });
+  });
+});
+
+describe("Palette.set", () => {
+  const BLACK = { brand: "DMC", number: "310", name: "Black", color: "2C3225", blends: null, symbol: null };
+  const GARNET = { brand: "DMC", number: "816", name: "Garnet", color: "973E3B", blends: null, symbol: null };
+  const WHITE = { brand: "DMC", number: "blanc", name: "White", color: "FFFFFF", blends: null, symbol: null };
+
+  test("replaces item and keeps visual positions", () => {
+    const palette = new Palette({ items: [BLACK, GARNET], positions: [1, 0] });
+
+    palette.set(0, new PaletteItem(0, WHITE));
+
+    expect(palette.length).toBe(2);
+    expect(palette.get(0)!.number).toBe("blanc");
+    expect(palette.get(0)!.hex).toBe("#FFFFFF");
+    expect(palette.positions).toEqual([1, 0]);
+  });
+
+  test("ignores invalid index", () => {
+    const palette = new Palette({ items: [BLACK], positions: [0] });
+
+    palette.set(5, new PaletteItem(5, WHITE));
+
+    expect(palette.length).toBe(1);
+    expect(palette.get(0)!.number).toBe("310");
+  });
+});
+
+describe("SetThreadData", () => {
+  test("serializes palette index and catalog thread", () => {
+    const thread = new BrandPaletteItem(0, {
+      brand: "DMC",
+      number: "3825",
+      name: "Pumpkin-Pale",
+      color: "F5BA82",
+      blends: null,
+    });
+
+    const bytes = SetThreadData.serialize({ palindex: 3, thread });
+    const decoded = SetThreadData.schema.deserialize(bytes);
+
+    expect(decoded).toEqual({
+      palindex: 3,
+      thread: { brand: "DMC", number: "3825", name: "Pumpkin-Pale", color: "F5BA82", blends: null },
+    });
+  });
+});
+
+describe("UpdatedPaletteItemData", () => {
+  test("deserializes the replaced palette item", () => {
+    const bytes = UpdatedPaletteItemData.schema.serialize({
+      palindex: 2,
+      palitem: { brand: "DMC", number: "3825", name: "Pumpkin-Pale", color: "F5BA82", blends: null, symbol: null },
+    });
+
+    const { palindex, palitem } = UpdatedPaletteItemData.deserialize(bytes);
+
+    expect(palindex).toBe(2);
+    expect(palitem).toBeInstanceOf(PaletteItem);
+    expect(palitem.index).toBe(2);
+    expect(palitem.number).toBe("3825");
+    expect(palitem.hex).toBe("#F5BA82");
   });
 });

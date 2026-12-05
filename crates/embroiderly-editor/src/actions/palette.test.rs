@@ -499,3 +499,141 @@ fn test_replace_symbol_action() {
     assert!(matches!(events.last(), Some(EditorEvent::PatternChanged(id)) if *id == embproj.id));
   }
 }
+
+#[test]
+fn test_set_thread_action() {
+  use embroiderly_pattern::{BrandPaletteItem, Symbol};
+
+  let mut embproj = create_pattern_project();
+
+  // Give the palette item a symbol to make sure it is kept on replacement.
+  let symbol = Symbol {
+    char: 'Z',
+    font: "Font".to_string(),
+  };
+  embproj.pattern.palette.get_mut(0).unwrap().symbol = Some(symbol.clone());
+
+  let original = embproj.pattern.palette.get(0).unwrap().clone();
+  let palette_len = embproj.pattern.palette.len();
+  let positions = embproj.pattern.palette.positions().to_vec();
+
+  let thread = BrandPaletteItem {
+    brand: String::from("DMC"),
+    number: String::from("3825"),
+    name: String::from("Pumpkin-Pale"),
+    color: String::from("F5BA82"),
+    blends: None,
+  };
+  let mut action = EditorAction::Palette(PaletteAction::SetThread {
+    palindex: 0,
+    thread: Box::new(thread.clone()),
+    old_palitem: None,
+  });
+
+  let assert_replaced = |embproj: &EmbroiderlyProject, events: &[EditorEvent]| {
+    let palitem = embproj.pattern.palette.get(0).unwrap();
+    assert_eq!(palitem.brand, thread.brand);
+    assert_eq!(palitem.number, thread.number);
+    assert_eq!(palitem.name, thread.name);
+    assert_eq!(palitem.color, thread.color);
+    assert!(palitem.blends.is_none());
+    assert_eq!(palitem.symbol.as_ref(), Some(&symbol));
+
+    // Nothing else in the palette has changed.
+    assert_eq!(embproj.pattern.palette.len(), palette_len);
+    assert_eq!(embproj.pattern.palette.positions(), positions.as_slice());
+
+    let EditorEvent::PaletteSetThread {
+      palindex,
+      palitem: item,
+    } = &events[0]
+    else {
+      panic!("expected PaletteSetThread");
+    };
+    assert_eq!(palindex, &0);
+    assert_eq!(item.name, thread.name);
+    assert_eq!(item.color, thread.color);
+    assert_eq!(item.symbol.as_ref(), Some(&symbol));
+
+    assert!(matches!(events.last(), Some(EditorEvent::PatternChanged(id)) if *id == embproj.id));
+  };
+
+  // Test executing the action.
+  {
+    let events = action.perform(&mut embproj).unwrap();
+    assert_replaced(&embproj, &events);
+  }
+
+  // Test revoking the action (Undo).
+  {
+    let events = action.revoke(&mut embproj).unwrap();
+
+    let restored = embproj.pattern.palette.get(0).unwrap();
+    assert_eq!(restored.brand, original.brand);
+    assert_eq!(restored.number, original.number);
+    assert_eq!(restored.name, original.name);
+    assert_eq!(restored.color, original.color);
+    assert_eq!(restored.blends, original.blends);
+    assert_eq!(restored.symbol.as_ref(), Some(&symbol));
+
+    let EditorEvent::PaletteSetThread {
+      palindex,
+      palitem: item,
+    } = &events[0]
+    else {
+      panic!("expected PaletteSetThread");
+    };
+    assert_eq!(palindex, &0);
+    assert_eq!(item.number, original.number);
+    assert_eq!(item.color, original.color);
+
+    assert!(matches!(events.last(), Some(EditorEvent::PatternChanged(id)) if *id == embproj.id));
+  }
+
+  // Test executing the action again (Redo).
+  {
+    let events = action.perform(&mut embproj).unwrap();
+    assert_replaced(&embproj, &events);
+  }
+}
+
+#[test]
+fn test_set_thread_action_refuses_duplicate() {
+  use embroiderly_pattern::BrandPaletteItem;
+
+  use crate::error::Error;
+
+  let mut embproj = create_pattern_project();
+
+  // Try to replace the first palette item with a color that the second item already has.
+  let existing = embproj.pattern.palette.get(1).unwrap().clone();
+  let palette_before: Vec<_> = embproj.pattern.palette.iter().cloned().collect();
+
+  let mut action = EditorAction::Palette(PaletteAction::SetThread {
+    palindex: 0,
+    thread: Box::new(BrandPaletteItem {
+      brand: existing.brand.clone(),
+      number: existing.number.clone(),
+      name: existing.name.clone(),
+      color: existing.color.clone(),
+      blends: None,
+    }),
+    old_palitem: None,
+  });
+
+  let result = action.perform(&mut embproj);
+  assert!(matches!(result, Err(Error::PaletteItemAlreadyExists)));
+
+  // The palette is unchanged, including fields that are not compared by `PartialEq`.
+  let palette_after: Vec<_> = embproj.pattern.palette.iter().cloned().collect();
+  assert_eq!(palette_after.len(), palette_before.len());
+  for (after, before) in palette_after.iter().zip(&palette_before) {
+    assert_eq!(after.brand, before.brand);
+    assert_eq!(after.number, before.number);
+    assert_eq!(after.name, before.name);
+    assert_eq!(after.color, before.color);
+  }
+
+  // Nothing was performed, so there is nothing to undo.
+  assert!(matches!(action.revoke(&mut embproj), Err(Error::ActionNotPerformed)));
+}

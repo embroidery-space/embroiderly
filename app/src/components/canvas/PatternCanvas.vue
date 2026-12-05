@@ -134,6 +134,11 @@ function updatePatternView(pattern: Pattern) {
     (e) => patternView.updatePaletteItemSymbol((e as CustomEvent).detail.palindex),
     { signal },
   );
+  pattern.addEventListener(
+    PatternEvent.SetPaletteItemThread,
+    (e) => patternView.updatePaletteItemColor((e as CustomEvent).detail.palindex),
+    { signal },
+  );
 }
 
 watch(

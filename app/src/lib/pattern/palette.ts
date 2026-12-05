@@ -382,6 +382,12 @@ export class Palette {
 
     return removed;
   }
+
+  /** Replaces a palette item at a specific actual index, keeping its visual position. */
+  set(index: number, item: PaletteItem): void {
+    if (index < 0 || index >= this.#items.length) return;
+    this.#items[index] = item;
+  }
 }
 
 export class AddedPaletteItemData {
@@ -426,5 +432,54 @@ export class SetSymbolData {
 
   static deserialize(data: Uint8Array) {
     return new SetSymbolData(SetSymbolData.schema.deserialize(data));
+  }
+}
+
+/** A request to replace the thread (color) of a palette item with another one from a catalog. */
+export class SetThreadData {
+  palindex: number;
+  thread: BrandPaletteItem;
+
+  constructor(data: b.infer<typeof SetThreadData.schema>) {
+    this.palindex = data.palindex;
+    this.thread = new BrandPaletteItem(data.palindex, data.thread);
+  }
+
+  static readonly schema = b.struct({
+    palindex: b.u32(),
+    thread: BrandPaletteItem.schema,
+  });
+
+  static serialize(data: Pick<SetThreadData, "palindex" | "thread">) {
+    return SetThreadData.schema.serialize({
+      palindex: data.palindex,
+      thread: {
+        brand: data.thread.brand,
+        number: data.thread.number,
+        name: data.thread.name,
+        color: data.thread.hex.slice(1),
+        blends: data.thread.blends ?? null,
+      },
+    });
+  }
+}
+
+/** A palette item which thread (color) has been replaced. */
+export class UpdatedPaletteItemData {
+  palindex: number;
+  palitem: PaletteItem;
+
+  constructor(data: b.infer<typeof UpdatedPaletteItemData.schema>) {
+    this.palindex = data.palindex;
+    this.palitem = new PaletteItem(data.palindex, data.palitem);
+  }
+
+  static readonly schema = b.struct({
+    palindex: b.u32(),
+    palitem: PaletteItem.schema,
+  });
+
+  static deserialize(data: Uint8Array) {
+    return new UpdatedPaletteItemData(UpdatedPaletteItemData.schema.deserialize(data));
   }
 }

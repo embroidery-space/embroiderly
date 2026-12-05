@@ -28,6 +28,7 @@ export interface EditorEvents {
   "palette:sort": [number[]];
   "palette:reorder": [number[]];
   "palette:set_symbol": [{ palindex: number; symbol?: Symbol }];
+  "palette:set_thread": [{ palindex: number; palitem: PaletteItem }];
 
   "pattern-info:update": [PatternInfo];
 

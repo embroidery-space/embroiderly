@@ -15,6 +15,7 @@ import {
   RenamedLayerData,
   SetSymbolData,
   UpdatedLayerVisibilityData,
+  UpdatedPaletteItemData,
   deserializeStitchesEvent,
 } from "~/lib/pattern/";
 import { LoggerService } from "~/services/";
@@ -42,6 +43,10 @@ const HANDLERS: Array<(bus: EditorEventBus, payload: Uint8Array) => void> = [
   (bus, payload) => {
     const { palindex, symbol } = SetSymbolData.deserialize(payload);
     bus.emit("palette:set_symbol", { palindex, symbol });
+  },
+  (bus, payload) => {
+    const { palindex, palitem } = UpdatedPaletteItemData.deserialize(payload);
+    bus.emit("palette:set_thread", { palindex, palitem });
   },
 
   (bus, payload) => bus.emit("pattern-info:update", PatternInfo.deserialize(payload)),

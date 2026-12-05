@@ -37,6 +37,16 @@ const emits = defineEmits<{
       palindex: number;
     },
   ];
+  "option-contextmenu": [
+    {
+      /** Original event */
+      originalEvent: Event;
+      /** Triggered palitem */
+      palitem: T;
+      /** Index of the palitem in the options array */
+      palindex: number;
+    },
+  ];
   reorder: [{ oldPosition: number; newPosition: number }];
 }>();
 
@@ -99,6 +109,14 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
   const palindex = props.options?.indexOf(palitem);
   if (palindex !== undefined && palindex !== -1) emits("option-dblclick", { originalEvent, palitem, palindex });
 }
+
+function handleOptionContextMenu({ originalEvent, item }: { originalEvent: MouseEvent; item: PalitemObject["value"] }) {
+  const palitem = items.value.find((i) => isEqual(i.value, item))?.palitem;
+  if (!palitem) return;
+
+  const palindex = props.options?.indexOf(palitem);
+  if (palindex !== undefined && palindex !== -1) emits("option-contextmenu", { originalEvent, palitem, palindex });
+}
 </script>
 
 <template>
@@ -120,6 +138,7 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
       :style="{ '--palette-cols': displaySettings.columnsNumber }"
       :class="$style.listbox"
       @option-dblclick="handleOptionDoubleClick"
+      @option-contextmenu="handleOptionContextMenu"
     >
       <template #option="{ item }">
         <slot

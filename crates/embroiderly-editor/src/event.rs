@@ -32,6 +32,10 @@ pub enum EditorEvent {
     palindex: u32,
     symbol: Option<Symbol>,
   },
+  PaletteSetThread {
+    palindex: u32,
+    palitem: PaletteItem,
+  },
 
   PatternInfoUpdate(PatternInfo),
 

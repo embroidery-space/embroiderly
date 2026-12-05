@@ -230,6 +230,44 @@ export class PatternView extends Container {
     }
   }
 
+  /** Recolors all stitches that reference the given palette item. */
+  updatePaletteItemColor(palindex: number) {
+    const color = this.#palette[palindex]!.color;
+
+    for (const lc of this.#layerContainers.values()) {
+      // Particles have static colors, so the container must be told to re-upload them.
+      for (const container of [lc.fullstitches, lc.petitestitches, lc.halfstitches, lc.quarterstitches]) {
+        let changed = false;
+        for (const child of container.particleChildren) {
+          const particle = child as StitchParticle;
+          if (particle.stitch.palindex !== palindex) continue;
+          particle.tint = color;
+          changed = true;
+        }
+        if (changed) container.update();
+      }
+
+      // Line stitches have the color baked into their strokes, so they are redrawn.
+      for (const container of [lc.backstitches, lc.straightstitches]) {
+        const toRedraw = container.children.filter(
+          (child) => (child as StitchGraphics).stitch.palindex === palindex,
+        ) as StitchGraphics[];
+        for (const graphics of toRedraw) {
+          graphics.removeFromParent();
+          graphics.destroy();
+          this.addLineStitch(graphics.stitch as LineStitch, lc);
+        }
+      }
+
+      for (const container of [lc.frenchknots, lc.beads]) {
+        for (const child of container.children) {
+          const graphics = child as StitchGraphics;
+          if (graphics.stitch.palindex === palindex) graphics.tint = color;
+        }
+      }
+    }
+  }
+
   private addSymbol(stitch: Stitch, lc: LayerContainers) {
     if (stitch instanceof LineStitch || stitch instanceof NodeStitch) return;
 

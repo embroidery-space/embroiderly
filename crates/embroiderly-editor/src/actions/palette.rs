@@ -1,4 +1,4 @@
-use embroiderly_pattern::{EmbroiderlyProject, PaletteItem, PaletteSettings, Stitch, Symbol};
+use embroiderly_pattern::{BrandPaletteItem, EmbroiderlyProject, PaletteItem, PaletteSettings, Stitch, Symbol};
 
 use crate::EditorEvent;
 use crate::error::{Error, Result};
@@ -41,6 +41,13 @@ pub enum PaletteAction {
     palindex: u32,
     symbol: Option<Symbol>,
     old_symbol: Option<Option<Symbol>>,
+  },
+  /// Replaces the thread (brand, number, name, color and blends) of a palette item, keeping its symbol.
+  /// Stitches reference palette items by index, so the whole pattern gets recolored.
+  SetThread {
+    palindex: u32,
+    thread: Box<BrandPaletteItem>,
+    old_palitem: Option<Box<PaletteItem>>,
   },
 }
 
@@ -142,6 +149,41 @@ impl PaletteAction {
           EditorEvent::PatternChanged(embproj.id),
         ])
       }
+      Self::SetThread {
+        palindex,
+        thread,
+        old_palitem,
+      } => {
+        // Merging palette items is not supported, so refuse to create a duplicate.
+        let is_duplicate =
+          embproj.pattern.palette.iter().enumerate().any(|(index, item)| {
+            index as u32 != *palindex && item.brand == thread.brand && item.number == thread.number
+          });
+        if is_duplicate {
+          return Err(Error::PaletteItemAlreadyExists);
+        }
+
+        let palitem = embproj
+          .pattern
+          .palette
+          .get_mut(*palindex)
+          .ok_or(Error::PaletteItemNotFound(*palindex))?;
+        old_palitem.get_or_insert_with(|| Box::new(palitem.clone()));
+
+        palitem.brand.clone_from(&thread.brand);
+        palitem.number.clone_from(&thread.number);
+        palitem.name.clone_from(&thread.name);
+        palitem.color.clone_from(&thread.color);
+        palitem.blends.clone_from(&thread.blends);
+
+        Ok(vec![
+          EditorEvent::PaletteSetThread {
+            palindex: *palindex,
+            palitem: palitem.clone(),
+          },
+          EditorEvent::PatternChanged(embproj.id),
+        ])
+      }
     }
   }
 
@@ -223,6 +265,24 @@ impl PaletteAction {
           EditorEvent::PaletteSetSymbol {
             palindex: *palindex,
             symbol: old,
+          },
+          EditorEvent::PatternChanged(embproj.id),
+        ])
+      }
+      Self::SetThread {
+        palindex, old_palitem, ..
+      } => {
+        let old = old_palitem.take().ok_or(Error::ActionNotPerformed)?;
+        let palitem = embproj
+          .pattern
+          .palette
+          .get_mut(*palindex)
+          .ok_or(Error::PaletteItemNotFound(*palindex))?;
+        palitem.clone_from(&old);
+        Ok(vec![
+          EditorEvent::PaletteSetThread {
+            palindex: *palindex,
+            palitem: *old,
           },
           EditorEvent::PatternChanged(embproj.id),
         ])

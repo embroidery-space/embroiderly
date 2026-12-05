@@ -6,7 +6,7 @@ import { Fabric } from "./fabric.ts";
 import { ReferenceImage, ReferenceImageSettings } from "./image.ts";
 import { Layer, LayerVisibility, Layers } from "./layers.ts";
 import { Palette, PaletteSettings } from "./palette.ts";
-import type { Symbol } from "./palette.ts";
+import type { PaletteItem, Symbol } from "./palette.ts";
 import { PatternPdf } from "./pattern-pdf.ts";
 import { FullStitch, PartStitch, LineStitch, NodeStitch } from "./stitches.ts";
 import type { Stitch } from "./stitches.ts";
@@ -160,6 +160,14 @@ export class Pattern extends EventTarget {
     this.dispatchEvent(new CustomEvent(PatternEvent.SetPaletteItemSymbol, { detail: { palindex, symbol } }));
   }
 
+  setPaletteItemThread(palindex: number, palitem: PaletteItem) {
+    if (!this.#palette.get(palindex)) return;
+
+    this.#palette.set(palindex, palitem);
+
+    this.dispatchEvent(new CustomEvent(PatternEvent.SetPaletteItemThread, { detail: { palindex, palitem } }));
+  }
+
   get fabric() {
     return this.#fabric;
   }
@@ -296,6 +304,7 @@ export const enum PatternEvent {
   RemovePaletteItem = "palette:remove_palette_item",
   UpdatePaletteDisplaySettings = "palette:update_display_settings",
   SetPaletteItemSymbol = "palette:set_symbol",
+  SetPaletteItemThread = "palette:set_thread",
 
   UpdateDisplaySettings = "display:update",
   UpdateDisplayMode = "display:set_mode",

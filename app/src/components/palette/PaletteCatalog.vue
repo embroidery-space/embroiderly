@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, DropdownMenu, useConfirm, useToast } from "@embroiderly/ui";
-import type { DropdownMenuItem } from "@embroiderly/ui";
+import { Button, ContextMenu, DropdownMenu, useConfirm, useToast } from "@embroiderly/ui";
+import type { ContextMenuItem, DropdownMenuItem } from "@embroiderly/ui";
 
 import { useFuse } from "@vueuse/integrations/useFuse";
 import { useTemplateRef, ref, computed, shallowRef } from "vue";
@@ -12,10 +12,15 @@ import { LoggerService, MetricsService } from "~/services/";
 
 import { PaletteSection, PaletteList, PaletteListItem, PaletteSelect } from ".";
 
-const { palette } = defineProps<{ palette: readonly PaletteItem[] }>();
+const { palette, canReplace = false } = defineProps<{
+  palette: readonly PaletteItem[];
+  /** Whether a palette item is selected, so its color can be replaced. */
+  canReplace?: boolean;
+}>();
 const emit = defineEmits<{
   addPaletteItem: [palitem: PaletteItem];
   removePaletteItem: [palindex: number];
+  replacePaletteItem: [thread: BrandPaletteItem];
 }>();
 
 const PALETTE_CATALOG_DISPLAY_SETTINGS = new PaletteSettings({
@@ -98,6 +103,20 @@ async function importPalettes() {
   }
 }
 
+/** A catalog color which was right-clicked last. */
+const contextMenuTarget = shallowRef<BrandPaletteItem>();
+const contextMenuOptions = computed<ContextMenuItem[][]>(() => [
+  [
+    {
+      label: fluent.$t("palette-catalog-ctx-menu-replace-color"),
+      disabled: !canReplace || !contextMenuTarget.value,
+      onSelect: () => {
+        if (contextMenuTarget.value) emit("replacePaletteItem", contextMenuTarget.value);
+      },
+    },
+  ],
+]);
+
 function handlePaletteCatalogOptionDoubleClick(option: BrandPaletteItem) {
   const palindex = palette.findIndex((palitem) => palitem.brand === option.brand && palitem.number === option.number);
   if (palindex === -1) emit("addPaletteItem", option);
@@ -107,40 +126,43 @@ function handlePaletteCatalogOptionDoubleClick(option: BrandPaletteItem) {
 
 <template>
   <PaletteSection :title="$t('palette-catalog')">
-    <PaletteList
-      v-model:filter-value="searchQuery"
-      :model-value="palette.map((pi) => ({ brand: pi.brand, number: pi.number }))"
-      :options="results.map((r) => r.item)"
-      :option-value="(pi) => ({ brand: pi.brand, number: pi.number })"
-      :display-settings="PALETTE_CATALOG_DISPLAY_SETTINGS"
-      :filter-input="{ ...$ta('palette-catalog-search') }"
-      multiple
-      @option-dblclick="({ palitem }) => handlePaletteCatalogOptionDoubleClick(palitem)"
-    >
-      <template #header>
-        <div :class="$style.header">
-          <PaletteSelect ref="palette-select" variant="outline" @palette-loaded="selectedPalette = $event" />
+    <ContextMenu :items="contextMenuOptions">
+      <PaletteList
+        v-model:filter-value="searchQuery"
+        :model-value="palette.map((pi) => ({ brand: pi.brand, number: pi.number }))"
+        :options="results.map((r) => r.item)"
+        :option-value="(pi) => ({ brand: pi.brand, number: pi.number })"
+        :display-settings="PALETTE_CATALOG_DISPLAY_SETTINGS"
+        :filter-input="{ ...$ta('palette-catalog-search') }"
+        multiple
+        @option-dblclick="({ palitem }) => handlePaletteCatalogOptionDoubleClick(palitem)"
+        @option-contextmenu="({ palitem }) => (contextMenuTarget = palitem)"
+      >
+        <template #header>
+          <div :class="$style.header" @contextmenu.stop.prevent>
+            <PaletteSelect ref="palette-select" variant="outline" @palette-loaded="selectedPalette = $event" />
 
-          <DropdownMenu :items="paletteCatalogMenuOptions" :content="{ align: 'end' }">
-            <Button
-              :aria-label="$t('palette-catalog-menu')"
-              :loading="importingPalettes"
-              color="neutral"
-              variant="outline"
-              icon="menu"
-            />
-          </DropdownMenu>
-        </div>
-      </template>
+            <DropdownMenu :items="paletteCatalogMenuOptions" :content="{ align: 'end' }">
+              <Button
+                :aria-label="$t('palette-catalog-menu')"
+                :loading="importingPalettes"
+                color="neutral"
+                variant="outline"
+                icon="menu"
+              />
+            </DropdownMenu>
+          </div>
+        </template>
 
-      <template #option="{ option, displaySettings }">
-        <PaletteListItem
-          :palette-item="option"
-          :selected="palette.some((palitem) => palitem.brand === option.brand && palitem.number === option.number)"
-          :display-settings="displaySettings"
-        />
-      </template>
-    </PaletteList>
+        <template #option="{ option, displaySettings }">
+          <PaletteListItem
+            :palette-item="option"
+            :selected="palette.some((palitem) => palitem.brand === option.brand && palitem.number === option.number)"
+            :display-settings="displaySettings"
+          />
+        </template>
+      </PaletteList>
+    </ContextMenu>
   </PaletteSection>
 </template>
 

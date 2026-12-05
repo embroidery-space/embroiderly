@@ -11,6 +11,7 @@ import {
   PaletteSettings,
   SortPaletteBy,
   SetSymbolData,
+  SetThreadData,
   DisplayMode,
   DisplaySettings,
   PatternInfo,
@@ -18,7 +19,7 @@ import {
   PatternPdf,
   serializeStitch,
 } from "~/lib/pattern/";
-import type { Stitch, Symbol } from "~/lib/pattern/";
+import type { BrandPaletteItem, Stitch, Symbol } from "~/lib/pattern/";
 import { MetricsService } from "~/services";
 
 export const usePatternStore = defineStore("embroiderly-pattern", () => {
@@ -143,6 +144,16 @@ export const usePatternStore = defineStore("embroiderly-pattern", () => {
   }
   events.on("palette:set_symbol", ({ palindex, symbol }) => {
     pattern.value.setPaletteItemSymbol(palindex, symbol);
+    triggerRef(pattern);
+  });
+
+  async function setPaletteItemThread(palindex: number, thread: BrandPaletteItem) {
+    if (pattern.value.isNil) return;
+    await editor.setPaletteItemThread(pattern.value.id, SetThreadData.serialize({ palindex, thread }));
+    MetricsService.capturePaletteItemThreadReplaced(thread);
+  }
+  events.on("palette:set_thread", ({ palindex, palitem }) => {
+    pattern.value.setPaletteItemThread(palindex, palitem);
     triggerRef(pattern);
   });
 
@@ -301,6 +312,7 @@ export const usePatternStore = defineStore("embroiderly-pattern", () => {
     sortPaletteBy,
     reorderPaletteItems,
     setPaletteItemSymbol,
+    setPaletteItemThread,
     addStitch,
     removeStitch,
     removeStitchAt,

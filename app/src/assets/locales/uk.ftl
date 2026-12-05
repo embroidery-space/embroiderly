@@ -497,6 +497,9 @@ palette-catalog-import-failed-files =
 
 palette-catalog-load-failure = Не вдалося завантажити палітру { $palette }
 
+palette-catalog-ctx-menu-replace-color = Замінити колір
+palette-catalog-color-already-in-palette = Цей колір уже є в палітрі
+
 ## Stitch symbols panel.
 
 stitch-symbols = Символи

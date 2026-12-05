@@ -494,6 +494,9 @@ palette-catalog-import-failed-files =
 
 palette-catalog-load-failure = Failed to load palette { $palette }
 
+palette-catalog-ctx-menu-replace-color = Replace Color
+palette-catalog-color-already-in-palette = This color is already in the palette
+
 ## Stitch symbols.
 
 stitch-symbols = Symbols
