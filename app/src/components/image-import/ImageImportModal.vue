@@ -220,7 +220,7 @@ onUnmounted(() => service.destroy());
           </FormFieldSet>
         </div>
 
-        <Separator decorative :orientation="isMobilePortrait ? 'horizontal' : 'vertical'" size="sm" />
+        <Separator decorative :orientation="isMobilePortrait ? 'horizontal' : 'vertical'" />
 
         <BlockUI ref="drop-zone" :blocked="importing || isOverDropZone" :class="$style.preview">
           <Progress v-if="importing" size="sm" :class="$style.progress" />
