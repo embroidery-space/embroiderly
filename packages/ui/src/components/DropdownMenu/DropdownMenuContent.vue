@@ -143,7 +143,7 @@ function normalizeChildren(children: DropdownMenuItem[] | DropdownMenuItem[][]):
           </span>
 
           <span v-if="item.shortcut" data-slot="item-kbd" :class="$style.itemKbd">
-            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" size="sm" />
+            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
           </span>
         </DropdownMenu.Item>
       </template>

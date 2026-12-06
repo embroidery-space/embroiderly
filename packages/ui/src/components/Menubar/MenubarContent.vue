@@ -137,7 +137,7 @@ function normalizeChildren(children: MenubarItem[] | MenubarItem[][]): MenubarIt
           </span>
 
           <span v-if="item.shortcut" data-slot="item-kbd" :class="$style.itemKbd">
-            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" size="sm" />
+            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
           </span>
         </Menubar.Item>
       </template>

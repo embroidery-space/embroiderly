@@ -137,7 +137,7 @@ function normalizeChildren(children: ContextMenuItem[] | ContextMenuItem[][]): C
           </span>
 
           <span v-if="item.shortcut" data-slot="item-kbd" :class="$style.itemKbd">
-            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" size="sm" />
+            <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
           </span>
         </ContextMenu.Item>
       </template>

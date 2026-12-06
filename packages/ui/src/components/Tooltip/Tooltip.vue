@@ -74,7 +74,7 @@ const portalProps = usePortal(toRef(() => props.portal));
       <Tooltip.Content v-bind="contentProps" data-slot="content" :class="$style.content">
         <span v-if="text" data-slot="text" :class="$style.text">{{ text }}</span>
         <span v-if="shortcut" data-slot="kbds" :class="$style.kbds">
-          <Kbd v-for="(key, i) in parseShortcutDisplay(shortcut)" :key="i" :value="key" size="sm" />
+          <Kbd v-for="(key, i) in parseShortcutDisplay(shortcut)" :key="i" :value="key" />
         </span>
         <Tooltip.Arrow data-slot="arrow" :class="$style.arrow" />
       </Tooltip.Content>
