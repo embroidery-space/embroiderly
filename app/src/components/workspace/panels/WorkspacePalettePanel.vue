@@ -496,7 +496,7 @@ async function updatePaletteDisplaySettings() {
   column-gap: calc(var(--spacing) * 1);
 }
 
-button.save[data-slot="base"] {
+button.save[data-slot="button"] {
   flex-grow: 1;
   justify-content: center;
 
@@ -518,7 +518,7 @@ button.save[data-slot="base"] {
   text-wrap: nowrap;
 }
 
-.rainbow > [data-slot="leading-icon"] {
+.rainbow > [data-slot="button-leading-icon"] {
   animation: var(--animate-rainbow-shine);
 }
 

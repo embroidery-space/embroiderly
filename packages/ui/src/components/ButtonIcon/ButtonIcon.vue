@@ -25,8 +25,9 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<ButtonIconProps>();
 const buttonProps = computed<Partial<ButtonProps>>(() => ({
   href: props.href,
-  target: props.href,
+  target: props.target,
   rel: props.rel,
+  type: props.type,
 
   icon: props.icon,
 
@@ -35,6 +36,7 @@ const buttonProps = computed<Partial<ButtonProps>>(() => ({
   size: props.size,
 
   loading: props.loading,
+  loadingAuto: props.loadingAuto,
   disabled: props.disabled,
 
   loadingIcon: props.loadingIcon,

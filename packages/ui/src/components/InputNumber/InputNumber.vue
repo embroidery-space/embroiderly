@@ -177,7 +177,7 @@ const hasButtons = computed(() => props.increment || props.decrement);
 
   padding-inline-end: calc(var(--spacing) * 1);
 
-  &[data-slot="buttons"] > button[data-slot="base"] {
+  &[data-slot="buttons"] > button[data-slot="button"] {
     scale: 80%;
 
     padding-block: 0;

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Primitive } from "reka-ui";
 import { computed, ref } from "vue";
 
 import { useComponentIcons } from "../../composables/useComponentIcons.ts";
@@ -17,6 +16,12 @@ export interface ButtonProps extends UseComponentIconsProps {
   target?: "_self" | "_blank" | "_parent" | "_top" | (string & {});
   /** Overrides the auto-computed rel attribute for anchor buttons. */
   rel?: string;
+
+  /**
+   * The type of the native `<button>`. Ignored for anchor buttons.
+   * @default "button"
+   */
+  type?: "button" | "submit" | "reset";
 
   /**
    * The color scheme of the button.
@@ -37,7 +42,7 @@ export interface ButtonProps extends UseComponentIconsProps {
   /** Set loading state automatically based on the `@click` promise state. */
   loadingAuto?: boolean;
 
-  /** Whether the button is disabled. */
+  /** Whether the button is disabled. Has no effect on anchor buttons. */
   disabled?: boolean;
   /** Render the button with equal padding on all sides. */
   square?: boolean;
@@ -52,6 +57,8 @@ export interface ButtonSlots {
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
+  type: "button",
+
   color: "primary",
   variant: "solid",
   size: "md",
@@ -60,9 +67,10 @@ defineSlots<ButtonSlots>();
 
 const loadingAutoState = ref(false);
 const isLoading = computed(() => props.loading || (props.loadingAuto && loadingAutoState.value));
+const isInactive = computed(() => props.disabled || isLoading.value);
 
 async function onClickWrapper(event: MouseEvent) {
-  if (props.disabled || isLoading.value) return;
+  if (isInactive.value) return;
   loadingAutoState.value = true;
   try {
     const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick];
@@ -89,17 +97,16 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
 </script>
 
 <template>
-  <Primitive
-    :as="props.href ? 'a' : 'button'"
-    :href="props.href && !(props.disabled || isLoading) ? props.href : undefined"
-    :target="props.href ? target : undefined"
-    :rel="getLinkRel({ href: props.href, rel: props.rel })"
-    :disabled="!props.href ? disabled || isLoading : undefined"
-    :aria-disabled="disabled || isLoading"
-    :tabindex="(disabled || isLoading) && props.href ? -1 : undefined"
-    data-slot="base"
+  <component
+    :is="href ? 'a' : 'button'"
+    :type="!href ? type : undefined"
+    :disabled="!href ? isInactive : undefined"
+    :href="href"
+    :target="href ? target : undefined"
+    :rel="getLinkRel({ href, rel })"
+    data-slot="button"
     :class="[
-      $style.base,
+      $style.button,
       $style[`color-${color}`],
       $style[`variant-${variant}`],
       $style[`size-${size}`],
@@ -112,13 +119,13 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
         v-if="isLeading && leadingIconName"
         aria-hidden="true"
         :name="leadingIconName"
-        data-slot="leading-icon"
+        data-slot="button-leading-icon"
         :class="[$style.leadingIcon, { [$style.loading]: isLeadingSpinning }]"
       />
     </slot>
 
     <slot>
-      <span v-if="label" data-slot="label" :class="$style.label">{{ label }}</span>
+      <span v-if="label" data-slot="button-label" :class="$style.label">{{ label }}</span>
     </slot>
 
     <slot name="trailing">
@@ -126,15 +133,15 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
         v-if="isTrailing && trailingIconName"
         aria-hidden="true"
         :name="trailingIconName"
-        data-slot="trailing-icon"
+        data-slot="button-trailing-icon"
         :class="[$style.trailingIcon, { [$style.loading]: isTrailingSpinning }]"
       />
     </slot>
-  </Primitive>
+  </component>
 </template>
 
 <style module>
-.base {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;

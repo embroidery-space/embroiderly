@@ -219,7 +219,7 @@ async function reset() {
 }
 
 /* Outweighs the size variants of `Button`. */
-button.check[data-slot="base"] {
+button.check[data-slot="button"] {
   justify-content: center;
 
   width: 100%;

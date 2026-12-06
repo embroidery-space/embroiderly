@@ -178,7 +178,7 @@ onMounted(async () => {
 }
 
 /* Outweighs the size variants of `Button`. */
-button.link[data-slot="base"] {
+button.link[data-slot="button"] {
   padding: 0;
 }
 </style>

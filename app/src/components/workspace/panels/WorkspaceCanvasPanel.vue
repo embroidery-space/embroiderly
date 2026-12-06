@@ -167,7 +167,7 @@ watch(collapsed, (value) => {
             :icon="open ? 'close' : 'layers'"
             :disabled="disabled"
             :tooltip="$t('canvas-layers')"
-            side="left"
+            :tooltip-options="{ side: 'left' }"
           />
         </template>
 

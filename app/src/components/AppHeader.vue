@@ -503,7 +503,7 @@ useShortcuts({
   }
 }
 
-.tabs button.close[data-slot="base"] {
+.tabs button.close[data-slot="button"] {
   padding: 0;
 
   &.active {

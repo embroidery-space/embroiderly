@@ -207,7 +207,7 @@ function createPattern() {
   }
 }
 
-button.link[data-slot="base"] {
+button.link[data-slot="button"] {
   padding: 0;
 
   font-size: var(--text-base);
@@ -238,7 +238,7 @@ button.link[data-slot="base"] {
   max-width: max-content;
 }
 
-button.action[data-slot="base"] {
+button.action[data-slot="button"] {
   justify-content: flex-start;
 
   font-size: var(--text-base);

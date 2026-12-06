@@ -267,7 +267,7 @@ input.invalid[data-slot="base"] {
   align-items: center;
 }
 
-button.add[data-slot="base"] {
+button.add[data-slot="button"] {
   border-radius: calc(infinity * 1px);
 }
 
