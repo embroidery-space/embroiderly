@@ -102,7 +102,6 @@ const hasTitle = computed(() => !!props.title || !!slots.title);
       v-if="remaining > 0 && totalDuration"
       :model-value="(remaining / totalDuration) * 100"
       :color="color"
-      size="sm"
       data-slot="progress"
       :class="$style.progress"
     />

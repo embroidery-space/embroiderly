@@ -394,7 +394,7 @@ onUnmounted(() => service.destroy());
           :class="$style.previewPanel"
         >
           <BlockUI :blocked="previewInProgress" :class="$style.previewContent">
-            <Progress v-if="previewInProgress" size="sm" :class="$style.previewProgress" />
+            <Progress v-if="previewInProgress" :class="$style.previewProgress" />
             <canvas ref="canvas"></canvas>
           </BlockUI>
 

@@ -2,26 +2,17 @@
 import Progress from "../Progress.vue";
 import type { ProgressProps } from "../Progress.vue";
 
-withDefaults(defineProps<ProgressProps & { modelValue?: number | null }>(), {
-  orientation: "horizontal",
-  modelValue: null,
-});
+defineProps<ProgressProps>();
 </script>
 
 <template>
-  <div id="progress-demo" :class="orientation">
-    <Progress :model-value="modelValue" :orientation="orientation" :color="color" :size="size" />
+  <div id="progress-demo">
+    <Progress :value="value" :color="color" />
   </div>
 </template>
 
 <style>
 #progress-demo {
-  &.horizontal {
-    width: calc(var(--spacing) * 96);
-  }
-
-  &.vertical {
-    height: calc(var(--spacing) * 48);
-  }
+  width: calc(var(--spacing) * 96);
 }
 </style>

@@ -1,135 +1,53 @@
 <script setup lang="ts">
-import { Progress } from "reka-ui/namespaced";
 import { computed } from "vue";
 
 export interface ProgressProps {
-  /**
-   * The orientation of the progress bar.
-   * @default "horizontal"
-   */
-  orientation?: "horizontal" | "vertical";
+  /** The progress value (0–100). When omitted, the progress bar is indeterminate. */
+  value?: number;
 
   /**
    * The color of the progress bar.
    * @default "primary"
    */
   color?: "primary" | "error" | "warning" | "success" | "info" | "help" | "neutral";
-  /**
-   * The size of the progress bar.
-   * @default "md"
-   */
-  size?: "xs" | "sm" | "md" | "lg" | "xl";
 }
 
-/**
- * The progress value (0–100). When `null`, the progress bar is indeterminate.
- * @default null
- */
-const modelValue = defineModel<number | null>({ default: null });
-const props = withDefaults(defineProps<ProgressProps>(), {
-  orientation: "horizontal",
-  color: "primary",
-  size: "md",
-});
+const { value, color = "primary" } = defineProps<ProgressProps>();
 
-const percent = computed(() => {
-  if (modelValue.value === null) return undefined;
-  return Math.max(0, Math.min(100, Math.round(modelValue.value)));
-});
-
-const indicatorStyle = computed(() => {
-  if (percent.value === undefined) return undefined;
-  if (props.orientation === "vertical") {
-    return { transform: `translateY(-${100 - percent.value}%)` };
-  }
-  return { transform: `translateX(-${100 - percent.value}%)` };
-});
+const percent = computed(() => (value === undefined ? undefined : Math.max(0, Math.min(100, Math.round(value)))));
 </script>
 
 <template>
-  <Progress.Root
-    :model-value="modelValue"
-    data-slot="base"
-    :class="[$style.base, $style[`orientation-${orientation}`], $style[`color-${color}`], $style[`size-${size}`]]"
-    style="transform: translateZ(0)"
+  <div
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    :aria-valuenow="percent"
+    data-slot="progress"
+    :class="[$style.progress, $style[`color-${color}`]]"
   >
-    <Progress.Indicator data-slot="indicator" :class="$style.indicator" :style="indicatorStyle" />
-  </Progress.Root>
+    <div data-slot="progress-indicator" :class="$style.progressIndicator"></div>
+  </div>
 </template>
 
 <style module>
-.base {
+.progress {
   position: relative;
 
   overflow: hidden;
 
+  width: 100%;
+  height: calc(var(--spacing) * 1);
+
   border-radius: calc(infinity * 1px);
 
   background-color: var(--background-color-accented);
-
-  &.orientation-horizontal {
-    width: 100%;
-
-    &.size-xs {
-      height: calc(var(--spacing) * 0.5);
-    }
-
-    &.size-sm {
-      height: calc(var(--spacing) * 1);
-    }
-
-    &.size-md {
-      height: calc(var(--spacing) * 2);
-    }
-
-    &.size-lg {
-      height: calc(var(--spacing) * 3);
-    }
-
-    &.size-xl {
-      height: calc(var(--spacing) * 4);
-    }
-  }
-
-  &.orientation-vertical {
-    height: 100%;
-
-    &.size-xs {
-      width: calc(var(--spacing) * 0.5);
-    }
-
-    &.size-sm {
-      width: calc(var(--spacing) * 1);
-    }
-
-    &.size-md {
-      width: calc(var(--spacing) * 2);
-    }
-
-    &.size-lg {
-      width: calc(var(--spacing) * 3);
-    }
-
-    &.size-xl {
-      width: calc(var(--spacing) * 4);
-    }
-  }
 }
 
-.indicator {
+.progress-indicator {
   width: 100%;
   height: 100%;
   border-radius: calc(infinity * 1px);
-
-  &[data-state="indeterminate"] {
-    .orientation-horizontal > & {
-      animation: global(carousel) 2s ease-in-out infinite;
-    }
-
-    .orientation-vertical > & {
-      animation: global(carousel-vertical) 2s ease-in-out infinite;
-    }
-  }
 
   .color-primary > & {
     background-color: var(--color-primary);
@@ -157,6 +75,14 @@ const indicatorStyle = computed(() => {
 
   .color-neutral > & {
     background-color: var(--background-color-inverted);
+  }
+
+  .progress[aria-valuenow] > & {
+    transform: translateX(calc((v-bind(percent) - 100) * 1%));
+  }
+
+  .progress:not([aria-valuenow]) > & {
+    animation: global(carousel) 2s ease-in-out infinite;
   }
 }
 </style>

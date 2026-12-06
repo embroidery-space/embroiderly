@@ -223,7 +223,7 @@ onUnmounted(() => service.destroy());
         <Separator decorative :orientation="isMobilePortrait ? 'horizontal' : 'vertical'" />
 
         <BlockUI ref="drop-zone" :blocked="importing || isOverDropZone" :class="$style.preview">
-          <Progress v-if="importing" size="sm" :class="$style.progress" />
+          <Progress v-if="importing" :class="$style.progress" />
 
           <PatternCanvas
             :pattern="preview?.pattern"
@@ -311,7 +311,7 @@ onUnmounted(() => service.destroy());
   min-height: 0;
 }
 
-.progress[data-slot="base"] {
+.progress[data-slot="progress"] {
   position: absolute;
   top: 0;
 

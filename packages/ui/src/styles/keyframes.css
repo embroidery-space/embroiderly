@@ -20,16 +20,6 @@
   }
 }
 
-@keyframes carousel-vertical {
-  from {
-    transform: translateY(-100%);
-  }
-
-  to {
-    transform: translateY(100%);
-  }
-}
-
 @keyframes collapsible-down {
   from {
     height: 0;
