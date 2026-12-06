@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false });
 </template>
 
 <style>
-.select-demo [data-slot="container"] > [data-slot="root"] {
+.select-demo [data-slot="form-field-content"] > [data-slot="root"] {
   width: calc(var(--spacing) * 48);
 }
 </style>

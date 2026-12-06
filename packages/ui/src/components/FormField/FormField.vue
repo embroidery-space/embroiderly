@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Label } from "reka-ui";
 import { computed, inject, provide, ref, useId } from "vue";
 
 import { formContextKey, formFieldKey, inputIdKey } from "../../composables/useFormField.ts";
@@ -20,7 +19,7 @@ export interface FormFieldProps {
 }
 
 export interface FormFieldSlots {
-  default(props: { error: string | undefined }): any;
+  default(): any;
 }
 
 const props = defineProps<FormFieldProps>();
@@ -53,29 +52,34 @@ provide(
 </script>
 
 <template>
-  <div data-slot="root" :class="$style.root">
-    <div v-if="label || description" data-slot="wrapper">
-      <div v-if="label" data-slot="label-wrapper" :class="$style.labelWrapper">
-        <Label :id="`${ariaId}-label`" :for="id" data-slot="label" :class="$style.label">
+  <div data-slot="form-field" :class="$style.formField">
+    <div v-if="label || description" data-slot="form-field-header">
+      <div v-if="label" data-slot="form-field-label-row" :class="$style.formFieldLabelRow">
+        <label :id="`${ariaId}-label`" :for="id" data-slot="form-field-label" :class="$style.formFieldLabel">
           {{ label }}
-        </Label>
-        <span v-if="hint" :id="`${ariaId}-hint`" data-slot="hint" :class="$style.hint">
+        </label>
+        <span v-if="hint" :id="`${ariaId}-hint`" data-slot="form-field-hint" :class="$style.formFieldHint">
           {{ hint }}
         </span>
       </div>
 
-      <p v-if="description" :id="`${ariaId}-description`" data-slot="description" :class="$style.description">
+      <p
+        v-if="description"
+        :id="`${ariaId}-description`"
+        data-slot="form-field-description"
+        :class="$style.formFieldDescription"
+      >
         {{ description }}
       </p>
     </div>
 
-    <div :class="[(label || description) && $style.container]" data-slot="container">
-      <slot :error="error" />
+    <div data-slot="form-field-content" :class="[(label || description) && $style.formFieldContent]">
+      <slot />
 
-      <p v-if="error" :id="`${ariaId}-error`" data-slot="error" :class="$style.error">
+      <p v-if="error" :id="`${ariaId}-error`" data-slot="form-field-error" :class="$style.formFieldError">
         {{ error }}
       </p>
-      <p v-else-if="help" :id="`${ariaId}-help`" data-slot="help" :class="$style.help">
+      <p v-else-if="help" :id="`${ariaId}-help`" data-slot="form-field-help" :class="$style.formFieldHelp">
         {{ help }}
       </p>
     </div>
@@ -83,50 +87,50 @@ provide(
 </template>
 
 <style module>
-.root {
+.form-field {
   width: 100%;
 
   font-size: var(--text-sm);
 
   /* Stretches the control. */
-  > [data-slot="container"] > :first-child {
+  > [data-slot="form-field-content"] > :first-child {
     width: 100%;
   }
 }
 
-.label-wrapper {
+.form-field-label-row {
   display: flex;
   gap: calc(var(--spacing) * 1);
   align-items: center;
   justify-content: space-between;
 }
 
-.label {
+.form-field-label {
   display: block;
 
   font-weight: 500;
   color: var(--text-color-default);
 }
 
-.hint {
+.form-field-hint {
   color: var(--text-color-muted);
 }
 
-.description {
+.form-field-description {
   color: var(--text-color-muted);
 }
 
-.container {
+.form-field-content {
   margin-top: calc(var(--spacing) * 1);
 }
 
-.help {
+.form-field-help {
   margin-top: calc(var(--spacing) * 1);
 
   color: var(--text-color-muted);
 }
 
-.error {
+.form-field-error {
   margin-top: calc(var(--spacing) * 1);
 
   color: var(--color-error);
