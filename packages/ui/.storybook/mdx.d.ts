@@ -1,4 +1,4 @@
 declare module "*.mdx" {
-  const MDXComponent: (props: Record<string, unknown>) => unknown;
+  const MDXComponent: any;
   export default MDXComponent;
 }

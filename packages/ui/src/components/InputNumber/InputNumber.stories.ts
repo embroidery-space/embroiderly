@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { useArgs } from "storybook/preview-api";
 import { expect, fn } from "storybook/test";
 
-import { renderWithLocalModel } from "~storybook-utils/render-with-local-model";
+import { renderWithLocalModel } from "~storybook/utils/render-with-local-model";
 
 import InputNumber from "./InputNumber.vue";
 import InputNumberDemo from "./stories/InputNumberDemo.vue";

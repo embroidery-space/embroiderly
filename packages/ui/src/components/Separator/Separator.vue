@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Separator } from "reka-ui/namespaced";
-
 export interface SeparatorProps {
   /**
    * The orientation of the separator.
@@ -20,18 +18,18 @@ export interface SeparatorProps {
   decorative?: boolean;
 }
 
-withDefaults(defineProps<SeparatorProps>(), {
+const props = withDefaults(defineProps<SeparatorProps>(), {
   orientation: "horizontal",
   size: "xs",
 });
 </script>
 
 <template>
-  <Separator
-    :decorative="decorative"
-    :orientation="orientation"
+  <hr
+    :role="props.decorative ? 'none' : undefined"
+    :aria-orientation="props.decorative ? undefined : props.orientation"
     data-slot="base"
-    :class="[$style.base, $style[`orientation-${orientation}`], $style[`size-${size}`]]"
+    :class="[$style.base, $style[`orientation-${props.orientation}`], $style[`size-${props.size}`]]"
   />
 </template>
 
@@ -68,6 +66,7 @@ withDefaults(defineProps<SeparatorProps>(), {
 
   &.orientation-vertical {
     height: 100%;
+    border-top-width: 0;
 
     &.size-xs {
       border-inline-start-width: 1px;

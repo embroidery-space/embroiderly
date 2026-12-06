@@ -15,7 +15,7 @@ export default defineConfig({
   css: { modules: { localsConvention: "camelCase" } },
   resolve: {
     alias: {
-      "~storybook-utils": path.join(import.meta.dirname, ".storybook/utils"),
+      "~storybook": path.join(import.meta.dirname, ".storybook/"),
 
       // This is needed for runtime compilation of string templates in tests.
       vue: "vue/dist/vue.esm-bundler.js",

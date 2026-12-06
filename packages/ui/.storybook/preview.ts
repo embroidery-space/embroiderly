@@ -1,5 +1,7 @@
-import { setup } from "@storybook/vue3-vite";
-import type { Preview } from "@storybook/vue3-vite";
+import addonDocs from "@storybook/addon-docs";
+import addonVitest from "@storybook/addon-vitest";
+import { definePreview, setup } from "@storybook/vue3-vite";
+import addonVis from "storybook-addon-vis";
 
 import App from "../src/components/App/App.vue";
 
@@ -12,7 +14,21 @@ setup((app) => {
   app.component("Placeholder", Placeholder);
 });
 
-export default {
+export default definePreview({
+  addons: [
+    addonDocs(),
+    addonVitest(),
+    addonVis({
+      auto: {
+        light() {
+          document.documentElement.style.colorScheme = "light";
+        },
+        dark() {
+          document.documentElement.style.colorScheme = "dark";
+        },
+      },
+    }),
+  ],
   decorators: [
     () => ({
       components: { App },
@@ -53,4 +69,4 @@ export default {
     },
   },
   tags: ["autodocs", "snapshot", "!dev"],
-} satisfies Preview;
+});

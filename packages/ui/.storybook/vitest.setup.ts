@@ -1,23 +1,4 @@
-import { setProjectAnnotations } from "@storybook/vue3-vite";
-import { vis, visAnnotations } from "storybook-addon-vis/vitest-setup";
 import { beforeAll } from "vitest";
-
-import * as previewAnnotations from "./preview.ts";
-
-vis.setup({
-  auto: {
-    light() {
-      document.documentElement.style.colorScheme = "light";
-    },
-    dark() {
-      document.documentElement.style.colorScheme = "dark";
-    },
-  },
-});
-
-// Wires `!snapshot`/`snapshot` tags to storybook-addon-vis's auto-snapshot matcher.
-// Storybook may suggest removing this call — don't: its own auto-provisioning doesn't include `visAnnotations`, so removing it silently disables tag-based snapshot control.
-beforeAll(setProjectAnnotations([previewAnnotations, visAnnotations]).beforeAll);
 
 // Wait for the Fixel font to finish loading so visual snapshots don't capture the fallback font.
 beforeAll(() => document.fonts.ready);
