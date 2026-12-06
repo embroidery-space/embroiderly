@@ -1,27 +1,21 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import preview from "~storybook/preview.ts";
 
 import Icon from "./Icon.vue";
 import IconSizes from "./stories/IconSizes.vue";
 
-const meta = {
+const meta = preview.meta({
   title: "Element/Icon",
   component: Icon,
-} satisfies Meta<typeof Icon>;
+});
 
-export default meta;
+export const Demo = meta.story({
+  args: { name: "rocket" },
+});
 
-type Story = StoryObj<typeof meta>;
-
-export const Demo: Story = {
-  args: {
-    name: "rocket",
-  },
-};
-
-export const Sizes: Story = {
+export const Sizes = meta.story({
   args: { name: "palette" },
   render: () => ({
     components: { IconSizes },
     template: `<IconSizes />`,
   }),
-};
+});
