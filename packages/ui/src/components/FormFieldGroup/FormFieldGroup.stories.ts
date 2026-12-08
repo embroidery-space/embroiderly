@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import preview from "~storybook/preview.ts";
 
 import FormFieldGroup from "./FormFieldGroup.vue";
 import FormFieldGroupDemo from "./stories/FormFieldGroupDemo.vue";
@@ -6,40 +6,36 @@ import FormFieldGroupWithButtons from "./stories/FormFieldGroupWithButtons.vue";
 import FormFieldGroupWithInput from "./stories/FormFieldGroupWithInput.vue";
 import FormFieldGroupWithInputNumber from "./stories/FormFieldGroupWithInputNumber.vue";
 
-const meta = {
+const meta = preview.meta({
   title: "Form/FormFieldGroup",
   component: FormFieldGroup,
-} satisfies Meta<typeof FormFieldGroup>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Demo: Story = {
+export const Demo = meta.story({
   render: (args) => ({
     components: { FormFieldGroupDemo },
     setup: () => ({ args }),
     template: `<FormFieldGroupDemo v-bind="args" />`,
   }),
-};
+});
 
-export const WithButtons: Story = {
+export const WithButtons = meta.story({
   render: () => ({
     components: { FormFieldGroupWithButtons },
     template: `<FormFieldGroupWithButtons />`,
   }),
-};
+});
 
-export const WithInput: Story = {
+export const WithInput = meta.story({
   render: () => ({
     components: { FormFieldGroupWithInput },
     template: `<FormFieldGroupWithInput />`,
   }),
-};
+});
 
-export const WithInputNumber: Story = {
+export const WithInputNumber = meta.story({
   render: () => ({
     components: { FormFieldGroupWithInputNumber },
     template: `<FormFieldGroupWithInputNumber />`,
   }),
-};
+});
