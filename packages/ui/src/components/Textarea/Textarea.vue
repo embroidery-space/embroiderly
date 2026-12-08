@@ -19,19 +19,18 @@ const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 <template>
   <textarea
     :id="id"
-    ref="textarea"
     v-model="modelValue"
     v-bind="{ ...$attrs, ...ariaAttrs }"
     :disabled="disabled"
-    data-slot="base"
-    :class="[$style.base, autoresize && $style.autoresize]"
+    data-slot="textarea"
+    :class="[$style.textarea, autoresize && $style.autoresize]"
     @blur="validateField('blur')"
     @change="validateField('change')"
   />
 </template>
 
 <style module>
-.base {
+.textarea {
   gap: calc(var(--spacing) * 1.5);
 
   width: 100%;
