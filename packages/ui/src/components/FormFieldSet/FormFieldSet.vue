@@ -1,42 +1,22 @@
 <script setup lang="ts">
-import { Collapsible } from "reka-ui/namespaced";
-
-import Button from "../Button/Button.vue";
-
 export interface FormFieldSetProps {
   /** The legend text for the fieldset. */
   legend: string;
-
-  /** When true, the fieldset content can be collapsed by clicking the legend.*/
-  collapsible?: boolean;
 }
 
 export interface FormFieldSetSlots {
   default(): any;
 }
 
-const open = defineModel<boolean>("open", { default: true });
 defineProps<FormFieldSetProps>();
 defineSlots<FormFieldSetSlots>();
 </script>
 
 <template>
-  <fieldset v-if="!collapsible" data-slot="root" :class="[$style.root]">
+  <fieldset data-slot="root" :class="$style.root">
     <legend data-slot="legend" :class="$style.legend">{{ legend }}</legend>
     <slot />
   </fieldset>
-
-  <Collapsible.Root v-else v-model:open="open" as="fieldset" data-slot="root" :class="[$style.root]">
-    <legend data-slot="legend" :class="$style.legend">
-      <Collapsible.Trigger as-child>
-        <Button :label="legend" :leading-icon="open ? 'minus' : 'plus'" color="neutral" variant="ghost" />
-      </Collapsible.Trigger>
-    </legend>
-
-    <Collapsible.Content data-slot="content" :class="$style.content">
-      <slot />
-    </Collapsible.Content>
-  </Collapsible.Root>
 </template>
 
 <style module>
@@ -53,17 +33,5 @@ defineSlots<FormFieldSetSlots>();
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-color-default);
-}
-
-.content {
-  overflow: hidden;
-
-  &[data-state="closed"] {
-    animation: global(collapsible-up) 200ms ease-out;
-  }
-
-  &[data-state="open"] {
-    animation: global(collapsible-down) 200ms ease-out;
-  }
 }
 </style>
