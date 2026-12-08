@@ -401,9 +401,8 @@ onUnmounted(() => service.destroy());
           <div :class="$style.previewFooter">
             <Pagination
               v-model:page="currentPage"
-              show-edges
               :total="totalPages"
-              :items-per-page="1"
+              :page-size="1"
               :class="$style.previewPagination"
             />
           </div>

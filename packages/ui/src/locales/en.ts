@@ -14,13 +14,6 @@ export default Object.freeze<Locale>({
       numberFieldIncrement: "Increment",
       numberFieldDecrement: "Decrement",
 
-      paginationLabel: "Pagination",
-      paginationFirst: "First page",
-      paginationPrev: "Previous page",
-      paginationNext: "Next page",
-      paginationLast: "Last page",
-      paginationPage: "Page {page}",
-
       toastLabel: "Notification",
       toastViewportLabel: "Notifications ({hotkey})",
     },
@@ -45,6 +38,14 @@ export default Object.freeze<Locale>({
     listbox: {
       search: "Search…",
       empty: "No items",
+    },
+    pagination: {
+      label: "Pagination",
+      first: "First page",
+      prev: "Previous page",
+      next: "Next page",
+      last: "Last page",
+      page: "Page {page}",
     },
     select: {
       search: "Search…",

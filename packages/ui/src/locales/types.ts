@@ -18,13 +18,6 @@ export type Messages = {
     numberFieldIncrement: string;
     numberFieldDecrement: string;
 
-    paginationLabel: string;
-    paginationFirst: string;
-    paginationPrev: string;
-    paginationNext: string;
-    paginationLast: string;
-    paginationPage: string;
-
     toastLabel: string;
     toastViewportLabel: string;
   };
@@ -49,6 +42,14 @@ export type Messages = {
   listbox: {
     search: string;
     empty: string;
+  };
+  pagination: {
+    label: string;
+    first: string;
+    prev: string;
+    next: string;
+    last: string;
+    page: string;
   };
   select: {
     search: string;

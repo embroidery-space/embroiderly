@@ -14,13 +14,6 @@ export default Object.freeze<Locale>({
       numberFieldIncrement: "Збільшити",
       numberFieldDecrement: "Зменшити",
 
-      paginationLabel: "Пагінація",
-      paginationFirst: "Перша сторінка",
-      paginationPrev: "Попередня сторінка",
-      paginationNext: "Наступна сторінка",
-      paginationLast: "Остання сторінка",
-      paginationPage: "Сторінка {page}",
-
       toastLabel: "Повідомлення",
       toastViewportLabel: "Повідомлення ({hotkey})",
     },
@@ -45,6 +38,14 @@ export default Object.freeze<Locale>({
     listbox: {
       search: "Пошук…",
       empty: "Немає елементів",
+    },
+    pagination: {
+      label: "Пагінація",
+      first: "Перша сторінка",
+      prev: "Попередня сторінка",
+      next: "Наступна сторінка",
+      last: "Остання сторінка",
+      page: "Сторінка {page}",
     },
     select: {
       search: "Пошук…",
