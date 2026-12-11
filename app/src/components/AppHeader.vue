@@ -405,7 +405,7 @@ useShortcuts({
           <Separator orientation="vertical" />
         </template>
 
-        <DropdownMenu :items="manageOptions" :modal="false">
+        <DropdownMenu :items="manageOptions">
           <ButtonIcon
             :loading="settingsStore.loadingUpdate"
             icon="settings"

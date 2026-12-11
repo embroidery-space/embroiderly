@@ -1,126 +1,115 @@
-<script setup lang="ts" generic="T extends ContextMenuItem">
-import defu from "defu";
-import type { ContextMenuContentProps } from "reka-ui";
-import { ContextMenu } from "reka-ui/namespaced";
-import { computed, toRef } from "vue";
+<script setup lang="ts">
+import { computed, ref, useTemplateRef } from "vue";
 
-import { usePortal } from "../../composables/usePortal.ts";
 import { useShortcuts, extractShortcuts } from "../../composables/useShortcuts.ts";
+import { normalizeMenuItems } from "../../utils/menu.ts";
+import MenuContent from "../Menu/MenuContent.vue";
+import type { MenuInitialFocus, MenuItem, MenuItems } from "../Menu/MenuContent.vue";
 
-import ContextMenuContent from "./ContextMenuContent.vue";
+export type ContextMenuItem = MenuItem;
 
-export interface ContextMenuItem {
-  /** The type of the item. */
-  type?: "separator" | "label" | "checkbox" | "link";
-
-  /** The label to display. */
-  label?: string;
-  /** A description displayed below the label. */
-  description?: string;
-
-  /** An icon to display before the label. */
-  icon?: string;
-
-  /** Whether the checkbox item is checked. Only used when `type` is `"checkbox"`. */
-  checked?: boolean;
-  /** Whether the item is disabled. */
+export interface ContextMenuProps {
+  items?: MenuItems;
   disabled?: boolean;
-  /** Whether the item is in a loading state. */
-  loading?: boolean;
-
-  /** Submenu items. Creates a nested submenu when provided. */
-  children?: ContextMenuItem[] | ContextMenuItem[][];
-
-  /** Keyboard shortcut. */
-  shortcut?: string;
-
-  /** The URL for link items. Only used when `type` is `"link"`. */
-  href?: string;
-  /** The link target. Only used when `type` is `"link"`. */
-  target?: "_self" | "_blank" | "_parent" | "_top" | (string & {});
-  /** Overrides the auto-computed rel attribute. Only used when `type` is `"link"`. */
-  rel?: string;
-
-  /** Callback when the item is selected. Call `event.preventDefault()` to prevent the menu from closing. */
-  onSelect?: (event: Event) => void;
-  /** Callback when the checkbox checked state changes. Only used when `type` is `"checkbox"`. */
-  onUpdateChecked?: (checked: boolean) => void;
-
-  /** Additional CSS class(es) for the item. */
-  class?: any;
-}
-
-export interface ContextMenuProps<T extends ContextMenuItem = ContextMenuItem> {
-  /** The items to display in the context menu. */
-  items?: T[] | T[][];
-
-  /**
-   * The content positioning props.
-   * @default { alignOffset: -4, collisionPadding: 4 }
-   */
-  content?: Omit<ContextMenuContentProps, "as" | "asChild">;
-
-  /**
-   * The size of the context menu.
-   * @default "md"
-   */
-  size?: "sm" | "md" | "lg";
-
-  /** Whether the context menu trigger is disabled. */
-  disabled?: boolean;
-
-  /** Whether the context menu should block interaction with the outside elements. */
-  modal?: boolean;
-
-  /**
-   * Render the context menu in a portal.
-   * @default true
-   */
-  portal?: boolean | string | HTMLElement;
-}
-
-export interface ContextMenuEmits {
-  "update:open": [value: boolean];
 }
 
 export interface ContextMenuSlots {
   default(): any;
 }
 
-const props = withDefaults(defineProps<ContextMenuProps<T>>(), {
-  size: "md",
-  portal: true,
-});
-const emit = defineEmits<ContextMenuEmits>();
+const open = defineModel<boolean>("open", { default: false });
+const props = defineProps<ContextMenuProps>();
 defineSlots<ContextMenuSlots>();
 
-const portalProps = usePortal(toRef(() => props.portal));
-const contentProps = computed(
-  () =>
-    defu(props.content, {
-      alignOffset: -4,
-      collisionPadding: 4,
-    }) as ContextMenuContentProps,
-);
+const point = useTemplateRef<HTMLElement>("point");
+const menu = useTemplateRef<InstanceType<typeof MenuContent>>("menu");
 
-const normalizedItems = computed<T[][]>(() => {
-  if (!props.items?.length) return [];
-  if (Array.isArray(props.items[0])) return props.items as T[][];
-  return [props.items as T[]];
-});
-
+const normalizedItems = computed(() => normalizeMenuItems(props.items));
 // Allow conflicts, since context menu usually duplicates options which may already be declared somewhere else in the application.
 useShortcuts(extractShortcuts(normalizedItems), { conflictBehavior: "allow" });
+
+const initialFocus = ref<MenuInitialFocus>("content");
+
+/** Moves the zero-size anchor to a viewport point. */
+function placePoint(x: number, y: number) {
+  const element = point.value;
+  if (!element) return;
+
+  element.style.left = `${x}px`;
+  element.style.top = `${y}px`;
+
+  // A transformed ancestor becomes the containing block of a fixed element, so correct by the measured offset.
+  const rect = element.getBoundingClientRect();
+  element.style.left = `${2 * x - rect.left}px`;
+  element.style.top = `${2 * y - rect.top}px`;
+}
+
+function isEventInMenu(event: Event) {
+  return !!(menu.value?.$el as HTMLElement | undefined)?.contains(event.target as Node);
+}
+
+function show(x: number, y: number, focus: MenuInitialFocus) {
+  placePoint(x, y);
+  initialFocus.value = focus;
+  open.value = true;
+}
+
+function onContextmenu(event: MouseEvent) {
+  if (props.disabled || event.defaultPrevented) return;
+  event.preventDefault();
+
+  // The browser's own menu is suppressed over this menu, and this menu must not move.
+  if (isEventInMenu(event)) return;
+
+  // A `contextmenu` while open moves the menu: right-click doesn't light-dismiss a popover in every engine.
+  show(event.clientX, event.clientY, "content");
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (props.disabled || isEventInMenu(event)) return;
+
+  // The two standard keyboard shortcuts for a context menu: the dedicated Context Menu key (`ContextMenu`) and `Shift+F10`.
+  // The browser would fire a `contextmenu` event for them as well, but its position is not reliable, so the menu opens below the focused element here instead.
+  if (!(event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) return;
+  event.preventDefault();
+
+  const rect = (event.target as HTMLElement).getBoundingClientRect();
+  show(rect.left, rect.bottom, "first");
+}
 </script>
 
 <template>
-  <ContextMenu.Root :modal="modal" @update:open="emit('update:open', $event)">
-    <ContextMenu.Trigger :disabled="disabled" as-child>
-      <slot />
-    </ContextMenu.Trigger>
+  <span data-slot="context-menu" :class="$style.contextMenu" @contextmenu="onContextmenu" @keydown="onKeydown">
+    <slot />
 
-    <ContextMenu.Portal v-bind="portalProps">
-      <ContextMenuContent v-bind="contentProps" :items="normalizedItems" :size="size" data-slot="content" />
-    </ContextMenu.Portal>
-  </ContextMenu.Root>
+    <span ref="point" data-slot="context-menu-anchor" :class="$style.contextMenuAnchor" />
+
+    <MenuContent
+      ref="menu"
+      v-model:open="open"
+      :items="normalizedItems"
+      :anchor="() => point"
+      :initial-focus="initialFocus"
+      side="right"
+      align="start"
+      :side-offset="2"
+      :align-offset="-4"
+      @close="open = false"
+    />
+  </span>
 </template>
+
+<style module>
+.context-menu {
+  display: contents;
+}
+
+.context-menu-anchor {
+  pointer-events: none;
+
+  position: fixed;
+
+  width: 0;
+  height: 0;
+}
+</style>

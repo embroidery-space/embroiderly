@@ -39,6 +39,16 @@ const DEFAULT_INIT_OPTIONS: Partial<ApplicationOptions> = {
   resolution: window.devicePixelRatio,
 };
 
+/** Returns the closest ancestor of an element that has a layout box. */
+function getLayoutParent(element: HTMLElement) {
+  let parent = element.parentElement;
+
+  // An element with `display: contents` has no box, so its size is always 0 and it can't be measured.
+  while (parent && getComputedStyle(parent).display === "contents") parent = parent.parentElement;
+
+  return parent;
+}
+
 export class PatternApplication extends EventTarget {
   initialized = false;
 
@@ -65,7 +75,7 @@ export class PatternApplication extends EventTarget {
    * @param options The options to use for initializing the application.
    */
   async init(canvas: HTMLCanvasElement, options?: PatternApplicationOptions) {
-    const wrapper = canvas.parentElement;
+    const wrapper = getLayoutParent(canvas);
     if (!wrapper) throw new Error("The canvas element must be mounted in the DOM");
 
     const { width, height } = wrapper.getBoundingClientRect();

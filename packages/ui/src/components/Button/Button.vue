@@ -4,6 +4,7 @@ import { computed, ref } from "vue";
 import { useComponentIcons } from "../../composables/useComponentIcons.ts";
 import type { UseComponentIconsProps } from "../../composables/useComponentIcons.ts";
 import { getLinkRel, isExternalHref } from "../../utils/link.ts";
+import type { LinkTarget } from "../../utils/link.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface ButtonProps extends UseComponentIconsProps {
@@ -13,7 +14,7 @@ export interface ButtonProps extends UseComponentIconsProps {
   /** The URL to navigate to; renders the button as an `<a>` element. */
   href?: string;
   /** The target attribute for anchor buttons. */
-  target?: "_self" | "_blank" | "_parent" | "_top" | (string & {});
+  target?: LinkTarget;
   /** Overrides the auto-computed rel attribute for anchor buttons. */
   rel?: string;
 

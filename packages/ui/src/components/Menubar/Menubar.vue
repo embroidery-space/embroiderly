@@ -1,142 +1,157 @@
-<script setup lang="ts" generic="T extends MenubarItem">
-import defu from "defu";
-import type { MenubarContentProps } from "reka-ui";
-import { Menubar } from "reka-ui/namespaced";
-import { computed, toRef } from "vue";
+<script setup lang="ts">
+import { computed, ref, useId } from "vue";
+import type { ComponentPublicInstance } from "vue";
 
-import { usePortal } from "../../composables/usePortal.ts";
+import { useRovingFocus } from "../../composables/useRovingFocus.ts";
 import { useShortcuts, extractShortcuts } from "../../composables/useShortcuts.ts";
+import { normalizeMenuItems } from "../../utils/menu.ts";
 import Button from "../Button/Button.vue";
+import MenuContent from "../Menu/MenuContent.vue";
+import type { MenuInitialFocus, MenuItem, MenuItems } from "../Menu/MenuContent.vue";
 
-import MenubarContent from "./MenubarContent.vue";
+export type MenubarItem = MenuItem;
 
-export interface MenubarItem {
-  /** The type of the item. */
-  type?: "separator" | "label" | "checkbox" | "link";
-
-  /** The label to display. */
-  label?: string;
-  /** A description displayed below the label. */
-  description?: string;
-
-  /** An icon to display before the label. */
-  icon?: string;
-
-  /** Whether the checkbox item is checked. Only used when `type` is `"checkbox"`. */
-  checked?: boolean;
-  /** Whether the item is disabled. */
-  disabled?: boolean;
-  /** Whether the item is in a loading state. */
-  loading?: boolean;
-
-  /** Submenu items. Creates a nested submenu when provided. */
-  children?: MenubarItem[] | MenubarItem[][];
-
-  /** Keyboard shortcut. */
-  shortcut?: string;
-
-  /** The URL for link items. Only used when `type` is `"link"`. */
-  href?: string;
-  /** The link target. Only used when `type` is `"link"`. */
-  target?: "_self" | "_blank" | "_parent" | "_top" | (string & {});
-  /** Overrides the auto-computed rel attribute. Only used when `type` is `"link"`. */
-  rel?: string;
-
-  /** Callback when the item is selected. Call `event.preventDefault()` to prevent the menu from closing. */
-  onSelect?: (event: Event) => void;
-  /** Callback when the checkbox checked state changes. Only used when `type` is `"checkbox"`. */
-  onUpdateChecked?: (checked: boolean) => void;
-
-  /** Additional CSS class(es) for the item. */
-  class?: any;
-}
-
-export interface MenubarMenu<T extends MenubarItem = MenubarItem> {
-  /** The label displayed on the menu trigger. */
+export interface MenubarMenu {
   label: string;
-  /** The icon displayed on the menu trigger. */
-  icon?: string;
-  /** Whether the menu trigger is disabled. */
   disabled?: boolean;
-  /** Whether the menu trigger is hidden. */
   hidden?: boolean;
-  /** The items to display in this menu's dropdown. */
-  items: T[] | T[][];
+  items: MenuItems;
 }
 
-export interface MenubarProps<T extends MenubarItem = MenubarItem> {
-  /** The label of the menu that should be open when initially rendered. */
-  defaultValue?: string;
-
-  /** The menus to display in the menubar. */
-  menus?: MenubarMenu<T>[];
-
-  /**
-   * The content positioning props applied to all menu dropdowns.
-   * @default { side: "bottom", sideOffset: 8, collisionPadding: 8 }
-   */
-  content?: Omit<MenubarContentProps, "as" | "asChild">;
-
-  /**
-   * The size of the menubar.
-   * @default "md"
-   */
-  size?: "sm" | "md" | "lg";
-
-  /**
-   * Render the menubar dropdowns in a portal.
-   * @default true
-   */
-  portal?: boolean | string | HTMLElement;
+export interface MenubarProps {
+  menus?: MenubarMenu[];
 }
 
-const modelValue = defineModel<string>();
-const props = withDefaults(defineProps<MenubarProps<T>>(), {
-  size: "md",
-  portal: true,
+type VisibleMenu = MenubarMenu & { id: string };
+
+const props = defineProps<MenubarProps>();
+
+const id = useId();
+const visibleMenus = computed<VisibleMenu[]>(
+  () =>
+    props.menus
+      ?.filter((menu) => !menu.hidden)
+      .map((menu, index) => Object.assign({}, menu, { id: `${id}-${index}` })) ?? [],
+);
+useShortcuts(extractShortcuts(visibleMenus));
+
+const triggers = new Map<string, HTMLElement>();
+function setTrigger(label: string, instance: ComponentPublicInstance | null) {
+  // A function ref receives `null` when its component unmounts.
+  if (instance) triggers.set(label, instance.$el);
+  else triggers.delete(label);
+}
+
+const {
+  current: currentTriggerIndex,
+  getTabindex,
+  onFocusin: onMenubarFocusin,
+  onKeydown: onMenubarKeydown,
+} = useRovingFocus({
+  items: () => visibleMenus.value.map((menu) => triggers.get(menu.label)).filter((element) => !!element),
+  orientation: "horizontal",
 });
 
-const portalProps = usePortal(toRef(() => props.portal));
-const contentProps = computed(
-  () =>
-    defu(props.content, {
-      side: "bottom",
-      sideOffset: 8,
-      collisionPadding: 8,
-    }) as MenubarContentProps,
-);
+const openLabel = ref<string | null>(null);
+const initialFocus = ref<MenuInitialFocus>("content");
+let openOnPointerdown = false;
 
-function normalizeItems(items: T[] | T[][]): T[][] {
-  if (!items?.length) return [];
-  if (Array.isArray(items[0])) return items as T[][];
-  return [items as T[]];
+function show(menu: VisibleMenu, focus: MenuInitialFocus) {
+  initialFocus.value = focus;
+  openLabel.value = menu.label;
+  currentTriggerIndex.value = visibleMenus.value.indexOf(menu);
 }
-useShortcuts(extractShortcuts(() => props.menus?.filter((m) => !m.hidden) ?? []));
+
+function onMenuContentUpdateOpen(menu: VisibleMenu, open: boolean) {
+  if (open) openLabel.value = menu.label;
+  // Opening another menu closes this one afterwards, and that must not clear the new open menu.
+  else if (openLabel.value === menu.label) openLabel.value = null;
+}
+
+function onTriggerPointerdown(menu: VisibleMenu) {
+  openOnPointerdown = openLabel.value === menu.label;
+}
+
+function onTriggerClick(menu: VisibleMenu, event: MouseEvent) {
+  if (menu.disabled) return;
+
+  // A click from `Enter`/`Space` has `detail` 0 and no `pointerdown` before it.
+  const fromKeyboard = event.detail === 0;
+  // The light dismiss may already have closed the menu on `pointerdown`, so the state at `pointerdown` decides whether the click closes the menu.
+  const wasOpen = fromKeyboard ? openLabel.value === menu.label : openOnPointerdown;
+  openOnPointerdown = false;
+
+  if (wasOpen) openLabel.value = null;
+  else show(menu, fromKeyboard ? "first" : "content");
+}
+
+function onTriggerPointerenter(menu: VisibleMenu, event: PointerEvent) {
+  if (event.pointerType !== "mouse" || menu.disabled) return;
+  if (openLabel.value !== null && openLabel.value !== menu.label) show(menu, "content");
+}
+
+function onTriggerKeydown(menu: VisibleMenu, event: KeyboardEvent) {
+  if (menu.disabled || event.key !== "ArrowDown") return;
+  event.preventDefault();
+  show(menu, "first");
+}
+
+function onMenuContentNavigateOut(menu: VisibleMenu, direction: "prev" | "next") {
+  const menus = visibleMenus.value.filter((candidate) => !candidate.disabled);
+  const index = menus.indexOf(menu);
+  const step = direction === "next" ? 1 : -1;
+  const target = menus[(index + step + menus.length) % menus.length];
+  if (target) show(target, "first");
+}
 </script>
 
 <template>
-  <Menubar.Root v-model="modelValue" :default-value="defaultValue" data-slot="root" :class="$style.root">
-    <Menubar.Menu v-for="menu in menus?.filter((menu) => !menu.hidden)" :key="menu.label" :value="menu.label">
-      <Menubar.Trigger as-child :disabled="menu.disabled">
-        <Button
-          color="neutral"
-          variant="ghost"
-          :label="menu.label"
-          :icon="menu.icon"
-          :size="size"
-          data-slot="trigger"
-        />
-      </Menubar.Trigger>
+  <div
+    role="menubar"
+    data-slot="menubar"
+    :class="$style.menubar"
+    @focusin="onMenubarFocusin"
+    @keydown="onMenubarKeydown"
+  >
+    <template v-for="(menu, index) in visibleMenus" :key="menu.label">
+      <Button
+        :ref="(instance) => setTrigger(menu.label, instance as ComponentPublicInstance | null)"
+        color="neutral"
+        variant="ghost"
+        :label="menu.label"
+        :disabled="menu.disabled"
+        role="menuitem"
+        aria-haspopup="menu"
+        :aria-expanded="openLabel === menu.label"
+        :aria-controls="openLabel === menu.label ? menu.id : undefined"
+        :tabindex="getTabindex(index)"
+        data-slot="menubar-trigger"
+        @pointerdown="onTriggerPointerdown(menu)"
+        @click="onTriggerClick(menu, $event)"
+        @pointerenter="onTriggerPointerenter(menu, $event)"
+        @keydown="onTriggerKeydown(menu, $event)"
+      />
 
-      <Menubar.Portal v-bind="portalProps">
-        <MenubarContent v-bind="contentProps" :items="normalizeItems(menu.items)" :size="size" data-slot="content" />
-      </Menubar.Portal>
-    </Menubar.Menu>
-  </Menubar.Root>
+      <MenuContent
+        :id="menu.id"
+        :open="openLabel === menu.label"
+        :items="normalizeMenuItems(menu.items)"
+        :anchor="() => triggers.get(menu.label)"
+        :return-focus="() => triggers.get(menu.label)"
+        :initial-focus="initialFocus"
+        side="bottom"
+        align="start"
+        :side-offset="8"
+        @update:open="onMenuContentUpdateOpen(menu, $event)"
+        @close="openLabel = null"
+        @navigate-out="onMenuContentNavigateOut(menu, $event)"
+      />
+    </template>
+  </div>
 </template>
 
 <style module>
-.root {
+.menubar {
   display: flex;
   gap: calc(var(--spacing) * 1);
   align-items: center;

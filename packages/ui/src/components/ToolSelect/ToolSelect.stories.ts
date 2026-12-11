@@ -75,6 +75,7 @@ export const States: Story = {
 };
 
 export const Open: Story = {
+  tags: ["!autodocs"],
   args: { ...Demo.args, defaultOpen: true, portal: false },
   render: (args) => ({
     components: { ToolSelectOpen },

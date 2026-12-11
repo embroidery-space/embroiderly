@@ -65,13 +65,9 @@ export {
   type ConfirmDialogProps,
   type ConfirmDialogEmits,
 } from "./ConfirmDialog/ConfirmDialog.vue";
-export {
-  default as ContextMenu,
-  type ContextMenuProps,
-  type ContextMenuEmits,
-  type ContextMenuItem,
-} from "./ContextMenu/ContextMenu.vue";
+export { default as ContextMenu, type ContextMenuProps, type ContextMenuItem } from "./ContextMenu/ContextMenu.vue";
 export { default as Dialog, type DialogProps, type DialogEmits } from "./Dialog/Dialog.vue";
+export type { MenuItem, MenuItems, MenuContentOptions } from "./Menu/MenuContent.vue";
 export {
   default as DropdownMenu,
   type DropdownMenuProps,

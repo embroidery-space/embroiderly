@@ -62,12 +62,12 @@ async function loadPalette(key: string) {
   }
 }
 
+onMounted(() => loadPalettesList());
+
 defineExpose({
   loadPalettesList,
   loadPalette,
 });
-
-onMounted(() => loadPalettesList());
 </script>
 
 <template>

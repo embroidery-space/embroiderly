@@ -1,12 +1,12 @@
 <script setup lang="ts" generic="T extends ToolSelectItem">
 import { unrefElement } from "@vueuse/core";
-import type { DropdownMenuContentProps } from "reka-ui";
 import { ref, computed, toRaw, useTemplateRef, watch } from "vue";
 import type { MaybeRefOrGetter } from "vue";
 
 import DropdownMenu from "../DropdownMenu/DropdownMenu.vue";
 import type { DropdownMenuItem } from "../DropdownMenu/DropdownMenu.vue";
 import Icon from "../Icon/Icon.vue";
+import type { MenuContentOptions } from "../Menu/MenuContent.vue";
 import Tooltip from "../Tooltip/Tooltip.vue";
 import type { TooltipProps } from "../Tooltip/Tooltip.vue";
 
@@ -32,7 +32,7 @@ export interface ToolSelectProps<T extends ToolSelectItem = ToolSelectItem> exte
   selectionColor?: string;
 
   /** Additional options for the dropdown menu. */
-  dropdownOptions?: Omit<DropdownMenuContentProps, "as" | "asChild">;
+  dropdownOptions?: MenuContentOptions;
 
   /** Additional options for the tooltip. */
   tooltipOptions?: Omit<TooltipProps, "text" | "disabled" | "delayDuration">;
@@ -47,7 +47,7 @@ export interface ToolSelectProps<T extends ToolSelectItem = ToolSelectItem> exte
   defaultOpen?: boolean;
 
   /**
-   * Render the tool select menu and the tooltip in a portal.
+   * Render the tooltip in a portal.
    * @default true
    */
   portal?: boolean | string | HTMLElement;
@@ -180,7 +180,6 @@ function handleKeydown(e: KeyboardEvent) {
       :items="dropdownItems"
       :content="dropdownOptions"
       :reference="mainButton"
-      :portal="props.portal"
     >
       <button
         v-if="items.length > 1"

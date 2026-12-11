@@ -231,7 +231,7 @@ describe("WorkspacePalettePanel", () => {
 
       await expect
         .element(screen.getByRole("menuitemcheckbox", { name: "Show stitch symbols" }))
-        .toHaveAttribute("data-disabled");
+        .toHaveAttribute("aria-disabled", "true");
     });
   });
 
@@ -272,7 +272,9 @@ describe("WorkspacePalettePanel", () => {
 
       await userEvent.click(screen.getByRole("listbox"), { button: "right" });
 
-      await expect.element(screen.getByRole("menuitem", { name: "Delete Selected" })).toHaveAttribute("data-disabled");
+      await expect
+        .element(screen.getByRole("menuitem", { name: "Delete Selected" }))
+        .toHaveAttribute("aria-disabled", "true");
     });
 
     test("removes all palette items", async () => {
