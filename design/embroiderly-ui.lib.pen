@@ -9974,6 +9974,24 @@
           ]
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "NQ5ce",
+      "name": "Element/Separator",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WNz8F",
+          "x": 0,
+          "y": 0,
+          "name": "Separator",
+          "width": 240,
+          "height": 1,
+          "fill": "$border-color-default",
+          "reusable": true
+        }
+      ]
     }
   ],
   "themes": {
