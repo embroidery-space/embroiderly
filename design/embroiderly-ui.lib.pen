@@ -10019,6 +10019,45 @@
     },
     {
       "type": "page",
+      "id": "xPQfK",
+      "name": "Element/Kbd",
+      "children": [
+        {
+          "type": "frame",
+          "id": "k5Erg",
+          "x": 0,
+          "y": 0,
+          "name": "Kbd",
+          "height": 16,
+          "stroke": "$border-color-accented",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "$background-color-default",
+          "cornerRadius": "$radius-sm",
+          "reusable": true,
+          "padding": [
+            0,
+            "$spacing-1"
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "j9AO1V",
+              "name": "Label",
+              "fill": "$text-color-default",
+              "fontFamily": "$font-sans",
+              "fontSize": 10,
+              "fontWeight": "500",
+              "content": "Shift+V-M"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "yfcsM",
       "name": "Element/Progress",
       "children": [
