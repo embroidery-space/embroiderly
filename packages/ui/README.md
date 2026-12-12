@@ -11,17 +11,16 @@ While these libraries are excellent and served as inspiration, they come with tr
 - **Customization limits**: Achieving a desired look often requires fighting against the library's design system.
 - **Dependency on external roadmaps**: Updates and breaking changes are outside of our control.
 
-## Built on Reka UI
+## Native First
 
-Our components are built on top of [Reka UI](https://reka-ui.com), which provides unstyled, primitive, and functional components with excellent accessibility out of the box.
+Our components don't depend on a headless UI library.
+Each component is a single SFC built on a few small kit composables and on the web platform wherever it covers the behavior on every target:
 
-Using Reka UI directly can be verbose, as it requires repeating the same composition and styling patterns across the application.
-This UI Kit wraps Reka UI primitives into pre-styled, consistent components that:
+This keeps the kit small, makes each component easy to read and change, and keeps it independent of anyone else's roadmap.
+The kit's components:
 
-- Follow our design system.
-- Reduce boilerplate code.
-- Ensure consistent behavior and accessibility.
-- Are tailored to Embroiderly's specific needs.
+Browser support follows [Baseline](https://web-platform-dx.github.io/baseline/).
+RTL, SSR, virtualization, native form submission, and touch-specific gestures are not supported, as we currently don't need such features.
 
 ## Nord Theme
 
