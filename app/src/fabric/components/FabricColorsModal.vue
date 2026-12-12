@@ -249,7 +249,7 @@ async function handleSave() {
   height: calc(var(--spacing) * 4);
 }
 
-input.invalid[data-slot="base"] {
+input.invalid[data-slot="input"] {
   box-shadow: inset 0 0 0 1px var(--color-error);
 }
 

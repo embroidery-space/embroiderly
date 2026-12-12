@@ -13743,6 +13743,44 @@
     },
     {
       "type": "page",
+      "id": "VVcsx",
+      "name": "Form/Input",
+      "children": [
+        {
+          "type": "frame",
+          "id": "dlBtU",
+          "x": 0,
+          "y": 0,
+          "name": "Input",
+          "width": 240,
+          "stroke": "$border-color-accented",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "$background-color-elevated",
+          "cornerRadius": "$radius-md",
+          "reusable": true,
+          "padding": [
+            "$spacing-1.5",
+            "$spacing-2.5"
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "V8L2TI",
+              "name": "Value",
+              "fill": "$text-color-default",
+              "fontFamily": "$font-sans",
+              "fontSize": "$text-sm",
+              "fontWeight": "normal",
+              "content": "Lorem ipsum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "yVMWA",
       "name": "Overlay/Menu",
       "children": [

@@ -198,7 +198,7 @@ function compareValues(a: any, b: any): boolean {
     opacity: 75%;
   }
 
-  & > [data-slot="root"] {
+  & > [data-slot="input"] {
     border-bottom: 1px solid var(--border-color-default);
   }
 }

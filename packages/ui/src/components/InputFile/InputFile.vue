@@ -88,7 +88,7 @@ const displayValue = computed(() => {
 </template>
 
 <style module>
-.root > [data-slot="root"] {
+.root > [data-slot="input"] {
   width: 100%;
 }
 </style>

@@ -168,8 +168,9 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
   box-shadow: none;
 
   /* The filter input. */
-  > [data-slot="root"] {
-    padding: calc(var(--spacing) * 1);
+  > [data-slot="input"] {
+    width: auto;
+    margin: calc(var(--spacing) * 1);
   }
 
   [data-slot="group"] {
