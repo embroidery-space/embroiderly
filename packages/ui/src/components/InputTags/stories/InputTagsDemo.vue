@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import InputTags from "../InputTags.vue";
+
+defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <InputTags style="width: var(--container-xs)" />
+  <div style="width: var(--container-xs)">
+    <InputTags v-bind="$attrs" />
+  </div>
 </template>

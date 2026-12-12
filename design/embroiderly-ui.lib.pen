@@ -14009,6 +14009,7 @@
                   "layout": "vertical",
                   "slot": [
                     "dlBtU",
+                    "Z78Od",
                     "NkXUr",
                     "mgvxI",
                     "coEel",
@@ -14212,6 +14213,139 @@
               "fontSize": "$text-sm",
               "fontWeight": "normal",
               "content": "Lorem ipsum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "aeTeT",
+      "name": "Form/InputTags",
+      "children": [
+        {
+          "type": "frame",
+          "id": "oKnQs",
+          "x": 0,
+          "y": 0,
+          "name": "InputTags Item",
+          "height": 20,
+          "stroke": "$border-color-accented",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "$background-color-default",
+          "cornerRadius": "$radius-sm",
+          "reusable": true,
+          "gap": "$spacing-1",
+          "padding": [
+            0,
+            "$spacing-1"
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "ErZfV",
+              "name": "Text",
+              "fill": "$text-color-default",
+              "fontFamily": "$font-sans",
+              "fontSize": "$text-xs",
+              "fontWeight": "500",
+              "lineHeight": "$leading-xs",
+              "content": "Apple"
+            },
+            {
+              "id": "sg9H4",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Delete",
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "sm",
+                "shape": "square"
+              },
+              "padding": 0,
+              "descendants": {
+                "obKGr": {
+                  "enabled": true,
+                  "variant": {
+                    "name": "close"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Z78Od",
+          "x": 0,
+          "y": 80,
+          "name": "InputTags",
+          "width": 320,
+          "reusable": true,
+          "layout": "vertical",
+          "gap": "$spacing-1",
+          "children": [
+            {
+              "id": "CZR5x",
+              "type": "ref",
+              "ref": "dlBtU",
+              "name": "Input",
+              "width": "fill_container",
+              "descendants": {
+                "V8L2TI": {
+                  "content": ""
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "j2owU",
+              "name": "List",
+              "width": "fill_container",
+              "gap": "$spacing-1",
+              "alignItems": "center",
+              "slot": [
+                "oKnQs"
+              ],
+              "children": [
+                {
+                  "id": "f6scyS",
+                  "type": "ref",
+                  "ref": "oKnQs",
+                  "name": "Apple",
+                  "descendants": {
+                    "ErZfV": {
+                      "content": "Apple"
+                    }
+                  }
+                },
+                {
+                  "id": "uzVLl",
+                  "type": "ref",
+                  "ref": "oKnQs",
+                  "name": "Banana",
+                  "descendants": {
+                    "ErZfV": {
+                      "content": "Banana"
+                    }
+                  }
+                },
+                {
+                  "id": "T53gO2",
+                  "type": "ref",
+                  "ref": "oKnQs",
+                  "name": "Peach",
+                  "descendants": {
+                    "ErZfV": {
+                      "content": "Peach"
+                    }
+                  }
+                }
+              ]
             }
           ]
         }

@@ -10,7 +10,7 @@ const emit = defineEmits<{ submit: [columns: string[], rows: number] }>();
 
 const { fluent } = useI18n();
 
-const state = reactive<{ columns: string[] | null; rows: number | null }>({
+const state = reactive<{ columns: string[]; rows: number | null }>({
   columns: [],
   rows: 1,
 });
@@ -33,7 +33,7 @@ const schema = computed(() =>
     @submit="({ data }) => emit('submit', data.columns, data.rows)"
   >
     <FormField name="columns" v-bind="$ta('pdf-export-format-table-columns')">
-      <InputTags v-model="state.columns" delimiter="" />
+      <InputTags v-model="state.columns" />
     </FormField>
 
     <FormField name="rows" :label="$t('pdf-export-format-table-rows')">
