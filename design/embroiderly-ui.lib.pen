@@ -13962,6 +13962,172 @@
     },
     {
       "type": "page",
+      "id": "Bnt88",
+      "name": "Form/Switch",
+      "children": [
+        {
+          "type": "variants",
+          "id": "coEel",
+          "x": 0,
+          "y": 0,
+          "name": "Switch",
+          "gap": 48,
+          "reusable": {
+            "checked": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "ny7og",
+              "name": "Switch",
+              "reusable": {
+                "checked": "false"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "kVK0U",
+                  "name": "Track",
+                  "width": 36,
+                  "height": 20,
+                  "fill": "$background-color-accented",
+                  "cornerRadius": "$radius-full",
+                  "padding": 2,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "uLnMM",
+                      "name": "Thumb",
+                      "width": 16,
+                      "height": 16,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000001a",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 6
+                      },
+                      "fill": "$background-color-default",
+                      "cornerRadius": "$radius-full"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uQU3H",
+                  "name": "Content",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x9NuJ",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ETXVz",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "g9VOt5",
+              "name": "Switch",
+              "reusable": {
+                "checked": "true"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tpcoz",
+                  "name": "Track",
+                  "width": 36,
+                  "height": 20,
+                  "fill": "$color-primary",
+                  "cornerRadius": "$radius-full",
+                  "padding": 2,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cAhYD",
+                      "name": "Thumb",
+                      "width": 16,
+                      "height": 16,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000001a",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 6
+                      },
+                      "fill": "$background-color-default",
+                      "cornerRadius": "$radius-full"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KNo1s",
+                  "name": "Content",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WVTjV",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GJ01a",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "g6ITg",
       "name": "Form/Textarea",
       "children": [
