@@ -13743,6 +13743,187 @@
     },
     {
       "type": "page",
+      "id": "HYiOT",
+      "name": "Form/Checkbox",
+      "children": [
+        {
+          "type": "variants",
+          "id": "mgvxI",
+          "x": 0,
+          "y": 0,
+          "name": "Checkbox",
+          "gap": 48,
+          "reusable": {
+            "checked": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "hJr1A",
+              "name": "Checkbox",
+              "reusable": {
+                "checked": "false"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bNvgd",
+                  "name": "Control",
+                  "padding": [
+                    "$spacing-0.5",
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mYJgd",
+                      "name": "Box",
+                      "width": 16,
+                      "height": 16,
+                      "stroke": "$border-color-accented",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "cornerRadius": "$radius-sm",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "b9UvZ",
+                          "type": "ref",
+                          "ref": "p1lrw",
+                          "name": "Check Icon",
+                          "variant": {
+                            "name": "check"
+                          },
+                          "enabled": false,
+                          "descendants": {
+                            "oYARq": {
+                              "fill": "$text-color-inverted"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fld8o",
+                  "name": "Content",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tyUwd",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ez6g4",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LfAdo",
+              "name": "Checkbox",
+              "reusable": {
+                "checked": "true"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IDtHU",
+                  "name": "Control",
+                  "padding": [
+                    "$spacing-0.5",
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "puLfu",
+                      "name": "Box",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$radius-sm",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "W7vVu7",
+                          "type": "ref",
+                          "ref": "p1lrw",
+                          "name": "Check Icon",
+                          "variant": {
+                            "name": "check"
+                          },
+                          "enabled": true,
+                          "descendants": {
+                            "oYARq": {
+                              "fill": "$text-color-inverted"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B9zRgJ",
+                  "name": "Content",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UlFsB",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VieLg",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "VVcsx",
       "name": "Form/Input",
       "children": [
