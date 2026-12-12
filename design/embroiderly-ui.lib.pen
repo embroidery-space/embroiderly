@@ -13740,6 +13740,336 @@
           "reusable": true
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "yVMWA",
+      "name": "Overlay/Menu",
+      "children": [
+        {
+          "type": "frame",
+          "id": "m6QpU",
+          "x": 400,
+          "y": 0,
+          "name": "Menu Item",
+          "width": 192,
+          "cornerRadius": "$radius-sm",
+          "reusable": true,
+          "gap": "$spacing-1.5",
+          "padding": "$spacing-1.5",
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "Ur1aa",
+              "type": "ref",
+              "ref": "p1lrw",
+              "name": "Leading Icon",
+              "enabled": false,
+              "variant": {
+                "name": "plus"
+              }
+            },
+            {
+              "type": "text",
+              "id": "WWKBI",
+              "name": "Label",
+              "width": "fill_container",
+              "fill": "$text-color-default",
+              "fontFamily": "$font-sans",
+              "fontSize": "$text-sm",
+              "fontWeight": "normal",
+              "lineHeight": "$leading-sm",
+              "content": "Label",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "skQWk",
+              "x": 0,
+              "y": 0,
+              "name": "Shortcut",
+              "enabled": false,
+              "gap": 2,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "Mp2d7",
+                  "type": "ref",
+                  "ref": "k5Erg",
+                  "name": "Key 1",
+                  "enabled": true,
+                  "descendants": {
+                    "j9AO1V": {
+                      "content": "Ctrl"
+                    }
+                  }
+                },
+                {
+                  "id": "t5phXT",
+                  "type": "ref",
+                  "ref": "k5Erg",
+                  "name": "Key 2",
+                  "enabled": false,
+                  "descendants": {
+                    "j9AO1V": {
+                      "content": "Shift"
+                    }
+                  }
+                },
+                {
+                  "id": "e0DM4r",
+                  "type": "ref",
+                  "ref": "k5Erg",
+                  "name": "Key 3",
+                  "enabled": true,
+                  "descendants": {
+                    "j9AO1V": {
+                      "content": "S"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "IWwPc",
+              "type": "ref",
+              "ref": "p1lrw",
+              "name": "Trailing Icon",
+              "enabled": false,
+              "variant": {
+                "name": "chevron-right"
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "g3FUUX",
+          "x": 0,
+          "y": 0,
+          "name": "Menu",
+          "width": "fit_content(192)",
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#0000001a",
+              "offset": {
+                "x": 0,
+                "y": 10
+              },
+              "blur": 15
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#0000001a",
+              "offset": {
+                "x": 0,
+                "y": 4
+              },
+              "blur": 6
+            }
+          ],
+          "stroke": "$border-color-default",
+          "strokeWidth": 1,
+          "strokeAlignment": "outer",
+          "fill": "$background-color-default",
+          "cornerRadius": "$radius-md",
+          "reusable": true,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "R8CpS",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "slot": [
+                "m6QpU",
+                "WNz8F"
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bHvqf",
+                  "name": "Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": "$spacing-1",
+                  "children": [
+                    {
+                      "id": "uPDSe",
+                      "type": "ref",
+                      "ref": "m6QpU",
+                      "name": "Item 1",
+                      "width": "fill_container"
+                    },
+                    {
+                      "id": "pSMpj",
+                      "type": "ref",
+                      "ref": "m6QpU",
+                      "name": "Item 2",
+                      "width": "fill_container"
+                    }
+                  ]
+                },
+                {
+                  "id": "uh4PP",
+                  "type": "ref",
+                  "ref": "WNz8F",
+                  "name": "Separator",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "gHPpx",
+                  "name": "Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": "$spacing-1",
+                  "children": [
+                    {
+                      "id": "i6wrGa",
+                      "type": "ref",
+                      "ref": "m6QpU",
+                      "name": "Item 1",
+                      "width": "fill_container"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "UvTG2",
+      "name": "Navigation/Menubar",
+      "children": [
+        {
+          "type": "frame",
+          "id": "K4OxkY",
+          "x": 0,
+          "y": 0,
+          "name": "Menubar",
+          "reusable": true,
+          "gap": "$spacing-1",
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "iwY3K",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 1",
+              "enabled": true,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "File"
+                }
+              }
+            },
+            {
+              "id": "X8lsK",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 2",
+              "enabled": true,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "Edit"
+                }
+              }
+            },
+            {
+              "id": "G9nPB",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 3",
+              "enabled": true,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "View"
+                }
+              }
+            },
+            {
+              "id": "v2euM6",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 4",
+              "enabled": true,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "Help"
+                }
+              }
+            },
+            {
+              "id": "mRAN2",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 5",
+              "enabled": false,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "Menu"
+                }
+              }
+            },
+            {
+              "id": "wPae9",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Menu 6",
+              "enabled": false,
+              "variant": {
+                "color": "neutral",
+                "variant": "ghost",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "dpkaT": {
+                  "content": "Menu"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "themes": {

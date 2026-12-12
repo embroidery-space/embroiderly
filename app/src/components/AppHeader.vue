@@ -420,7 +420,7 @@ useShortcuts({
           variant="ghost"
           color="neutral"
           shortcut="F11"
-          :icon="isFullscreen ? 'dullscreen-exit' : 'fullscreen'"
+          :icon="isFullscreen ? 'fullscreen-exit' : 'fullscreen'"
           :tooltip="isFullscreen ? $t('app-fullscreen-exit') : $t('app-fullscreen-enter')"
           @click="toggleFullscreen"
         />
