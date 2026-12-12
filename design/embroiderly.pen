@@ -1,0 +1,14 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1"
+    }
+  ],
+  "imports": {
+    "8": "embroiderly-ui.lib.pen"
+  },
+  "fileToken": "08414f33-1181-4f28-b004-f417d02ed9ea"
+}
