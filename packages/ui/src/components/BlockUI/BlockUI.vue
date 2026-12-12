@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 export interface BlockUIProps {
-  /** Whether the UI is blocked. */
   blocked?: boolean;
 }
 
@@ -13,18 +12,18 @@ defineSlots<BlockUISlots>();
 </script>
 
 <template>
-  <div :aria-busy="blocked" data-slot="base" :class="$style.base">
+  <div :aria-busy="blocked" data-slot="block-ui" :class="$style.blockUi">
     <slot />
-    <div v-if="blocked" data-slot="mask" :class="$style.mask" />
+    <div v-if="blocked" data-slot="block-ui-mask" :class="$style.blockUiMask" />
   </div>
 </template>
 
 <style module>
-.base {
+.block-ui {
   position: relative;
 }
 
-.mask {
+.block-ui-mask {
   position: absolute;
   top: 0;
   left: 0;
