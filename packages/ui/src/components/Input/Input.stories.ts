@@ -7,24 +7,9 @@ import InputDemo from "./stories/InputDemo.vue";
 import InputFieldGroup from "./stories/InputFieldGroup.vue";
 import InputStates from "./stories/InputStates.vue";
 
-const COMPONENT_DOCS = `
-Uses a native \`<input type="text">\`, which exposes the \`textbox\` role and the browser's text editing keys.
-
-| Key       | Action            |
-| --------- | ----------------- |
-| \`Tab\`   | Focuses the input |
-`;
-
 const meta = preview.meta({
   title: "Form/Input",
   component: Input,
-  parameters: {
-    docs: {
-      description: {
-        component: COMPONENT_DOCS,
-      },
-    },
-  },
 });
 
 export const Demo = meta.story({
