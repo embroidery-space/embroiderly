@@ -124,6 +124,7 @@
   --radius-xl: calc(var(--radius) * 3);
   --radius-2xl: calc(var(--radius) * 4);
   --radius-3xl: calc(var(--radius) * 6);
+  --radius-full: calc(infinity * 1px);
 
   /* Spacing. */
   --spacing: 0.25rem;

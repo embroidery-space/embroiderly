@@ -5433,6 +5433,48 @@
                           "content": "24px"
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mhqXN",
+                      "name": "Radius full",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "BSBUy",
+                          "name": "Sample",
+                          "width": 96,
+                          "height": 96,
+                          "stroke": "$border-color-accented",
+                          "strokeWidth": 2,
+                          "strokeAlignment": "inner",
+                          "fill": "$background-color-elevated",
+                          "cornerRadius": "$radius-full"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u7gYsi",
+                          "name": "Token",
+                          "fill": "$text-color-muted",
+                          "fontFamily": "$font-mono",
+                          "fontSize": "$text-xs",
+                          "fontWeight": "normal",
+                          "content": "radius-full"
+                        },
+                        {
+                          "type": "text",
+                          "id": "V6wu8r",
+                          "name": "Value",
+                          "fill": "$text-color-muted",
+                          "fontFamily": "$font-mono",
+                          "fontSize": "$text-xs",
+                          "fontWeight": "normal",
+                          "content": "full"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -9977,6 +10019,218 @@
     },
     {
       "type": "page",
+      "id": "yfcsM",
+      "name": "Element/Progress",
+      "children": [
+        {
+          "type": "variants",
+          "id": "jV1p1",
+          "x": 0,
+          "y": 0,
+          "name": "Progress",
+          "width": 384,
+          "height": 124,
+          "layout": "none",
+          "reusable": {
+            "color": [
+              "primary",
+              "error",
+              "warning",
+              "success",
+              "info",
+              "help",
+              "neutral"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "D9LvR",
+              "x": 0,
+              "y": 0,
+              "name": "primary",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "primary"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sNyr8",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-primary",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CNex1",
+              "x": 0,
+              "y": 20,
+              "name": "error",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "error"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lGHbP",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-error",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZQdCS",
+              "x": 0,
+              "y": 40,
+              "name": "warning",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "warning"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bPC1j",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-warning",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jZhDU",
+              "x": 0,
+              "y": 60,
+              "name": "success",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "success"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uOvm8",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-success",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hn9fa",
+              "x": 0,
+              "y": 80,
+              "name": "info",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "info"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iUFnU",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-info",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ni9KW",
+              "x": 0,
+              "y": 100,
+              "name": "help",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "help"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NjL7V",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$color-help",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EgZ84",
+              "x": 0,
+              "y": 120,
+              "name": "neutral",
+              "width": 384,
+              "height": 4,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-full",
+              "reusable": {
+                "color": "neutral"
+              },
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "E7EGFM",
+                  "name": "Indicator",
+                  "width": 192,
+                  "height": "fill_container",
+                  "fill": "$background-color-inverted",
+                  "cornerRadius": "$radius-full"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "NQ5ce",
       "name": "Element/Separator",
       "children": [
@@ -10955,6 +11209,10 @@
     "color-primary-a50": {
       "type": "color",
       "value": "#88c0d080"
+    },
+    "radius-full": {
+      "type": "number",
+      "value": 9999
     }
   },
   "fileToken": "02d86833-80bc-49f9-8543-83ac9e485e22",

@@ -39,7 +39,7 @@ const percent = computed(() => (value === undefined ? undefined : Math.max(0, Ma
   width: 100%;
   height: calc(var(--spacing) * 1);
 
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   background-color: var(--background-color-accented);
 }
@@ -47,7 +47,7 @@ const percent = computed(() => (value === undefined ? undefined : Math.max(0, Ma
 .progress-indicator {
   width: 100%;
   height: 100%;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   .color-primary > & {
     background-color: var(--color-primary);

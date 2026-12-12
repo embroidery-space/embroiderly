@@ -125,7 +125,7 @@ const items = computed(() =>
   height: calc(var(--spacing) * 4);
   margin: 0;
 
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   appearance: none;
 

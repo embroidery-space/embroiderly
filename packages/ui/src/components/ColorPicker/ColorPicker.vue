@@ -145,7 +145,7 @@ const currentTrackThumbColor = computed(() => hsvToHex(hsv.value));
 
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   box-shadow: 0 0 0 2px var(--color-white);
 
@@ -176,7 +176,7 @@ const currentTrackThumbColor = computed(() => hsvToHex(hsv.value));
 
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   box-shadow: 0 0 0 2px var(--color-white);
 

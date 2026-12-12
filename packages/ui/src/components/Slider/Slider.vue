@@ -100,7 +100,7 @@ const sliderValue = computed({
 
   height: calc(var(--spacing) * 2);
 
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   background-color: var(--background-color-accented);
 }
@@ -109,7 +109,7 @@ const sliderValue = computed({
   position: absolute;
 
   height: 100%;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   background-color: var(--color-primary);
 }
@@ -122,7 +122,7 @@ const sliderValue = computed({
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
 
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   background-color: var(--background-color-default);
   box-shadow: 0 0 0 2px currentcolor;

@@ -268,7 +268,7 @@ input.invalid[data-slot="base"] {
 }
 
 button.add[data-slot="button"] {
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 }
 
 .confirm {

@@ -65,7 +65,7 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
   margin: 0;
 
   border: 2px solid transparent;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
 
   appearance: none;
 
@@ -83,7 +83,7 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
     width: calc(var(--spacing) * 4);
     height: calc(var(--spacing) * 4);
 
-    border-radius: calc(infinity * 1px);
+    border-radius: var(--radius-full);
 
     background-color: var(--background-color-default);
     box-shadow: var(--shadow-lg);
