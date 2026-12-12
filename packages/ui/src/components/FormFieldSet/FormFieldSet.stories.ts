@@ -1,3 +1,5 @@
+import { expect } from "storybook/test";
+
 import preview from "~storybook/preview.ts";
 
 import FormFieldSet from "./FormFieldSet.vue";
@@ -15,4 +17,7 @@ export const Demo = meta.story({
     setup: () => ({ args }),
     template: `<FormFieldSetDemo v-bind="args" />`,
   }),
+  async play({ canvas }) {
+    await expect(canvas.getByRole("group", { name: "Legend" })).toBeVisible();
+  },
 });

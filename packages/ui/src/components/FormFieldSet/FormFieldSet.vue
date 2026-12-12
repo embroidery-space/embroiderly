@@ -13,14 +13,14 @@ defineSlots<FormFieldSetSlots>();
 </script>
 
 <template>
-  <fieldset data-slot="root" :class="$style.root">
-    <legend data-slot="legend" :class="$style.legend">{{ legend }}</legend>
+  <fieldset data-slot="form-field-set" :class="$style.formFieldSet">
+    <legend data-slot="form-field-set-legend" :class="$style.formFieldSetLegend">{{ legend }}</legend>
     <slot />
   </fieldset>
 </template>
 
 <style module>
-.root {
+.form-field-set {
   margin-top: calc(var(--spacing) * 2);
   padding-top: calc(var(--spacing) * 2);
   padding-bottom: calc(var(--spacing) * 4);
@@ -29,7 +29,7 @@ defineSlots<FormFieldSetSlots>();
   border-radius: var(--radius-md);
 }
 
-.legend {
+.form-field-set-legend {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-color-default);

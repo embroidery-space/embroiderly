@@ -7,13 +7,13 @@ defineSlots<FormFieldGroupSlots>();
 </script>
 
 <template>
-  <div data-slot="base" :class="$style.base">
+  <div data-slot="form-field-group" :class="$style.formFieldGroup">
     <slot />
   </div>
 </template>
 
 <style module>
-.base {
+.form-field-group {
   position: relative;
 
   display: inline-flex;

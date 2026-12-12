@@ -27,9 +27,5 @@ defineProps<Pick<FormFieldSetProps, "legend">>();
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--spacing) * 4);
-
-  > [data-slot="root"] {
-    width: 100%;
-  }
 }
 </style>
