@@ -13781,6 +13781,47 @@
     },
     {
       "type": "page",
+      "id": "g6ITg",
+      "name": "Form/Textarea",
+      "children": [
+        {
+          "type": "frame",
+          "id": "NkXUr",
+          "x": 0,
+          "y": 0,
+          "name": "Textarea",
+          "width": 240,
+          "height": 46,
+          "stroke": "$border-color-accented",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "$background-color-elevated",
+          "cornerRadius": "$radius-md",
+          "reusable": true,
+          "layout": "vertical",
+          "padding": [
+            "$spacing-1.5",
+            "$spacing-2.5"
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "pnP0g",
+              "name": "Value",
+              "width": "fill_container",
+              "fill": "$text-color-default",
+              "fontFamily": "$font-sans",
+              "fontSize": "$text-sm",
+              "fontWeight": "normal",
+              "content": "Lorem ipsum",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "yVMWA",
       "name": "Overlay/Menu",
       "children": [
