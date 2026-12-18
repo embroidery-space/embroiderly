@@ -79,13 +79,11 @@ onMounted(async () => {
         :width-input-options="{
           min: 0.1,
           step: step.width,
-          stepSnapping: false,
           formatOptions: { maximumFractionDigits: selectedUnit === MeasurementUnit.Inches ? 2 : 0 },
         }"
         :height-input-options="{
           min: 0.1,
           step: step.height,
-          stepSnapping: false,
           formatOptions: { maximumFractionDigits: selectedUnit === MeasurementUnit.Inches ? 2 : 0 },
         }"
         @update:width="setDimension('width', $event!)"

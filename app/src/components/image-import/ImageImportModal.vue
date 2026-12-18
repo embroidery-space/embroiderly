@@ -10,7 +10,7 @@ import {
   InputFile,
   FormFieldSet,
   InputDimensions,
-  InputNumberSlider,
+  InputNumber,
   Progress,
   Separator,
   useToast,
@@ -190,17 +190,24 @@ onUnmounted(() => service.destroy());
           </FormField>
 
           <FormField :label="$t('image-import-palette-size')">
-            <InputNumberSlider v-model="imageImportOptions.paletteSize" v-bind="paletteSizeBounds" />
+            <InputNumber
+              v-model="imageImportOptions.paletteSize"
+              v-bind="paletteSizeBounds"
+              :increment="false"
+              :decrement="false"
+            />
           </FormField>
 
           <FormFieldSet :legend="$t('image-import-quant')" :class="$style.fieldset">
             <FormField :label="$t('image-import-quant-sampling')">
-              <InputNumberSlider
+              <InputNumber
                 v-model="imageImportOptions.quantization.samplingFactor"
                 :min="0"
                 :max="1"
                 :step="0.001"
                 :format-options="{ style: 'percent', maximumFractionDigits: 1 }"
+                :increment="false"
+                :decrement="false"
               />
             </FormField>
           </FormFieldSet>
@@ -209,12 +216,14 @@ onUnmounted(() => service.destroy());
             <Checkbox v-model="applyDithering" :label="$t('image-import-dither-enable')" />
 
             <FormField :label="$t('image-import-dither-error')">
-              <InputNumberSlider
+              <InputNumber
                 v-model="imageImportOptions.dithering!.errorDiffusion"
                 :min="0"
                 :max="1"
                 :step="0.001"
                 :format-options="{ style: 'percent', maximumFractionDigits: 1 }"
+                :increment="false"
+                :decrement="false"
               />
             </FormField>
           </FormFieldSet>

@@ -10,10 +10,6 @@ export default Object.freeze<Locale>({
 
       editableInput: "Поле для редагування",
 
-      numberFieldRoleDescription: "Числове поле",
-      numberFieldIncrement: "Збільшити",
-      numberFieldDecrement: "Зменшити",
-
       toastLabel: "Повідомлення",
       toastViewportLabel: "Повідомлення ({hotkey})",
     },
@@ -31,6 +27,11 @@ export default Object.freeze<Locale>({
     inputDimensions: {
       lockAspectRatio: "Зафіксувати співвідношення сторін",
       unlockAspectRatio: "Зняти фіксацію співвідношення сторін",
+    },
+    inputNumber: {
+      roleDescription: "Числове поле",
+      increment: "Збільшити",
+      decrement: "Зменшити",
     },
     inputTags: {
       deleteItem: "Видалити елемент",
@@ -51,9 +52,6 @@ export default Object.freeze<Locale>({
       search: "Пошук…",
       noData: "Немає даних",
       noMatches: "Збігів не знайдено",
-    },
-    slider: {
-      thumb: "Повзунок",
     },
     toast: {
       close: "Закрити",

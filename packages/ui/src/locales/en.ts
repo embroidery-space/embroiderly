@@ -10,10 +10,6 @@ export default Object.freeze<Locale>({
 
       editableInput: "Editable input",
 
-      numberFieldRoleDescription: "Number field",
-      numberFieldIncrement: "Increment",
-      numberFieldDecrement: "Decrement",
-
       toastLabel: "Notification",
       toastViewportLabel: "Notifications ({hotkey})",
     },
@@ -31,6 +27,11 @@ export default Object.freeze<Locale>({
     inputDimensions: {
       lockAspectRatio: "Lock aspect ratio",
       unlockAspectRatio: "Unlock aspect ratio",
+    },
+    inputNumber: {
+      roleDescription: "Number field",
+      increment: "Increment",
+      decrement: "Decrement",
     },
     inputTags: {
       deleteItem: "Delete item",
@@ -51,9 +52,6 @@ export default Object.freeze<Locale>({
       search: "Search…",
       noData: "No data",
       noMatches: "No matches",
-    },
-    slider: {
-      thumb: "Thumb",
     },
     toast: {
       close: "Close",

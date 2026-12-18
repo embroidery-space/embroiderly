@@ -27,13 +27,7 @@ const editorStateStore = useEditorStateStore();
       "
     />
 
-    <CanvasZoomControls
-      v-model="editorStateStore.canvasZoom"
-      :min="1"
-      :max="100"
-      :disabled="disabled"
-      :class="$style.zoom"
-    />
+    <CanvasZoomControls v-model="editorStateStore.canvasZoom" :disabled="disabled" :class="$style.zoom" />
 
     <ButtonIcon
       color="neutral"

@@ -14,10 +14,6 @@ export type Messages = {
 
     editableInput: string;
 
-    numberFieldRoleDescription: string;
-    numberFieldIncrement: string;
-    numberFieldDecrement: string;
-
     toastLabel: string;
     toastViewportLabel: string;
   };
@@ -35,6 +31,11 @@ export type Messages = {
   inputDimensions: {
     lockAspectRatio: string;
     unlockAspectRatio: string;
+  };
+  inputNumber: {
+    roleDescription: string;
+    increment: string;
+    decrement: string;
   };
   inputTags: {
     deleteItem: string;
@@ -55,9 +56,6 @@ export type Messages = {
     search: string;
     noData: string;
     noMatches: string;
-  };
-  slider: {
-    thumb: string;
   };
   toast: {
     close: string;

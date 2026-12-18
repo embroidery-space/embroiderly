@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Button, ButtonIcon, DropdownMenu, FormFieldGroup, InputNumber, Slider } from "@embroiderly/ui";
+import { Button, DropdownMenu, FormFieldGroup, InputNumber, useShortcuts } from "@embroiderly/ui";
 import type { DropdownMenuItem } from "@embroiderly/ui";
 
 import { computed, ref, watch } from "vue";
@@ -7,15 +7,8 @@ import { computed, ref, watch } from "vue";
 import { useI18n } from "~/composables/";
 import type { ZoomState } from "~/lib/types/";
 
-const {
-  modelValue: zoom,
-  min = 0,
-  max = 100,
-  disabled = false,
-} = defineProps<{
+const { modelValue: zoom, disabled = false } = defineProps<{
   modelValue: ZoomState;
-  min?: number;
-  max?: number;
   disabled?: boolean;
 }>();
 const emit = defineEmits<{
@@ -41,15 +34,16 @@ const zoomOptions = computed<DropdownMenuItem[]>(() => [
   { label: fluent.$t("canvas-zoom-fit-height"), onSelect: () => emit("update:model-value", "fit-height") },
 ]);
 
-function zoomIn() {
+function stepZoom(direction: 1 | -1) {
   if (disabled) return;
-  emit("update:model-value", Math.min(lastNumericZoom.value + 10, max));
+  emit("update:model-value", Math.min(Math.max(lastNumericZoom.value + direction * 10, 1), 100));
 }
 
-function zoomOut() {
-  if (disabled) return;
-  emit("update:model-value", Math.max(lastNumericZoom.value - 10, min));
-}
+// The step buttons of the input only work on a click, so the shortcuts are bound here.
+useShortcuts(() => ({
+  "Control+=": () => stepZoom(1),
+  "Control+-": () => stepZoom(-1),
+}));
 </script>
 
 <template>
@@ -57,96 +51,39 @@ function zoomOut() {
     <FormFieldGroup :class="$style.zoom">
       <InputNumber
         :model-value="lastNumericZoom"
+        orientation="horizontal"
         variant="outline"
-        :min="min"
-        :max="max"
-        :increment="false"
-        :decrement="false"
+        :min="1"
+        :max="100"
+        :step="10"
+        :increment="{ label: $t('canvas-zoom-in') }"
+        :decrement="{ label: $t('canvas-zoom-out') }"
         :disabled="disabled"
         :class="$style.input"
         @update:model-value="emit('update:model-value', $event!)"
       />
 
-      <DropdownMenu :items="zoomOptions" :disabled="disabled">
+      <DropdownMenu :items="zoomOptions" :content="{ align: 'end' }" :disabled="disabled">
         <Button color="neutral" variant="outline" size="sm" icon="chevron-down" :disabled="disabled" />
       </DropdownMenu>
     </FormFieldGroup>
-
-    <div :class="$style.controls">
-      <ButtonIcon
-        color="neutral"
-        variant="ghost"
-        icon="zoom-out"
-        size="sm"
-        :tooltip="$t('canvas-zoom-out')"
-        shortcut="Control+-"
-        :delay-duration="200"
-        :disabled="disabled"
-        @click="zoomOut"
-      />
-
-      <Slider
-        :model-value="lastNumericZoom"
-        tooltip
-        :min="min"
-        :max="max"
-        :disabled="disabled"
-        :class="$style.slider"
-        @update:model-value="emit('update:model-value', $event as number)"
-      />
-
-      <ButtonIcon
-        color="neutral"
-        variant="ghost"
-        icon="zoom-in"
-        size="sm"
-        :tooltip="$t('canvas-zoom-in')"
-        shortcut="Control+="
-        :delay-duration="200"
-        :disabled="disabled"
-        @click="zoomIn"
-      />
-    </div>
   </div>
 </template>
 
 <style module>
 .root {
   display: flex;
-  column-gap: calc(var(--spacing) * 2);
   align-items: center;
 }
 
 .zoom {
-  width: calc(var(--spacing) * 16);
-}
-
-.controls {
-  display: flex;
   flex-grow: 1;
-  column-gap: calc(var(--spacing) * 1);
-  align-items: center;
 }
 
-/* Make the input and slider a bit smaller. */
-
-.input[data-slot="base"] {
+/* Make the input a bit smaller. */
+.input {
   padding-block: calc(var(--spacing) * 1);
-  padding-inline: calc(var(--spacing) * 2);
 
   font-size: var(--text-xs);
-}
-
-.slider {
-  flex-grow: 1;
-
-  [data-slot="track"] {
-    height: calc(var(--spacing) * 1.5);
-  }
-
-  [data-slot="thumb"] {
-    width: calc(var(--spacing) * 3);
-    height: calc(var(--spacing) * 3);
-  }
 }
 </style>
