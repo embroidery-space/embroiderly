@@ -8,8 +8,6 @@ export default Object.freeze<Locale>({
     a11y: {
       comboboxTrigger: "Show options",
 
-      editableInput: "Editable input",
-
       toastLabel: "Notification",
       toastViewportLabel: "Notifications ({hotkey})",
     },
@@ -20,6 +18,9 @@ export default Object.freeze<Locale>({
     },
     dialog: {
       close: "Close",
+    },
+    editable: {
+      input: "Editable input",
     },
     filePicker: {
       chooseFile: "Choose file",

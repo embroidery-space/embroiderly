@@ -209,10 +209,8 @@ watchEffect(() => {
             v-if="level === 1"
             :model-value="item.label"
             :placeholder="item.placeholder"
-            activation-mode="dblclick"
-            submit-mode="both"
             :class="$style.editable"
-            @submit="(value) => emits('renameLayer', item.index, value ?? '')"
+            @submit="(value) => emits('renameLayer', item.index, value)"
           />
           <span v-else :class="$style.label">{{ item.label }}</span>
         </template>

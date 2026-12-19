@@ -8,8 +8,6 @@ export default Object.freeze<Locale>({
     a11y: {
       comboboxTrigger: "Показати варіанти",
 
-      editableInput: "Поле для редагування",
-
       toastLabel: "Повідомлення",
       toastViewportLabel: "Повідомлення ({hotkey})",
     },
@@ -20,6 +18,9 @@ export default Object.freeze<Locale>({
     },
     dialog: {
       close: "Закрити",
+    },
+    editable: {
+      input: "Поле для редагування",
     },
     filePicker: {
       chooseFile: "Вибрати файл",

@@ -12,8 +12,6 @@ export type Messages = {
   a11y: {
     comboboxTrigger: string;
 
-    editableInput: string;
-
     toastLabel: string;
     toastViewportLabel: string;
   };
@@ -24,6 +22,9 @@ export type Messages = {
   };
   dialog: {
     close: string;
+  };
+  editable: {
+    input: string;
   };
   filePicker: {
     chooseFile: string;
