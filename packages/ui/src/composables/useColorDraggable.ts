@@ -1,4 +1,5 @@
 import { useEventListener, useThrottleFn } from "@vueuse/core";
+import { clamp } from "es-toolkit";
 import { ref, toValue, watch } from "vue";
 import type { MaybeRefOrGetter, Ref } from "vue";
 
@@ -28,10 +29,6 @@ export interface UseColorDraggableReturn {
 
   /** Whether the user is currently dragging. */
   isDragging: Ref<boolean>;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
 }
 
 export function useColorDraggable(options: UseColorDraggableOptions): UseColorDraggableReturn {

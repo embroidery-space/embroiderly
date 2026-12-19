@@ -1,7 +1,8 @@
+import { clamp } from "es-toolkit";
 import { computed, ref, toValue, watch } from "vue";
 import type { MaybeRefOrGetter, Ref } from "vue";
 
-import { clampToBounds, createNumberFormat, stepValue } from "../utils/number.ts";
+import { createNumberFormat, stepValue } from "../utils/number.ts";
 
 import { useLocale } from "./useLocale.ts";
 
@@ -65,7 +66,10 @@ export function useNumberField(
 
     const parsed = numberFormat.value.parse(raw);
     if (Number.isNaN(parsed)) syncText();
-    else setValue(clampToBounds(parsed, toValue(options)));
+    else {
+      const { min, max } = toValue(options);
+      setValue(clamp(parsed, min ?? Number.NEGATIVE_INFINITY, max ?? Number.POSITIVE_INFINITY));
+    }
   }
 
   /** Steps the value in the direction and returns whether it changed. */

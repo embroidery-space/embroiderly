@@ -1,3 +1,4 @@
+import { clamp } from "es-toolkit";
 import { Container, Point, Rectangle } from "pixi.js";
 import type { ContainerChild, DestroyOptions, FederatedPointerEvent } from "pixi.js";
 
@@ -498,7 +499,7 @@ export class PatternViewport extends Container {
    * @param value The zoom level to set. Defaults to the current content scale.
    */
   private clampZoom(value = this.content.scale.x) {
-    const scale = Math.min(Math.max(value, MIN_SCALE), MAX_SCALE);
+    const scale = clamp(value, MIN_SCALE, MAX_SCALE);
     this.content.scale.set(scale);
   }
 }

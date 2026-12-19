@@ -148,7 +148,7 @@ export class StitchTool implements PatternEditorTool {
         if (stitch.x[0] === stitch.x[1] && stitch.y[0] === stitch.y[1]) return;
 
         // If the line is too short (less than 1 (the length of a cell side) or the diagonal), return early.
-        const lineLength = Math.sqrt(Math.pow(stitch.x[1] - stitch.x[0], 2) + Math.pow(stitch.y[1] - stitch.y[0], 2));
+        const lineLength = Math.hypot(stitch.x[1] - stitch.x[0], stitch.y[1] - stitch.y[0]);
         if (lineLength > 1 && lineLength !== Math.sqrt(2)) return;
 
         this.prevStitchState = stitch;

@@ -15,8 +15,8 @@ import { resolveResource } from "@tauri-apps/api/path";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { openPath } from "@tauri-apps/plugin-opener";
 
-import { useMediaQuery } from "@vueuse/core";
-import { computed, ref } from "vue";
+import { useFullscreen, useMediaQuery } from "@vueuse/core";
+import { computed } from "vue";
 
 import { useEditor, useEditorModals, useFilePicker, useI18n } from "~/composables/";
 import { useTour } from "~/composables/core/";
@@ -301,15 +301,7 @@ const manageOptions = computed<DropdownMenuItem[][]>(() => [
 // Matches Tailwind's `lg` breakpoint (1024px).
 const isLargeScreen = useMediaQuery("(min-width: 64rem)");
 
-const isFullscreen = ref(!!document.fullscreenElement);
-document.addEventListener("fullscreenchange", () => {
-  isFullscreen.value = !!document.fullscreenElement;
-});
-
-function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
-}
+const { isFullscreen, toggle: toggleFullscreen } = useFullscreen(document.documentElement);
 
 async function showSystemInfo() {
   // @ts-expect-error Ignore the lack of index signature of the system info object.

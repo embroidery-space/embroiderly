@@ -15,7 +15,7 @@ import {
   Separator,
 } from "@embroiderly/ui";
 
-import { refAutoReset, useDebounceFn, useThrottleFn } from "@vueuse/core";
+import { refAutoReset, useDebounceFn, usePreferredDark, useThrottleFn } from "@vueuse/core";
 import { isEqual } from "es-toolkit";
 import { ref, computed, onMounted, onUnmounted, toRaw, watch, useTemplateRef } from "vue";
 
@@ -64,10 +64,9 @@ const currentPage = ref(1);
 
 const currentSelection = ref("");
 
+const prefersDark = usePreferredDark();
 const isDark = computed(() => {
-  return settingsStore.ui.theme === "system"
-    ? window.matchMedia("(prefers-color-scheme: dark)").matches
-    : settingsStore.ui.theme === "dark";
+  return settingsStore.ui.theme === "system" ? prefersDark.value : settingsStore.ui.theme === "dark";
 });
 
 let forceClosing = false;

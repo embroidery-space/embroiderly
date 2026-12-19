@@ -126,9 +126,6 @@ catalogs:
     '@vue/tsconfig':
       specifier: 0.9.1
       version: 0.9.1
-    '@vueuse/components':
-      specifier: 15.1.0
-      version: 15.1.0
     '@vueuse/core':
       specifier: 15.1.0
       version: 15.1.0
@@ -431,9 +428,6 @@ importers:
       '@uiw/codemirror-themes':
         specifier: 'catalog:'
         version: 4.25.13(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
-      '@vueuse/components':
-        specifier: 'catalog:'
-        version: 15.1.0(vue@3.5.46(typescript@6.0.3))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.5.46(typescript@6.0.3))
@@ -705,6 +699,9 @@ importers:
       defu:
         specifier: 'catalog:'
         version: 6.1.7
+      es-toolkit:
+        specifier: 'catalog:'
+        version: 1.53.2
       reka-ui:
         specifier: 'catalog:'
         version: 2.12.0(vue@3.5.46(typescript@6.0.3))
@@ -3798,12 +3795,6 @@ packages:
         optional: true
       vue:
         optional: true
-
-  '@vueuse/components@15.1.0':
-    resolution: {integrity: sha512-ZZt5aIC/E1Qcbj7gReiHQNBa7MV5aEiGUO75x/gua0NKDYndf7iBDJTIiVmOSBDyDX/RC1CQUz2EXNLcqvLsUw==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      vue: ^3.5.0
 
   '@vueuse/core@14.4.0':
     resolution: {integrity: sha512-X4WHz1HlCzCBoYXesUkifzzWBAcZgXG8Fi5iNPQg/epdzOB3gu8Fawj3hvuwYR1nGcXGnvxwYYcUC/71++svtQ==}
@@ -11000,12 +10991,6 @@ snapshots:
   '@vue/tsconfig@0.9.1(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))':
     optionalDependencies:
       typescript: 6.0.3
-      vue: 3.5.46(typescript@6.0.3)
-
-  '@vueuse/components@15.1.0(vue@3.5.46(typescript@6.0.3))':
-    dependencies:
-      '@vueuse/core': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/shared': 15.1.0(vue@3.5.46(typescript@6.0.3))
       vue: 3.5.46(typescript@6.0.3)
 
   '@vueuse/core@14.4.0(vue@3.5.46(typescript@6.0.3))':

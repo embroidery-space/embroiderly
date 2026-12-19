@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { clamp, round } from "es-toolkit";
 import { computed } from "vue";
 
 export interface ProgressProps {
@@ -14,7 +15,7 @@ export interface ProgressProps {
 
 const { value, color = "primary" } = defineProps<ProgressProps>();
 
-const percent = computed(() => (value === undefined ? undefined : Math.max(0, Math.min(100, Math.round(value)))));
+const percent = computed(() => (value === undefined ? undefined : clamp(round(value), 0, 100)));
 </script>
 
 <template>

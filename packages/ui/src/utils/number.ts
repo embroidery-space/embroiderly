@@ -1,3 +1,5 @@
+import { clamp, round } from "es-toolkit";
+
 export interface NumberFormat {
   /** Formats a number for display. */
   format: (value: number) => string;
@@ -49,7 +51,7 @@ export function createNumberFormat(locale: string, options?: Intl.NumberFormatOp
       if (!/^-?(?:\d+\.?\d*|\.\d+)$/u.test(normalized)) return Number.NaN;
 
       const value = Number(normalized);
-      return roundTo(isPercent ? value / 100 : value, fractionDigits);
+      return round(isPercent ? value / 100 : value, fractionDigits);
     },
   };
 }
@@ -63,18 +65,6 @@ function getDecimals(value: number): number {
   return Math.min(Math.max(fraction - Number(exponent ?? 0), 0), 20);
 }
 
-function roundTo(value: number, decimals: number): number {
-  return Number(value.toFixed(decimals));
-}
-
-/** Limits a value to the bounds. */
-export function clampToBounds(value: number, { min, max }: NumberBounds): number {
-  let result = value;
-  if (max !== undefined) result = Math.min(result, max);
-  if (min !== undefined) result = Math.max(result, min);
-  return result;
-}
-
 /**
  * Moves a value by one `step` in the given direction.
  * The result is rounded to the precision of the step and the value, so that `0.1 + 0.2` stays `0.3`, and clamped to the bounds.
@@ -83,11 +73,15 @@ export function stepValue(
   value: number | null | undefined,
   step: number,
   direction: 1 | -1,
-  bounds: NumberBounds = {},
+  { min, max }: NumberBounds = {},
 ): number {
   const base = value ?? 0;
   const decimals = Math.max(getDecimals(step), getDecimals(base));
-  return clampToBounds(roundTo(base + direction * step, decimals), bounds);
+  return clamp(
+    round(base + direction * step, decimals),
+    min ?? Number.NEGATIVE_INFINITY,
+    max ?? Number.POSITIVE_INFINITY,
+  );
 }
 
 /**
@@ -103,5 +97,5 @@ export function dragValue(start: number | null | undefined, dx: number, options:
   const rate = hasRange ? (max - min) / width : step / 4;
 
   const value = (start ?? 0) + dx * rate;
-  return clampToBounds(roundTo(value, getDecimals(step)), options);
+  return clamp(round(value, getDecimals(step)), min ?? Number.NEGATIVE_INFINITY, max ?? Number.POSITIVE_INFINITY);
 }

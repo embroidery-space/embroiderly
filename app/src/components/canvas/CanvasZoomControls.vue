@@ -2,6 +2,7 @@
 import { Button, DropdownMenu, FormFieldGroup, InputNumber, useShortcuts } from "@embroiderly/ui";
 import type { DropdownMenuItem } from "@embroiderly/ui";
 
+import { clamp } from "es-toolkit";
 import { computed, ref, watch } from "vue";
 
 import { useI18n } from "~/composables/";
@@ -36,7 +37,7 @@ const zoomOptions = computed<DropdownMenuItem[]>(() => [
 
 function stepZoom(direction: 1 | -1) {
   if (disabled) return;
-  emit("update:model-value", Math.min(Math.max(lastNumericZoom.value + direction * 10, 1), 100));
+  emit("update:model-value", clamp(lastNumericZoom.value + direction * 10, 1, 100));
 }
 
 // The step buttons of the input only work on a click, so the shortcuts are bound here.
