@@ -305,8 +305,10 @@ describe("WorkspaceCanvasPanel", () => {
 
         const layer = screen.getByRole("treeitem", { name: "My Layer" });
         await userEvent.dblClick(layer.getByText("My Layer"));
-        await userEvent.fill(layer.getByRole("textbox"), "New Name");
-        await userEvent.keyboard("{Enter}");
+        await expect.element(layer.getByRole("textbox")).toBeVisible();
+
+        // Type over the selected text: `userEvent.fill` blurs the input after clearing it, and the blur submits the edit, so the editor closes before the text is typed.
+        await userEvent.keyboard("New Name{Enter}");
 
         expect(usePatternStore().renameLayer).toHaveBeenCalledTimes(1);
         expect(usePatternStore().renameLayer).toHaveBeenCalledWith(0, "New Name");

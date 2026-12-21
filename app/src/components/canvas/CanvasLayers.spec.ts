@@ -199,8 +199,8 @@ describe("CanvasLayers", () => {
     // Now, in the editing mode, the input is visible.
     await expect.element(input).toBeVisible();
 
-    await userEvent.fill(input, "My Awesome Layer");
-    await userEvent.keyboard("{Enter}");
+    // Type over the selected text: `userEvent.fill` blurs the input after clearing it, and the blur submits the edit, so the editor closes before the text is typed.
+    await userEvent.keyboard("My Awesome Layer{Enter}");
 
     expect(onRenameLayer).toHaveBeenCalledTimes(1);
     expect(onRenameLayer).toHaveBeenCalledWith(0, "My Awesome Layer");

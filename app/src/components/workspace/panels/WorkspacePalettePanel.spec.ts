@@ -130,7 +130,7 @@ describe("WorkspacePalettePanel", () => {
 
       await userEvent.click(screen.getByRole("option").nth(0));
 
-      expect(editorState.selectedPaletteItemIndex).toBe(0);
+      await expect.poll(() => editorState.selectedPaletteItemIndex).toBe(0);
     });
   });
 
