@@ -18,13 +18,12 @@ const { paletteItem, selected, displaySettings } = defineProps<PaletteItemProps>
   <Tooltip :text="paletteItem.getTitle()" :delay-duration="200" side="left">
     <div
       v-bind="$attrs"
-      :class="$style.root"
+      :class="[$style.root, { [$style.selected]: selected }]"
       :style="{
         '--palitem-color': paletteItem.hex,
 
         backgroundColor: 'var(--palitem-color)',
         color: `contrast-color(var(--palitem-color)) !important`,
-        outlineColor: selected ? `contrast-color(var(--palitem-color))` : 'transparent',
       }"
     >
       <slot />
@@ -47,12 +46,17 @@ const { paletteItem, selected, displaySettings } = defineProps<PaletteItemProps>
   padding-inline: calc(var(--spacing) * 1.5);
   border-radius: var(--radius-md);
 
-  outline-style: solid;
-  outline-width: 2px;
+  outline: 2px solid transparent;
   outline-offset: -4px;
 
-  &[data-highlighted] {
-    box-shadow: 0 0 0 2px var(--color-primary);
+  &.selected {
+    outline-color: contrast-color(var(--palitem-color));
+  }
+
+  /* The highlight of the listbox option that contains the item, dashed to tell it apart from the selection. */
+  [data-highlighted] > &:not(.selected) {
+    outline-color: contrast-color(var(--palitem-color));
+    outline-style: dashed;
   }
 }
 

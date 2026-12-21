@@ -62,6 +62,6 @@ export class FabricModal extends BaseModal {
 
   /** Selects a fabric color from the palette. */
   async selectColor(colorName: string) {
-    await this.colorsListbox.$(`//div[@role="option" and normalize-space()="${colorName}"]`).click();
+    await this.colorsListbox.$(`//li[@role="option" and normalize-space()="${colorName}"]`).click();
   }
 }

@@ -71,12 +71,10 @@ describe("PaletteList", () => {
       props: { options: PALETTE, displaySettings: new PaletteSettings({ columnsNumber: 4 }) },
     });
 
-    const group = document.querySelector<HTMLElement>('[role="group"]');
-    expect(group).not.toBeNull();
+    const listbox = document.querySelector<HTMLElement>('[role="listbox"]');
+    expect(listbox).not.toBeNull();
 
-    // The custom `--palette-cols` CSS property is set as an inline style on the listbox root.
-    // `getComputedStyle` on the group picks it up via CSS cascade from its ancestor.
-    expect(window.getComputedStyle(group!).getPropertyValue("--palette-cols").trim()).toBe("4");
+    expect(window.getComputedStyle(listbox!).gridTemplateColumns.split(" ")).toHaveLength(4);
   });
 
   test("single-select: clicking an option emits update:modelValue with the option-value form", async () => {

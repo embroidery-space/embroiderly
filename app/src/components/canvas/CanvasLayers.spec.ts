@@ -6,6 +6,7 @@ import { defineComponent } from "vue";
 
 import { Layer } from "~/lib/pattern/";
 import { renderComponent } from "~test-utils/render-component.ts";
+import { rightClick } from "~test-utils/right-click.ts";
 import { withBidi } from "~test-utils/with-bidi.ts";
 
 import CanvasLayers from "./CanvasLayers.vue";
@@ -211,7 +212,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menu")).toBeVisible();
       await expect.element(screen.getByRole("menuitem", { name: "Add Layer" })).toBeVisible();
@@ -223,7 +224,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).toBeDisabled();
     });
@@ -233,7 +234,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0), new Layer(1)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).not.toBeDisabled();
     });
@@ -245,7 +246,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)], onAddLayer },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Add Layer" }));
 
       expect(onAddLayer).toHaveBeenCalledTimes(1);
@@ -258,7 +259,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 1, layers: [new Layer(0), new Layer(1)], onRemoveLayer },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Remove Layer" }));
 
       expect(onRemoveLayer).toHaveBeenCalledTimes(1);

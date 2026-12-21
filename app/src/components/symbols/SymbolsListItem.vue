@@ -3,14 +3,13 @@ interface SymbolsListItemProps {
   symbol: string;
   fontFamily: string;
   assigned: boolean;
-  selected: boolean;
 }
 
-const { symbol, fontFamily, assigned, selected } = defineProps<SymbolsListItemProps>();
+const { symbol, fontFamily, assigned } = defineProps<SymbolsListItemProps>();
 </script>
 
 <template>
-  <div :class="[$style.root, { [$style.selected]: selected }]">
+  <div :class="$style.root">
     <span v-if="assigned" :class="$style.assigned" style="clip-path: polygon(0 0, 100% 0, 100% 100%)"></span>
     <span :style="{ fontFamily: fontFamily, color: assigned ? 'var(--color-help-700)' : 'black' }">{{ symbol }}</span>
   </div>
@@ -34,7 +33,8 @@ const { symbol, fontFamily, assigned, selected } = defineProps<SymbolsListItemPr
   outline: 2px solid transparent;
   outline-offset: -4px;
 
-  &.selected {
+  /* The highlight of the listbox option that contains the item. */
+  [data-highlighted] > & {
     outline-color: var(--color-black);
   }
 }

@@ -7,7 +7,15 @@ export default {
     // CSS modules localize animation names; `global(name)` keeps a global `@keyframes` name.
     // `v-bind()` is Vue's reactive CSS binding.
     "function-no-unknown": [true, { ignoreFunctions: ["global", "v-bind"] }],
-    "declaration-property-value-no-unknown": [true, { ignoreProperties: { animation: ["/^global\\(/"] } }],
+    "declaration-property-value-no-unknown": [
+      true,
+      {
+        ignoreProperties: {
+          animation: ["/^global\\(/"],
+          "/.+/": ["/v-bind\\(/"],
+        },
+      },
+    ],
 
     "no-unknown-animations": true,
     "no-unknown-custom-media": true,

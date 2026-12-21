@@ -16,7 +16,7 @@ import { insertNodeAt, removeNode, useSortable } from "@vueuse/integrations/useS
 import { isEqual } from "es-toolkit";
 import { useFluent } from "fluent-vue";
 import { v4 as uuidv4 } from "uuid";
-import { computed, nextTick, ref, toRaw, useTemplateRef, watch } from "vue";
+import { computed, nextTick, ref, toRaw, useTemplateRef } from "vue";
 
 import { useEditor } from "~/composables/";
 import { serializeFabricColors } from "~/lib/pattern/";
@@ -30,7 +30,6 @@ interface WorkingFabricColor {
   color: string;
 }
 
-// Owned explicitly to hande every way to the modal.
 const open = defineModel<boolean>("open", { default: false });
 
 const props = defineProps<{ colors: FabricColor[] }>();
@@ -48,18 +47,24 @@ const isDirty = computed(() => !isEqual(working.value, original.value));
 
 const history = useManualRefHistory(working, { clone: true });
 
-let forceClosing = false;
-watch(open, async (value) => {
-  if (value || forceClosing || !isDirty.value) return;
-
-  open.value = true; // Reka UI flips this to `false` on its own; revert immediately.
-
-  const accepted = await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result;
-  if (!accepted) return;
-
-  forceClosing = true;
+/**
+ * Closes the modal, after a confirmation when there are unsaved changes.
+ *
+ * The `Dialog` is controlled, so a close request from it doesn't close it by itself.
+ * If the `Dialog` saw `open` go to `false` and back, its modal layer would hide the confirmation dialog from assistive technology.
+ */
+async function requestClose() {
+  if (isDirty.value) {
+    const accepted = await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result;
+    if (!accepted) return;
+  }
   open.value = false;
-});
+}
+
+async function onUpdateOpen(value: boolean) {
+  if (value) open.value = true;
+  else await requestClose();
+}
 
 const dialogRef = useTemplateRef<InstanceType<typeof Dialog>>("dialog");
 const rowsRef = useTemplateRef<HTMLElement>("rows");
@@ -135,10 +140,6 @@ async function restoreDefaults() {
   history.commit();
 }
 
-function handleClose() {
-  open.value = false; // The watcher above handles the confirmation.
-}
-
 async function handleSave() {
   try {
     await files.saveFabricColors(serializeFabricColors(working.value));
@@ -155,7 +156,14 @@ async function handleSave() {
 </script>
 
 <template>
-  <Dialog ref="dialog" v-model:open="open" :title="$t('fabric-colors')" :dismissible="!isDirty" :class="$style.dialog">
+  <Dialog
+    ref="dialog"
+    :open="open"
+    :title="$t('fabric-colors')"
+    :dismissible="!isDirty"
+    :class="$style.dialog"
+    @update:open="onUpdateOpen"
+  >
     <template #body>
       <div ref="rows" :class="$style.rows">
         <div v-for="row in working" :key="row.id" :class="$style.row">
@@ -208,7 +216,7 @@ async function handleSave() {
         <Button :label="$t('fabric-colors-restore-default')" color="neutral" variant="link" @click="restoreDefaults" />
 
         <div :class="$style.confirm">
-          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="handleClose" />
+          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="requestClose" />
           <Button loading-auto :label="$t('modal-save')" :disabled="!canSave" @click="handleSave" />
         </div>
       </div>

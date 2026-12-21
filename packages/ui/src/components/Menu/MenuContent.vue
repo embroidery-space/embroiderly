@@ -105,6 +105,13 @@ function setItemElement(item: MenuItem, element: unknown) {
   else itemElements.delete(item);
 }
 
+// A closed menu renders no items, so that its hidden items don't add to the page's text and DOM size.
+// The items stay rendered until the exit transition ends.
+const rendered = ref(open.value);
+watch(open, (isOpen) => {
+  if (isOpen) rendered.value = true;
+});
+
 const highlighted = shallowRef<MenuItem | null>(null);
 
 const openSubmenu = shallowRef<MenuItem | null>(null);
@@ -305,9 +312,20 @@ function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
 
   return false;
 }
+
+async function onToggle(event: Event) {
+  if ((event as ToggleEvent).newState !== "closed") return;
+
+  await Promise.allSettled(content.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  if (!open.value) rendered.value = false;
+}
 </script>
 
 <template>
+  <!--
+    `mousedown` stops here because the splitter's resize handles hit-test `mousedown` on `body` by coordinates and DOM order.
+    That test doesn't know the top layer, so a press on an item over a handle would start a resize instead of a click.
+  -->
   <div
     :id="id"
     ref="content"
@@ -320,103 +338,107 @@ function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
     @keydown="onKeydown"
     @focusin="onFocusin"
     @focusout="onFocusout"
+    @toggle="onToggle"
+    @mousedown.stop
   >
-    <div
-      v-for="(group, groupIndex) in items"
-      :key="`group-${groupIndex}`"
-      role="group"
-      data-slot="menu-group"
-      :class="$style.group"
-    >
-      <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
-        <div v-if="item.type === 'separator'" role="separator" data-slot="menu-separator" :class="$style.separator" />
+    <template v-if="rendered">
+      <div
+        v-for="(group, groupIndex) in items"
+        :key="`group-${groupIndex}`"
+        role="group"
+        data-slot="menu-group"
+        :class="$style.group"
+      >
+        <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
+          <div v-if="item.type === 'separator'" role="separator" data-slot="menu-separator" :class="$style.separator" />
 
-        <template v-else>
-          <component
-            :is="item.type === 'link' ? 'a' : 'div'"
-            :ref="(element: unknown) => setItemElement(item, element)"
-            :role="item.type === 'checkbox' ? 'menuitemcheckbox' : 'menuitem'"
-            tabindex="-1"
-            :aria-checked="item.type === 'checkbox' ? !!item.checked : undefined"
-            :aria-disabled="item.disabled ? true : undefined"
-            :aria-haspopup="hasSubmenu(item) ? 'menu' : undefined"
-            :aria-expanded="hasSubmenu(item) ? openSubmenu === item : undefined"
-            :aria-controls="hasSubmenu(item) && openSubmenu === item ? getSubmenuId(groupIndex, index) : undefined"
-            :href="item.type === 'link' ? item.href : undefined"
-            :target="item.type === 'link' ? item.target : undefined"
-            :rel="item.type === 'link' ? getLinkRel(item) : undefined"
-            :data-highlighted="highlighted === item ? '' : undefined"
-            data-slot="menu-item"
-            :class="$style.item"
-            @click="onItemClick(item, $event)"
-            @pointermove="onItemPointerMove(item, $event)"
-            @pointerleave="onItemPointerLeave"
-            @focus="highlighted = item"
-          >
-            <Icon
-              v-if="item.loading"
-              name="loader-circle"
-              aria-hidden="true"
-              data-slot="menu-item-leading-icon"
-              :class="[$style.itemLeadingIcon, $style.loading]"
-            />
-            <Icon
-              v-else-if="item.icon"
-              :name="item.icon"
-              aria-hidden="true"
-              data-slot="menu-item-leading-icon"
-              :class="$style.itemLeadingIcon"
-            />
+          <template v-else>
+            <component
+              :is="item.type === 'link' ? 'a' : 'div'"
+              :ref="(element: unknown) => setItemElement(item, element)"
+              :role="item.type === 'checkbox' ? 'menuitemcheckbox' : 'menuitem'"
+              tabindex="-1"
+              :aria-checked="item.type === 'checkbox' ? !!item.checked : undefined"
+              :aria-disabled="item.disabled ? true : undefined"
+              :aria-haspopup="hasSubmenu(item) ? 'menu' : undefined"
+              :aria-expanded="hasSubmenu(item) ? openSubmenu === item : undefined"
+              :aria-controls="hasSubmenu(item) && openSubmenu === item ? getSubmenuId(groupIndex, index) : undefined"
+              :href="item.type === 'link' ? item.href : undefined"
+              :target="item.type === 'link' ? item.target : undefined"
+              :rel="item.type === 'link' ? getLinkRel(item) : undefined"
+              :data-highlighted="highlighted === item ? '' : undefined"
+              data-slot="menu-item"
+              :class="$style.item"
+              @click="onItemClick(item, $event)"
+              @pointermove="onItemPointerMove(item, $event)"
+              @pointerleave="onItemPointerLeave"
+              @focus="highlighted = item"
+            >
+              <Icon
+                v-if="item.loading"
+                name="loader-circle"
+                aria-hidden="true"
+                data-slot="menu-item-leading-icon"
+                :class="[$style.itemLeadingIcon, $style.loading]"
+              />
+              <Icon
+                v-else-if="item.icon"
+                :name="item.icon"
+                aria-hidden="true"
+                data-slot="menu-item-leading-icon"
+                :class="$style.itemLeadingIcon"
+              />
 
-            <span v-if="item.label" data-slot="menu-item-label" :class="$style.itemLabel">{{ item.label }}</span>
+              <span v-if="item.label" data-slot="menu-item-label" :class="$style.itemLabel">{{ item.label }}</span>
 
-            <span v-if="item.shortcut" data-slot="menu-item-kbd" :class="$style.itemKbd">
-              <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
-            </span>
+              <span v-if="item.shortcut" data-slot="menu-item-kbd" :class="$style.itemKbd">
+                <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
+              </span>
 
-            <Icon
-              v-if="item.type === 'checkbox' && item.checked"
-              name="check"
-              aria-hidden="true"
-              data-slot="menu-item-trailing-icon"
-              :class="$style.itemTrailingIcon"
-            />
-            <Icon
-              v-else-if="hasSubmenu(item)"
-              name="chevron-right"
-              aria-hidden="true"
-              data-slot="menu-item-trailing-icon"
-              :class="$style.itemTrailingIcon"
-            />
-            <Icon
-              v-else-if="item.type === 'link' && isExternalHref(item.href)"
-              name="link-external"
-              aria-hidden="true"
-              data-slot="menu-item-trailing-icon"
-              :class="$style.itemTrailingIcon"
-            />
-          </component>
+              <Icon
+                v-if="item.type === 'checkbox' && item.checked"
+                name="check"
+                aria-hidden="true"
+                data-slot="menu-item-trailing-icon"
+                :class="$style.itemTrailingIcon"
+              />
+              <Icon
+                v-else-if="hasSubmenu(item)"
+                name="chevron-right"
+                aria-hidden="true"
+                data-slot="menu-item-trailing-icon"
+                :class="$style.itemTrailingIcon"
+              />
+              <Icon
+                v-else-if="item.type === 'link' && isExternalHref(item.href)"
+                name="link-external"
+                aria-hidden="true"
+                data-slot="menu-item-trailing-icon"
+                :class="$style.itemTrailingIcon"
+              />
+            </component>
 
-          <!-- The submenu stays a DOM descendant of this menu, which makes the browser nest its popover in this one. -->
-          <MenuContent
-            v-if="hasSubmenu(item)"
-            :id="getSubmenuId(groupIndex, index)"
-            :open="openSubmenu === item"
-            :items="normalizeMenuItems(item.children)"
-            :anchor="() => itemElements.get(item)"
-            :return-focus="() => itemElements.get(item)"
-            :initial-focus="submenuInitialFocus"
-            side="right"
-            align="start"
-            :align-offset="-4"
-            @update:open="onSubmenuUpdateOpen(item, $event)"
-            @close="emit('close')"
-            @navigate-out="onSubmenuNavigateOut(item, $event)"
-            @pointermove="onSubmenuPointerMove"
-          />
+            <!-- The submenu stays a DOM descendant of this menu, which makes the browser nest its popover in this one. -->
+            <MenuContent
+              v-if="hasSubmenu(item)"
+              :id="getSubmenuId(groupIndex, index)"
+              :open="openSubmenu === item"
+              :items="normalizeMenuItems(item.children)"
+              :anchor="() => itemElements.get(item)"
+              :return-focus="() => itemElements.get(item)"
+              :initial-focus="submenuInitialFocus"
+              side="right"
+              align="start"
+              :align-offset="-4"
+              @update:open="onSubmenuUpdateOpen(item, $event)"
+              @close="emit('close')"
+              @navigate-out="onSubmenuNavigateOut(item, $event)"
+              @pointermove="onSubmenuPointerMove"
+            />
+          </template>
         </template>
-      </template>
-    </div>
+      </div>
+    </template>
   </div>
 </template>
 

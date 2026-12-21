@@ -1,63 +1,87 @@
 <script setup lang="ts" generic="T extends ListboxItem">
 import defu from "defu";
-import type { AcceptableValue, ListboxRootProps } from "reka-ui";
-import { Listbox } from "reka-ui/namespaced";
-import { computed } from "vue";
+import { isEqual } from "es-toolkit";
+import { computed, nextTick, shallowRef, useId, useTemplateRef, watch } from "vue";
 
 import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
+import { useTypeahead } from "../../composables/useTypeahead.ts";
+import {
+  getGridNavigationTarget,
+  getListNavigationTarget,
+  isGridNavigationKey,
+  isListNavigationKey,
+} from "../../utils/list-navigation.ts";
+import { getNextSelection, getRange, isValueSelected } from "../../utils/selection.ts";
+import type { SelectionBehavior } from "../../utils/selection.ts";
 import Icon from "../Icon/Icon.vue";
 import Input from "../Input/Input.vue";
 import type { InputProps } from "../Input/Input.vue";
 
+export type ListboxItem = string | number | ListboxItemObject;
 export interface ListboxItemObject {
-  /** The type of the item. */
-  type?: "separator" | "label";
-
   /** The label to display. */
   label?: string;
-  /** The value of the item. Not used for `separator` and `label` types. */
+  /** The value of the item. Defaults to the item itself. */
   value?: any;
-
-  /** Whether the item is disabled. */
-  disabled?: boolean;
-
-  /** Additional CSS class(es) for the item. */
-  class?: any;
 
   [key: string]: any;
 }
 
-export type ListboxItem = string | number | ListboxItemObject;
-
-export interface ListboxProps<T extends ListboxItem = ListboxItem> extends Pick<
-  ListboxRootProps<T>,
-  "multiple" | "selectionBehavior" | "highlightOnHover" | "orientation" | "by" | "disabled"
-> {
+export interface ListboxProps<T extends ListboxItem = ListboxItem> {
   /** The items to display in the listbox. */
-  items?: T[] | T[][];
+  items?: T[];
 
   /**
-   * Show a filter input above the content.
+   * Whether several options can be selected.
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * How a click changes the selection:
+   * - `toggle`: a click adds or removes the option.
+   * - `replace`: a click selects only the option.
+   *   When `multiple` is set, Ctrl+Click toggles the option and Shift+Click selects a range.
+   * @default "toggle"
+   */
+  selectionBehavior?: SelectionBehavior;
+
+  /**
+   * Lays the options out in a grid with this many columns.
+   * In the grid layout, the arrow keys navigation is two dimensional. */
+  columns?: number;
+
+  /** Whether the listbox is disabled. */
+  disabled?: boolean;
+
+  /**
+   * Show a filter input above the options.
    * Actual filtering must be done externally (e.g., via Fuse.js).
    * Pass an object to forward props to the underlying `Input`.
    * @default false
    */
   filterInput?: boolean | InputProps;
 
-  /** The message to display when the listbox is empty. */
+  /** The message to display when the listbox has no options. */
   emptyMessage?: string;
 }
 
 export interface ListboxEmits<T extends ListboxItem = ListboxItem> {
-  "option-select": [{ originalEvent: Event; item: T; index: number }];
-  "option-dblclick": [{ originalEvent: MouseEvent; item: T; index: number }];
-  "option-contextmenu": [{ originalEvent: MouseEvent; item: T; index: number }];
-  highlight: [payload: { ref: HTMLElement; value: T } | undefined];
+  /** An option was double-clicked. */
+  "option-dblclick": [payload: { originalEvent: MouseEvent; item: T }];
+  /** The context menu was requested on an option. */
+  "option-contextmenu": [payload: { originalEvent: MouseEvent; item: T }];
+  /** The highlight moved to an option. */
+  "option-highlight": [payload: { item: T }];
 }
 
 export interface ListboxSlots {
-  option?(props: { item: ListboxItemObject; selected: boolean; index: number }): any;
+  option?(props: { item: ListboxItemObject; selected: boolean }): any;
+}
+
+interface ListboxEntry {
+  id: string;
+  item: ListboxItemObject;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -65,29 +89,33 @@ defineOptions({ inheritAttrs: false });
 const modelValue = defineModel<T | T[]>();
 const filterValue = defineModel<string>("filterValue", { default: "" });
 
-const props = withDefaults(defineProps<ListboxProps<T>>(), {});
+const props = withDefaults(defineProps<ListboxProps<T>>(), {
+  multiple: false,
+  selectionBehavior: "toggle",
+});
 const emit = defineEmits<ListboxEmits<T>>();
 defineSlots<ListboxSlots>();
 
 const locale = useLocale();
+const typeahead = useTypeahead();
 
 const { disabled, labelId, ariaAttrs, validateField } = useFormField(props, { bind: false });
+
+const baseId = useId();
+const listboxId = `${baseId}-listbox`;
+const emptyMessageId = `${baseId}-empty`;
+
+const root = useTemplateRef<HTMLElement>("root");
 
 const filterInputProps = computed<InputProps>(() =>
   defu(typeof props.filterInput === "object" ? props.filterInput : {}, {
     placeholder: locale.value.messages.listbox.search,
-    variant: "none",
   } as InputProps),
 );
 
-const normalizedGroups = computed<ListboxItemObject[][]>(() => {
-  if (!props.items?.length) return [];
-  if (Array.isArray(props.items[0])) {
-    return (props.items as T[][]).map((group) => group.map((item) => normalizeItem(item)));
-  }
-  return [(props.items as T[]).map((item) => normalizeItem(item))];
-});
-const hasItems = computed(() => normalizedGroups.value.some((group) => group.some((item) => !item.type)));
+const options = computed<ListboxEntry[]>(() =>
+  (props.items ?? []).map((item, index) => ({ id: `${baseId}-${index}`, item: normalizeItem(item) })),
+);
 
 function normalizeItem(item: T): ListboxItemObject {
   if (typeof item === "string" || typeof item === "number") {
@@ -97,92 +125,235 @@ function normalizeItem(item: T): ListboxItemObject {
   return obj.value === undefined ? { ...obj, value: item } : obj;
 }
 
-function isSelected(item: ListboxItemObject): boolean {
-  const val = modelValue.value;
-  if (val === undefined || val === null) return false;
-  if (Array.isArray(val)) return val.some((v) => compareValues(v, item.value));
-  return compareValues(val, item.value);
+function getOptionElement(option: ListboxEntry) {
+  return root.value?.querySelector<HTMLElement>(`#${CSS.escape(option.id)}`);
 }
 
-function compareValues(a: any, b: any): boolean {
-  if (typeof props.by === "function") return props.by(a as T, b as T);
-  if (typeof props.by === "string") return a?.[props.by] === b?.[props.by];
-  return a === b;
+function isOptionSelected(option: ListboxEntry) {
+  return isValueSelected(modelValue.value, option.item.value);
+}
+
+// The highlight and the range anchor are tracked by value, because the entries are recreated whenever `items` changes.
+const highlightedValue = shallowRef<{ value: unknown } | null>(null);
+const anchorValue = shallowRef<{ value: unknown } | null>(null);
+
+const highlighted = computed(() => {
+  const target = highlightedValue.value;
+  return target ? options.value.find(({ item }) => isEqual(item.value, target.value)) : undefined;
+});
+watch(highlighted, (option) => {
+  if (!option) highlightedValue.value = null;
+});
+
+function highlight(option: ListboxEntry, { scroll = true } = {}) {
+  const changed = highlighted.value !== option;
+
+  highlightedValue.value = { value: option.item.value };
+  if (scroll) getOptionElement(option)?.scrollIntoView({ block: "nearest" });
+
+  if (changed) emit("option-highlight", { item: option.item.value as T });
+}
+
+const isRangeSelectable = computed(() => props.multiple && props.selectionBehavior === "replace");
+
+function selectRange(target: ListboxEntry, fallbackAnchor: ListboxEntry | undefined) {
+  anchorValue.value ??= { value: (fallbackAnchor ?? target).item.value };
+
+  const values = options.value.map(({ item }) => item.value);
+  modelValue.value = getRange(values, anchorValue.value.value, target.item.value) as T[];
+  validateField("change");
+}
+
+function select(option: ListboxEntry, { range = false, toggle = false, fallbackAnchor = highlighted.value } = {}) {
+  if (disabled.value) return;
+
+  if (isRangeSelectable.value && range) {
+    selectRange(option, fallbackAnchor);
+    return;
+  }
+
+  anchorValue.value = { value: option.item.value };
+  modelValue.value = getNextSelection(modelValue.value, option.item.value, {
+    multiple: props.multiple,
+    behavior: props.selectionBehavior,
+    toggle: isRangeSelectable.value && toggle,
+  });
+  validateField("change");
+}
+
+function navigate({ key, shiftKey }: KeyboardEvent) {
+  const current = highlighted.value;
+  const target = props.columns
+    ? getGridNavigationTarget(key, options.value, current, { columns: props.columns })
+    : getListNavigationTarget(key, options.value, current, { loop: false });
+  if (!target || target === current) return;
+
+  highlight(target);
+  if (shiftKey && isRangeSelectable.value) selectRange(target, current);
+}
+
+// A press on an option focuses the listbox before the option's `click` arrives.
+// Highlighting the selected option on that focus would emit `option-highlight` for an option the user didn't press and scroll it into view, so the focus handler leaves the highlight to the click while a pointer is down.
+let isPointerDown = false;
+
+function onListboxPointer(event: PointerEvent) {
+  isPointerDown = event.type === "pointerdown";
+}
+
+function onListboxFocus() {
+  if (isPointerDown || highlighted.value) return;
+
+  const target = options.value.find((option) => isOptionSelected(option)) ?? options.value[0];
+  if (target) highlight(target);
+}
+
+function onListboxKeydown(event: KeyboardEvent) {
+  if (disabled.value) return;
+
+  const isCtrl = event.ctrlKey || event.metaKey;
+
+  if (props.columns ? isGridNavigationKey(event.key) : isListNavigationKey(event.key)) {
+    event.preventDefault();
+    navigate(event);
+    return;
+  }
+
+  if (event.key === " " || (event.key === "Enter" && !isCtrl && !event.altKey)) {
+    event.preventDefault();
+    if (highlighted.value) select(highlighted.value, { range: event.shiftKey, toggle: isCtrl });
+    return;
+  }
+
+  if (isCtrl && event.code === "KeyA" && props.multiple) {
+    event.preventDefault();
+
+    modelValue.value = options.value.map(({ item }) => item.value) as T[];
+    validateField("change");
+
+    return;
+  }
+
+  if (typeahead.isTypeaheadKey(event)) {
+    event.preventDefault();
+
+    const target = typeahead.search(
+      event.key,
+      options.value,
+      highlighted.value,
+      (option) => getOptionElement(option)?.textContent ?? "",
+    );
+    if (target) highlight(target);
+  }
+}
+
+function onFilterKeydown(event: KeyboardEvent) {
+  if (disabled.value || event.isComposing) return;
+
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    navigate(event);
+  } else if (event.key === "Enter" && !event.ctrlKey && !event.metaKey && !event.altKey && highlighted.value) {
+    event.preventDefault();
+    select(highlighted.value, { range: event.shiftKey });
+  }
+}
+
+async function onFilterInput() {
+  // Wait for the consumer to filter `items` by the new value.
+  await nextTick();
+
+  const first = options.value[0];
+  if (first) highlight(first);
+  else highlightedValue.value = null;
+}
+
+function onRootFocusout(event: FocusEvent) {
+  if (root.value?.contains(event.relatedTarget as Node | null)) return;
+
+  highlightedValue.value = null;
+  validateField("blur");
+}
+
+function onOptionClick(option: ListboxEntry, event: MouseEvent) {
+  if (disabled.value) return;
+
+  const previous = highlighted.value;
+  highlight(option, { scroll: false });
+  select(option, { range: event.shiftKey, toggle: event.ctrlKey || event.metaKey, fallbackAnchor: previous });
 }
 </script>
 
 <template>
-  <Listbox.Root
-    v-model="modelValue as AcceptableValue | undefined"
-    v-bind="{ ...$attrs, ...ariaAttrs }"
-    :aria-labelledby="labelId"
-    :multiple="multiple"
-    :selection-behavior="selectionBehavior"
-    :highlight-on-hover="highlightOnHover"
-    :orientation="orientation"
-    :by="by as any"
-    :disabled="disabled"
-    data-slot="root"
-    :class="[$style.root, { [$style.disabled]: disabled }]"
-    @update:model-value="validateField('change')"
-    @focusout="validateField('blur')"
-    @highlight="emit('highlight', $event as any)"
-  >
-    <Listbox.Filter v-if="filterInput" v-model="filterValue" as-child>
-      <Input v-model="filterValue" v-bind="filterInputProps" />
-    </Listbox.Filter>
+  <div ref="root" v-bind="$attrs" data-slot="listbox" :class="$style.listbox" @focusout="onRootFocusout">
+    <Input
+      v-if="filterInput"
+      v-model="filterValue"
+      v-bind="filterInputProps"
+      :disabled="disabled"
+      :aria-controls="listboxId"
+      :aria-activedescendant="highlighted?.id"
+      @update:model-value="onFilterInput"
+      @keydown="onFilterKeydown"
+    />
 
-    <Listbox.Content data-slot="content" :class="$style.content">
-      <template v-if="hasItems">
-        <Listbox.Group v-for="(group, gi) in normalizedGroups" :key="gi" data-slot="group" :class="$style.group">
-          <template v-for="(item, i) in group" :key="`${gi}-${i}`">
-            <Listbox.GroupLabel v-if="item.type === 'label'" data-slot="label" :class="[$style.label, item.class]">
-              {{ item.label }}
-            </Listbox.GroupLabel>
+    <!-- A listbox can contain only options, so the message is outside of it and describes it instead. -->
+    <p v-if="!options.length" :id="emptyMessageId" data-slot="listbox-empty" :class="$style.listboxEmpty">
+      {{ emptyMessage ?? locale.messages.listbox.empty }}
+    </p>
 
-            <div
-              v-else-if="item.type === 'separator'"
-              role="separator"
-              data-slot="separator"
-              :class="[$style.separator, item.class]"
-            />
-
-            <Listbox.Item
-              v-else
-              :value="item.value as AcceptableValue"
-              :disabled="!!item.disabled"
-              data-slot="item"
-              :class="[$style.item, item.class]"
-              @select="emit('option-select', { originalEvent: $event, item: item.value as T, index: i })"
-              @dblclick="
-                emit('option-dblclick', { originalEvent: $event as MouseEvent, item: item.value as T, index: i })
-              "
-              @contextmenu="
-                emit('option-contextmenu', { originalEvent: $event as MouseEvent, item: item.value as T, index: i })
-              "
-            >
-              <slot name="option" :item="item" :selected="isSelected(item)" :index="i">
-                <span data-slot="item-label" :class="$style.itemLabel">
-                  {{ item.label ?? String(item.value) }}
-                </span>
-                <Listbox.ItemIndicator>
-                  <Icon name="check" data-slot="item-indicator" :class="$style.itemIndicator" />
-                </Listbox.ItemIndicator>
-              </slot>
-            </Listbox.Item>
-          </template>
-        </Listbox.Group>
-      </template>
-
-      <p v-else data-slot="empty" :class="$style.empty">
-        {{ props.emptyMessage ?? locale.messages.listbox.empty }}
-      </p>
-    </Listbox.Content>
-  </Listbox.Root>
+    <ul
+      :id="listboxId"
+      role="listbox"
+      :tabindex="disabled ? undefined : 0"
+      :aria-activedescendant="highlighted?.id"
+      :aria-multiselectable="multiple || undefined"
+      :aria-disabled="disabled || undefined"
+      v-bind="ariaAttrs"
+      :aria-labelledby="labelId"
+      :aria-describedby="
+        [ariaAttrs['aria-describedby'], options.length ? undefined : emptyMessageId].filter(Boolean).join(' ') ||
+        undefined
+      "
+      data-slot="listbox-content"
+      :class="[$style.listboxContent, columns && $style.layoutGrid]"
+      @pointerdown="onListboxPointer"
+      @pointerup="onListboxPointer"
+      @pointercancel="onListboxPointer"
+      @focus="onListboxFocus"
+      @keydown="onListboxKeydown"
+    >
+      <li
+        v-for="option in options"
+        :id="option.id"
+        :key="option.id"
+        role="option"
+        :aria-selected="isOptionSelected(option)"
+        :data-highlighted="highlighted === option ? '' : undefined"
+        data-slot="listbox-option"
+        :class="$style.listboxOption"
+        @click="onOptionClick(option, $event)"
+        @dblclick="!disabled && emit('option-dblclick', { originalEvent: $event, item: option.item.value as T })"
+        @contextmenu="!disabled && emit('option-contextmenu', { originalEvent: $event, item: option.item.value as T })"
+      >
+        <slot name="option" :item="option.item" :selected="isOptionSelected(option)">
+          <span data-slot="listbox-option-label" :class="$style.listboxOptionLabel">
+            {{ option.item.label ?? String(option.item.value) }}
+          </span>
+          <Icon
+            v-if="isOptionSelected(option)"
+            name="check"
+            aria-hidden="true"
+            data-slot="listbox-option-indicator"
+            :class="$style.listboxOptionIndicator"
+          />
+        </slot>
+      </li>
+    </ul>
+  </div>
 </template>
 
 <style module>
-.root {
+.listbox {
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -192,7 +363,7 @@ function compareValues(a: any, b: any): boolean {
 
   box-shadow: inset 0 0 0 1px var(--border-color-default);
 
-  &.disabled {
+  &:has(> [role="listbox"][aria-disabled="true"]) {
     cursor: not-allowed;
 
     opacity: 75%;
@@ -203,44 +374,27 @@ function compareValues(a: any, b: any): boolean {
   }
 }
 
-.content {
+.listbox-content {
   overflow-y: auto;
   flex: 1;
 
   min-height: 0;
+  margin: 0;
+  padding: calc(var(--spacing) * 1);
+
+  list-style: none;
 
   outline-style: none;
 }
 
-.group {
-  padding: calc(var(--spacing) * 1);
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(v-bind("props.columns"), minmax(0, 1fr));
+  gap: calc(var(--spacing) * 1);
+  align-content: start;
 }
 
-.label {
-  display: flex;
-
-  gap: calc(var(--spacing) * 1.5);
-  align-items: center;
-
-  width: 100%;
-
-  padding: calc(var(--spacing) * 1.5);
-
-  font-size: var(--text-sm);
-
-  font-weight: 600;
-  color: var(--text-color-muted);
-}
-
-.separator {
-  height: 1px;
-  margin-block: calc(var(--spacing) * 1);
-  margin-inline: calc(var(--spacing) * -1);
-
-  background-color: var(--border-color-default);
-}
-
-.item {
+.listbox-option {
   cursor: pointer;
   user-select: none;
 
@@ -260,22 +414,12 @@ function compareValues(a: any, b: any): boolean {
 
   outline-style: none;
 
-  &[data-disabled] {
-    cursor: not-allowed;
-
-    opacity: 75%;
-  }
-
   &[data-highlighted] {
     background-color: var(--background-color-elevated);
   }
-
-  &[data-disabled][data-highlighted] {
-    background-color: transparent;
-  }
 }
 
-.item-label {
+.listbox-option-label {
   overflow: hidden;
   flex: 1;
 
@@ -285,7 +429,7 @@ function compareValues(a: any, b: any): boolean {
   white-space: nowrap;
 }
 
-.item-indicator {
+.listbox-option-indicator {
   flex-shrink: 0;
 
   width: calc(var(--spacing) * 4);
@@ -294,13 +438,10 @@ function compareValues(a: any, b: any): boolean {
   margin-inline-start: auto;
 
   color: var(--color-primary);
-
-  .color-neutral & {
-    color: var(--text-color-default);
-  }
 }
 
-.empty {
+.listbox-empty {
+  margin: 0;
   padding-block: calc(var(--spacing) * 1.5);
 
   font-size: var(--text-sm);

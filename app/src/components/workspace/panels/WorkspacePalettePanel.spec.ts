@@ -9,6 +9,7 @@ import { BrandPaletteItem, Pattern, SortPaletteBy, serializeBrandPalette } from 
 import { PaletteMode, useEditorStateStore, usePatternStore } from "~/stores/";
 import { createMockEditorContext as originalCreateMockEditorContext } from "~test-utils/mock-editor-context.ts";
 import { renderComponent } from "~test-utils/render-component.ts";
+import { rightClick } from "~test-utils/right-click.ts";
 import { withBidi } from "~test-utils/with-bidi";
 
 import WorkspacePalettePanel from "./WorkspacePalettePanel.vue";
@@ -118,9 +119,7 @@ describe("WorkspacePalettePanel", () => {
       const screen = await renderPanel({ patternId: NIL_UUID });
 
       await expect.element(screen.getByRole("button", { name: "Edit Palette" })).toBeDisabled();
-      // Listbox `data-disabled` is set on the wrapper element (`data-slot="root"`), not on the inner element that carries `role="listbox"`.
-      // @ts-expect-error `expect.element` works correctly with regular `HTMLElement`s.
-      await expect.element(screen.container.querySelector('[data-slot="root"]')!).toHaveAttribute("data-disabled");
+      await expect.element(screen.getByRole("listbox")).toHaveAttribute("aria-disabled", "true");
     });
 
     test("selects a palette item when an option is clicked", async () => {
@@ -175,7 +174,7 @@ describe("WorkspacePalettePanel", () => {
     test("opens with Edit Palette and Display Settings entries", async () => {
       const screen = await renderPanel();
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Edit Palette" })).toBeVisible();
       await expect.element(screen.getByRole("menuitem", { name: "Display Settings" })).toBeVisible();
@@ -185,7 +184,7 @@ describe("WorkspacePalettePanel", () => {
     test("opens the catalog when Edit Palette is selected", async () => {
       const screen = await renderPanel();
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Edit Palette" }));
 
       await expect.element(screen.getByRole("button", { name: "Save Palette" })).toBeVisible();
@@ -197,7 +196,7 @@ describe("WorkspacePalettePanel", () => {
     test("persists the columns number setting after the menu closes", async () => {
       const screen = await renderPanel();
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.hover(screen.getByRole("menuitem", { name: "Display Settings" }));
       await userEvent.hover(screen.getByRole("menuitem", { name: "Number of columns" }));
       await userEvent.click(screen.getByRole("menuitemcheckbox", { name: "4" }));
@@ -212,7 +211,7 @@ describe("WorkspacePalettePanel", () => {
     test("persists the Color only setting after the menu closes", async () => {
       const screen = await renderPanel({ paletteSettings: { colorOnly: false } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.hover(screen.getByRole("menuitem", { name: "Display Settings" }));
       await userEvent.click(screen.getByRole("menuitemcheckbox", { name: "Color only" }));
 
@@ -226,7 +225,7 @@ describe("WorkspacePalettePanel", () => {
     test("disables stitch symbol options when Color only is enabled", async () => {
       const screen = await renderPanel({ paletteSettings: { colorOnly: true } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.hover(screen.getByRole("menuitem", { name: "Display Settings" }));
 
       await expect
@@ -239,7 +238,7 @@ describe("WorkspacePalettePanel", () => {
     test("opens with Sort By, Delete All and Save Palette entries", async () => {
       const screen = await renderPanel({ editorState: { paletteMode: PaletteMode.Editing } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Sort By" })).toBeVisible();
       await expect.element(screen.getByRole("menuitem", { name: "Delete All" })).toBeVisible();
@@ -249,7 +248,7 @@ describe("WorkspacePalettePanel", () => {
     test("sorts the palette by brand and number", async () => {
       const screen = await renderPanel({ editorState: { paletteMode: PaletteMode.Editing } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.hover(screen.getByRole("menuitem", { name: "Sort By" }));
       await userEvent.click(screen.getByRole("menuitem", { name: "Brand & Number" }));
 
@@ -261,7 +260,7 @@ describe("WorkspacePalettePanel", () => {
         editorState: { paletteMode: PaletteMode.Editing, selectedPaletteItemIndex: 1 },
       });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.click(screen.getByRole("menuitem", { name: withBidi`Delete ${1} Selected` }));
 
       expect(usePatternStore().removePaletteItem).toHaveBeenCalledExactlyOnceWith(1);
@@ -270,7 +269,7 @@ describe("WorkspacePalettePanel", () => {
     test("disables Delete Selected when no palette item is selected", async () => {
       const screen = await renderPanel({ editorState: { paletteMode: PaletteMode.Editing } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
 
       await expect
         .element(screen.getByRole("menuitem", { name: "Delete Selected" }))
@@ -280,7 +279,7 @@ describe("WorkspacePalettePanel", () => {
     test("removes all palette items", async () => {
       const screen = await renderPanel({ editorState: { paletteMode: PaletteMode.Editing } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Delete All" }));
 
       expect(usePatternStore().removePaletteItem).toHaveBeenCalledExactlyOnceWith(0, 1, 2);
@@ -289,7 +288,7 @@ describe("WorkspacePalettePanel", () => {
     test("returns to regular mode when Save Palette is selected", async () => {
       const screen = await renderPanel({ editorState: { paletteMode: PaletteMode.Editing } });
 
-      await userEvent.click(screen.getByRole("listbox"), { button: "right" });
+      rightClick(screen.getByRole("listbox"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Save Palette" }));
 
       await expect.element(screen.getByRole("button", { name: "Edit Palette" })).toBeVisible();

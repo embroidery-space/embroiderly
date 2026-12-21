@@ -4,7 +4,7 @@ import type { ListboxItemObject, ListboxProps } from "@embroiderly/ui";
 
 import { insertNodeAt, removeNode, useSortable } from "@vueuse/integrations/useSortable";
 import { isEqual } from "es-toolkit";
-import { computed, nextTick, ref, watch, watchEffect, useTemplateRef } from "vue";
+import { computed, nextTick, watchEffect, useTemplateRef } from "vue";
 
 import { BasePaletteItem, PaletteSettings } from "~/lib/pattern/";
 
@@ -51,25 +51,14 @@ const items = computed<PalitemObject[]>(() => {
 });
 
 const listboxContainer = useTemplateRef("listbox-container");
-const listboxGroupEl = ref<HTMLElement | null>(null);
+const listboxEl = computed(() => listboxContainer.value?.querySelector<HTMLElement>('[role="listbox"]') ?? null);
 
-// Track both the listbox container and items to query the group element when either changes.
-// Simple computed will not work in this case, as the `group` element is only appears when an internal listbox's computed over items is `true`.
-watch(
-  [listboxContainer, items],
-  () => {
-    const el = listboxContainer.value?.querySelector<HTMLElement>('[role="listbox"] [role="group"]') ?? null;
-    if (listboxGroupEl.value !== el) listboxGroupEl.value = el;
-  },
-  { immediate: true },
-);
-
-const { option: setSortableOption } = useSortable(listboxGroupEl, [], {
+const { option: setSortableOption } = useSortable(listboxEl, [], {
   animation: 100,
   disabled: true, // Sortable is disabled by default.
   forceFallback: true, // Use custom implementation instead of built-in HTML5 features.
   avoidImplicitDeselect: true, // Don't deselect items on click outside.
-  watchElement: true, // Watch for the the provided element, as it is rendered conditionally, so its ref isn't resolved on setup.
+  watchElement: true, // Watch for the provided element, as the container's ref isn't resolved on setup.
   onUpdate: ({ from, item, oldIndex, newIndex }) => {
     if (oldIndex === undefined || newIndex === undefined) return;
 
@@ -116,8 +105,8 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
       :disabled="disabled"
       :selection-behavior="selectionBehavior"
       :filter-input="filterInput"
+      :columns="displaySettings.columnsNumber"
       :empty-message="$t('palette-empty')"
-      :style="{ '--palette-cols': displaySettings.columnsNumber }"
       :class="$style.listbox"
       @option-dblclick="handleOptionDoubleClick"
     >
@@ -160,7 +149,7 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
 }
 
 /* Outweighs the styles of `Listbox`. */
-.listbox[data-slot="root"] {
+.listbox[data-slot="listbox"] {
   flex-grow: 1;
 
   border-radius: 0;
@@ -173,15 +162,7 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
     margin: calc(var(--spacing) * 1);
   }
 
-  [data-slot="group"] {
-    display: grid;
-    grid-template-columns: repeat(var(--palette-cols), minmax(0, 1fr));
-    gap: calc(var(--spacing) * 1);
-
-    padding: calc(var(--spacing) * 1);
-  }
-
-  [data-slot="group"] > [data-slot="item"] {
+  [data-slot="listbox-option"] {
     padding: 0;
     border-radius: 0;
 
@@ -190,7 +171,7 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
     }
   }
 
-  [data-slot="content"] > [data-slot="empty"] {
+  > [data-slot="listbox-empty"] {
     font-size: var(--text-xs);
   }
 }
