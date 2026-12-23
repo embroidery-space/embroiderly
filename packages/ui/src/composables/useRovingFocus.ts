@@ -7,7 +7,7 @@ import type { ListOrientation } from "../utils/list-navigation.ts";
 export interface RovingFocusOptions {
   /** The focusable items, in DOM order. */
   items: MaybeRefOrGetter<HTMLElement[]>;
-  orientation?: ListOrientation;
+  orientation?: MaybeRefOrGetter<ListOrientation | undefined>;
   loop?: boolean;
 }
 
@@ -30,7 +30,10 @@ export function useRovingFocus(options: RovingFocusOptions) {
 
   /** Moves focus for a navigation key on an item, and returns the newly focused item. */
   function onKeydown(event: KeyboardEvent) {
-    const orientation = options.orientation ?? "horizontal";
+    // Modified keys belong to the browser and to app shortcuts.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return undefined;
+
+    const orientation = toValue(options.orientation) ?? "horizontal";
     if (!isListNavigationKey(event.key, orientation)) return undefined;
 
     const items = toValue(options.items);

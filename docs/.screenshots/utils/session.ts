@@ -42,7 +42,7 @@ export async function closeAllPatterns(language: Language) {
   );
 
   while ((await tabs().length) > 0) {
-    await tabs()[0].$(".//button").click();
+    await tabs()[0].$('[data-testid="close-pattern"]').click();
 
     try {
       await confirmDialog.waitForDisplayed({ timeout: 1000 });

@@ -67,7 +67,7 @@ const ALIGN_MARGINS: Record<PopoverSide, Record<"start" | "end", string>> = {
  * The offsets are margins, so the `flip-block` and `flip-inline` fallbacks mirror them together with the position.
  */
 export function useAnchoredPopover(options: AnchoredPopoverOptions) {
-  const anchorName = `--anchor-${useId().replaceAll(/[^\w-]/gu, "-")}`;
+  const anchorName = `--anchor-${useId()}`;
 
   const contentAttrs = computed(() => {
     const { side = "bottom", align = "center", sideOffset = 0, alignOffset = 0 } = toValue(options.placement) ?? {};

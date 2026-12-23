@@ -92,7 +92,7 @@ async function reset() {
 <template>
   <Dialog :title="$t('settings')">
     <template #body>
-      <Tabs :items="tabs" orientation="vertical" color="neutral" :class="$style.tabs">
+      <Tabs :items="tabs" orientation="vertical" :class="$style.tabs">
         <template #ui>
           <div :class="$style.fields">
             <FormField :label="$t('settings-theme')">
@@ -196,10 +196,10 @@ async function reset() {
 
 <style module>
 /* Outweighs the styles of `Tabs`. */
-.tabs[data-slot="root"] {
+.tabs[data-slot="tabs"] {
   align-items: flex-start;
 
-  [data-slot="list"] {
+  [data-slot="tabs-list"] {
     align-items: flex-start;
 
     border-radius: 0;
