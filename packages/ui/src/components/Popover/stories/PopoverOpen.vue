@@ -19,7 +19,9 @@ defineOptions({ inheritAttrs: false });
 <style>
 #popover-open {
   min-width: calc(var(--spacing) * 64);
-  min-height: calc(var(--spacing) * 64);
+  min-height: calc(var(--spacing) * 72);
+
+  text-align: center;
 }
 
 .popover-open-placeholder {

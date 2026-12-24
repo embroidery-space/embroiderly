@@ -77,7 +77,7 @@ function onClick(event: MouseEvent) {
 
   // A click from `Enter`/`Space` has `detail` 0 and no `pointerdown` before it.
   const fromKeyboard = event.detail === 0;
-  // The light dismiss may already have closed the menu on `pointerdown`, so the state at `pointerdown` decides whether the click closes the menu.
+  // The light dismiss closes the menu before the `click` event, so the state at `pointerdown` decides whether the click closes the menu.
   const wasOpen = fromKeyboard ? open.value : openOnPointerdown;
   openOnPointerdown = false;
 

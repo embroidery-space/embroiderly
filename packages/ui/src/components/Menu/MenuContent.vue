@@ -444,45 +444,11 @@ async function onToggle(event: Event) {
 
 <style module>
 .menu {
-  scale: 0.95;
+  composes: popup from "../../styles/modules/popup.css";
 
   overflow: hidden;
 
   min-width: calc(var(--spacing) * 32);
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-md);
-
-  color: var(--text-color-default);
-
-  opacity: 0%;
-  background-color: var(--background-color-default);
-  box-shadow:
-    0 0 0 1px var(--border-color-default),
-    var(--shadow-lg);
-
-  transition-timing-function: var(--ease-in);
-  transition-duration: 100ms;
-  transition-property: opacity, scale, display, overlay;
-  transition-behavior: allow-discrete;
-
-  &:popover-open {
-    scale: 1;
-
-    opacity: 100%;
-
-    transition-timing-function: var(--ease-out);
-
-    @starting-style {
-      scale: 0.95;
-
-      opacity: 0%;
-    }
-  }
-
-  &:focus {
-    outline-style: none;
-  }
 
   & > :not(:last-child) {
     border-bottom: 1px solid var(--border-color-default);

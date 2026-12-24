@@ -20,7 +20,7 @@ export interface AnchoredPopoverOptions {
   anchor: MaybeRefOrGetter<HTMLElement | null | undefined>;
   /**
    * The element that opens the popover.
-   * It's excluded from light dismiss and makes popovers opened from inside another popover nest in it.
+   * It makes popovers opened from inside another popover nest in it.
    * Defaults to the anchor.
    */
   invoker?: MaybeRefOrGetter<HTMLElement | null | undefined>;
@@ -101,24 +101,25 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
   );
 
   let focusedBeforeShow: HTMLElement | null = null;
+  // Vue can flush between the listeners of a real click, so the watcher below can run while the browser is still hiding the popover.
+  // A second `hidePopover()` call then takes the popover out of the top layer before its exit transition.
+  let isHiding = false;
 
   watch(
     [options.open, options.content],
     ([open, content]) => {
       if (!content?.isConnected) return;
 
+      // An element with `popovertarget` shows the popover before `open` changes.
       const shown = content.matches(":popover-open");
-      if (open && !shown) {
-        focusedBeforeShow = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      if (open) {
+        if (!shown) {
+          focusedBeforeShow = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-        const anchor = toValue(options.anchor);
-
-        // The anchor may re-render with a new inline style, which drops `anchor-name`.
-        applyAnchorName(anchor);
-
-        content.showPopover({ source: toValue(options.invoker) ?? anchor ?? undefined });
+          content.showPopover({ source: toValue(options.invoker) ?? toValue(options.anchor) ?? undefined });
+        }
         options.onShow?.();
-      } else if (!open && shown) {
+      } else if (shown && !isHiding) {
         content.hidePopover();
       }
     },
@@ -126,11 +127,17 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
   );
 
   function handleBeforeToggle(event: Event) {
-    const { newState } = event as ToggleEvent;
-    options.open.value = newState === "open";
+    isHiding = (event as ToggleEvent).newState === "closed";
+
+    if (!isHiding) {
+      // The anchor may re-render with a new inline style, which drops `anchor-name`.
+      applyAnchorName(toValue(options.anchor));
+      return;
+    }
+    options.open.value = false;
 
     const content = options.content.value;
-    if (newState !== "closed" || !content?.contains(document.activeElement)) return;
+    if (!content?.contains(document.activeElement)) return;
 
     // Move focus before the popover hides, so the browser doesn't restore it to the element that opened a parent popover.
     const target = toValue(options.returnFocus) ?? focusedBeforeShow;
@@ -138,12 +145,22 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
     target?.focus({ preventScroll: true });
   }
 
+  // `open` becomes `true` only after the popover is shown, because a flush during `beforetoggle` would call `showPopover()` again.
+  function handleToggle(event: Event) {
+    isHiding = false;
+    if ((event as ToggleEvent).newState === "open") options.open.value = true;
+  }
+
   watch(
     options.content,
     (content, _previous, onCleanup) => {
       if (!content) return;
       content.addEventListener("beforetoggle", handleBeforeToggle);
-      onCleanup(() => content.removeEventListener("beforetoggle", handleBeforeToggle));
+      content.addEventListener("toggle", handleToggle);
+      onCleanup(() => {
+        content.removeEventListener("beforetoggle", handleBeforeToggle);
+        content.removeEventListener("toggle", handleToggle);
+      });
     },
     { immediate: true },
   );

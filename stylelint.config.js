@@ -17,6 +17,9 @@ export default {
       },
     ],
 
+    // `composes` is a CSS modules property.
+    "property-no-unknown": [true, { ignoreProperties: ["composes"] }],
+
     "no-unknown-animations": true,
     "no-unknown-custom-media": true,
 

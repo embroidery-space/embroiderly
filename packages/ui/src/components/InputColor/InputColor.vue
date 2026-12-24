@@ -33,7 +33,7 @@ function onUpdate(value: string | undefined) {
 
 <template>
   <FormFieldGroup>
-    <Popover v-bind="popover" :content="{ align: 'start' }">
+    <Popover v-bind="popover" align="start">
       <Button square :disabled="disabled" :style="{ backgroundColor: hexColor }" :class="[$style.swatch]" />
       <template #content>
         <ColorPicker
@@ -54,6 +54,13 @@ function onUpdate(value: string | undefined) {
 .swatch {
   width: calc(var(--spacing) * 8);
   height: calc(var(--spacing) * 8);
+
+  /* The popover wraps the swatch, so the group's overlap and focus rules don't reach it. */
+  margin-inline-end: -1px;
+
+  &:focus-visible {
+    z-index: 1;
+  }
 }
 
 .picker {
