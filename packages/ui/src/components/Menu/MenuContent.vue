@@ -1,3 +1,8 @@
+<script lang="ts">
+const SUBMENU_OPEN_DELAY = 100;
+const SUBMENU_SWITCH_DELAY = 300;
+</script>
+
 <script setup lang="ts">
 import { ref, shallowRef, useId, useTemplateRef, watch } from "vue";
 
@@ -12,8 +17,6 @@ import { normalizeMenuItems } from "../../utils/menu.ts";
 import { parseShortcutDisplay } from "../../utils/shortcut.ts";
 import Icon from "../Icon/Icon.vue";
 import Kbd from "../Kbd/Kbd.vue";
-
-import { SUBMENU_OPEN_DELAY, SUBMENU_SWITCH_DELAY } from "./constants.ts";
 
 export interface MenuItem {
   type?: "separator" | "checkbox" | "link";

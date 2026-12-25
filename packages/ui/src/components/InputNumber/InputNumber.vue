@@ -1,3 +1,10 @@
+<script lang="ts">
+/** The delay before a held step button starts repeating, in ms. */
+const HOLD_DELAY = 400;
+/** The interval of a held step button, in ms. */
+const HOLD_INTERVAL = 60;
+</script>
+
 <script setup lang="ts">
 import { computed, useTemplateRef } from "vue";
 
@@ -7,8 +14,6 @@ import { useNumberDrag } from "../../composables/useNumberDrag.ts";
 import { useNumberField } from "../../composables/useNumberField.ts";
 import { usePressAndHold } from "../../composables/usePressAndHold.ts";
 import Button from "../Button/Button.vue";
-
-import { HOLD_DELAY, HOLD_INTERVAL } from "./constants.ts";
 
 export interface InputNumberStepButton {
   /** The accessible name of the button. Defaults to the kit's translation. */
