@@ -367,3 +367,21 @@ export const ShortcutTriggered = meta.story({
     await expect(shortcutTriggeredOnSelect).toHaveBeenCalledTimes(3);
   },
 });
+
+export const DisabledShortcutIgnored = meta.story({
+  tags: ["!autodocs", "!snapshot"],
+  render: () => {
+    const items: DropdownMenuItem[] = [{ label: "Undo", shortcut: "Control+Z", onSelect: shortcutTriggeredOnSelect }];
+    return {
+      components: { DropdownMenuDemo },
+      setup: () => ({ items }),
+      template: `<DropdownMenuDemo :items="items" disabled />`,
+    };
+  },
+  async play({ userEvent }) {
+    shortcutTriggeredOnSelect.mockClear();
+
+    await userEvent.keyboard("{Control>}z{/Control}");
+    await expect(shortcutTriggeredOnSelect).not.toHaveBeenCalled();
+  },
+});

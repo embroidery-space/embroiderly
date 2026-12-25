@@ -19,7 +19,7 @@ import Icon from "../Icon/Icon.vue";
 import Kbd from "../Kbd/Kbd.vue";
 
 export interface MenuItem {
-  type?: "separator" | "checkbox" | "link";
+  type?: "separator" | "checkbox" | "radio" | "link";
 
   label?: string;
   icon?: string;
@@ -359,9 +359,9 @@ async function onToggle(event: Event) {
             <component
               :is="item.type === 'link' ? 'a' : 'div'"
               :ref="(element: unknown) => setItemElement(item, element)"
-              :role="item.type === 'checkbox' ? 'menuitemcheckbox' : 'menuitem'"
+              :role="item.type === 'checkbox' || item.type === 'radio' ? `menuitem${item.type}` : 'menuitem'"
               tabindex="-1"
-              :aria-checked="item.type === 'checkbox' ? !!item.checked : undefined"
+              :aria-checked="item.type === 'checkbox' || item.type === 'radio' ? !!item.checked : undefined"
               :aria-disabled="item.disabled ? true : undefined"
               :aria-haspopup="hasSubmenu(item) ? 'menu' : undefined"
               :aria-expanded="hasSubmenu(item) ? openSubmenu === item : undefined"
@@ -398,12 +398,13 @@ async function onToggle(event: Event) {
                 <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
               </span>
 
+              <!-- An unchecked radio item keeps the space of the check mark, so that the shortcuts of the group stay aligned. -->
               <Icon
-                v-if="item.type === 'checkbox' && item.checked"
+                v-if="item.type === 'radio' || (item.type === 'checkbox' && item.checked)"
                 name="check"
                 aria-hidden="true"
                 data-slot="menu-item-trailing-icon"
-                :class="$style.itemTrailingIcon"
+                :class="[$style.itemTrailingIcon, !item.checked && $style.unchecked]"
               />
               <Icon
                 v-else-if="hasSubmenu(item)"
@@ -551,6 +552,10 @@ async function onToggle(event: Event) {
   height: calc(var(--spacing) * 5);
 
   margin-inline-start: auto;
+}
+
+.item-trailing-icon.unchecked {
+  visibility: hidden;
 }
 
 .item-kbd {

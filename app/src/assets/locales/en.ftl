@@ -447,6 +447,7 @@ palette-panel-menu = Palette menu
 
 ## Palette toolbar.
 
+palette-toolbar = Tools
 palette-toolbar-eraser = Eraser
 palette-toolbar-cursor = Cursor
 

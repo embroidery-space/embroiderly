@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { Separator, ToolSelect, useRemToPx, useShortcuts } from "@embroiderly/ui";
-import type { ToolSelectProps } from "@embroiderly/ui";
+import { Separator, SplitToggle, Toolbar, useRemToPx, useShortcuts } from "@embroiderly/ui";
+import type { SplitToggleProps } from "@embroiderly/ui";
 
 import { computed } from "vue";
 
@@ -31,9 +31,8 @@ const selectionColor = computed(() => {
   return patternStore.pattern.palette.items[palindex]?.hex;
 });
 
-const toolSelectProps = computed<Partial<ToolSelectProps>>(() => ({
+const splitToggleProps = computed<Partial<SplitToggleProps>>(() => ({
   disabled,
-  selectionColor: selectionColor.value,
   delayDuration: 200,
   tooltipOptions: { side: "right" },
   dropdownOptions: { side: "right", align: "start", alignOffset: remToPx(-0.25) },
@@ -53,29 +52,33 @@ useShortcuts({
 </script>
 
 <template>
-  <div :class="$style.root">
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="fullstitches" />
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="petitestitches" />
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="halfstitches" />
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="quarterstitches" />
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="linestitches" />
-    <ToolSelect v-model="editorStateStore.selectedTool" v-bind="toolSelectProps" :items="nodestitches" />
+  <Toolbar
+    orientation="vertical"
+    :aria-label="$t('palette-toolbar')"
+    :class="[$style.root, selectionColor && $style.hasSelectionColor]"
+  >
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="fullstitches" />
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="petitestitches" />
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="halfstitches" />
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="quarterstitches" />
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="linestitches" />
+    <SplitToggle v-model="editorStateStore.selectedTool" v-bind="splitToggleProps" :items="nodestitches" />
 
     <Separator decorative />
 
-    <ToolSelect
+    <SplitToggle
       v-model="editorStateStore.selectedTool"
-      v-bind="toolSelectProps"
+      v-bind="splitToggleProps"
       :items="eraser"
-      :selection-color="undefined"
+      :class="$style.uncoloredTool"
     />
-    <ToolSelect
+    <SplitToggle
       v-model="editorStateStore.selectedTool"
-      v-bind="toolSelectProps"
+      v-bind="splitToggleProps"
       :items="cursor"
-      :selection-color="undefined"
+      :class="$style.uncoloredTool"
     />
-  </div>
+  </Toolbar>
 </template>
 
 <style module>
@@ -86,5 +89,12 @@ useShortcuts({
   gap: calc(var(--spacing) * 1);
 
   height: 100%;
+}
+
+/* A stitch tool takes the color of the palette item that it draws with. */
+.root.has-selection-color
+  > :not(.uncolored-tool)
+  [data-slot="split-toggle-button"][aria-pressed="true"]:not(:disabled) {
+  color: v-bind("selectionColor");
 }
 </style>

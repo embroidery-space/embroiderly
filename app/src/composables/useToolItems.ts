@@ -1,4 +1,4 @@
-import type { ToolSelectItem } from "@embroiderly/ui";
+import type { SplitToggleItem } from "@embroiderly/ui";
 
 import { computed } from "vue";
 
@@ -10,7 +10,7 @@ import { useI18n } from "./useI18n.ts";
 export function useToolItems() {
   const { fluent } = useI18n();
 
-  const fullstitches = computed<ToolSelectItem[]>(() => [
+  const fullstitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.FullStitch,
       label: fluent.$t("stitch-full"),
@@ -19,7 +19,7 @@ export function useToolItems() {
     },
   ]);
 
-  const petitestitches = computed<ToolSelectItem[]>(() => [
+  const petitestitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.PetiteStitch,
       label: fluent.$t("stitch-petite"),
@@ -52,7 +52,7 @@ export function useToolItems() {
     },
   ]);
 
-  const halfstitches = computed<ToolSelectItem[]>(() => [
+  const halfstitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.HalfStitch,
       label: fluent.$t("stitch-half"),
@@ -73,7 +73,7 @@ export function useToolItems() {
     },
   ]);
 
-  const quarterstitches = computed<ToolSelectItem[]>(() => [
+  const quarterstitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.QuarterStitch,
       label: fluent.$t("stitch-quarter"),
@@ -106,7 +106,7 @@ export function useToolItems() {
     },
   ]);
 
-  const linestitches = computed<ToolSelectItem[]>(() => [
+  const linestitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.BackStitch,
       label: fluent.$t("stitch-back"),
@@ -121,7 +121,7 @@ export function useToolItems() {
     },
   ]);
 
-  const nodestitches = computed<ToolSelectItem[]>(() => [
+  const nodestitches = computed<SplitToggleItem[]>(() => [
     {
       value: tools.FrenchKnot,
       label: fluent.$t("stitch-french-knot"),
@@ -136,7 +136,7 @@ export function useToolItems() {
     },
   ]);
 
-  const eraser = computed<ToolSelectItem[]>(() => [
+  const eraser = computed<SplitToggleItem[]>(() => [
     {
       value: tools.Eraser,
       label: fluent.$t("palette-toolbar-eraser"),
@@ -145,7 +145,7 @@ export function useToolItems() {
     },
   ]);
 
-  const cursor = computed<ToolSelectItem[]>(() => [
+  const cursor = computed<SplitToggleItem[]>(() => [
     {
       value: tools.Cursor,
       label: fluent.$t("palette-toolbar-cursor"),

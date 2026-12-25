@@ -54,7 +54,7 @@ watchEffect(
 );
 
 const normalizedItems = computed(() => normalizeMenuItems(props.items));
-useShortcuts(extractShortcuts(normalizedItems));
+useShortcuts(extractShortcuts(normalizedItems), () => ({ enabled: !props.disabled }));
 
 const initialFocus = ref<MenuInitialFocus>("content");
 let openOnPointerdown = false;

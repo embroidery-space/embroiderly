@@ -4,12 +4,12 @@ import {
   Popover,
   Separator,
   SplitterPanel,
-  ToolToggle,
-  ToolToggleGroup,
+  Toggle,
+  ToggleGroup,
   useConfirm,
   useForwardPropsEmits,
 } from "@embroiderly/ui";
-import type { SplitterPanelProps, SplitterPanelEmits, ToolToggleItem } from "@embroiderly/ui";
+import type { SplitterPanelProps, SplitterPanelEmits, ToggleGroupItem } from "@embroiderly/ui";
 
 import { computed, useTemplateRef, watch } from "vue";
 
@@ -44,7 +44,7 @@ const displayMode = computed({
   get: () => (disabled.value ? undefined : patternStore.pattern.displayMode),
   set: patternStore.setDisplayMode,
 });
-const displayModeOptions = computed<ToolToggleItem[]>(() => [
+const displayModeOptions = computed<ToggleGroupItem[]>(() => [
   {
     icon: "stitch-mix",
     tooltip: collapsed.value ? fluent.$t("canvas-view-mix") : undefined,
@@ -103,7 +103,7 @@ watch(collapsed, (value) => {
 <template>
   <SplitterPanel ref="panel" v-bind="splitterPanelProps" tabindex="-1" :class="$style.panel">
     <div :class="$style.root">
-      <ToolToggleGroup
+      <ToggleGroup
         v-model="displayMode"
         :items="displayModeOptions"
         :disabled="disabled"
@@ -114,7 +114,7 @@ watch(collapsed, (value) => {
 
       <Separator />
 
-      <ToolToggle
+      <Toggle
         v-model="showSymbols"
         shortcut="Shift+S"
         icon="symbols"
@@ -124,7 +124,7 @@ watch(collapsed, (value) => {
         :delay-duration="200"
         :tooltip-options="{ side: 'left' }"
       />
-      <ToolToggle
+      <Toggle
         v-model="showGrid"
         shortcut="Shift+G"
         icon="grid"
@@ -134,7 +134,7 @@ watch(collapsed, (value) => {
         :delay-duration="200"
         :tooltip-options="{ side: 'left' }"
       />
-      <ToolToggle
+      <Toggle
         v-model="showRulers"
         shortcut="Shift+R"
         icon="rulers"

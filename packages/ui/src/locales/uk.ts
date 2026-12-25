@@ -54,6 +54,9 @@ export default Object.freeze<Locale>({
       noData: "Немає даних",
       noMatches: "Збігів не знайдено",
     },
+    splitToggle: {
+      menu: "Варіанти: {label}",
+    },
     toast: {
       close: "Закрити",
     },

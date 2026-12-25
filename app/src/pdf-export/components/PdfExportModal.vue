@@ -8,8 +8,8 @@ import {
   Progress,
   Splitter,
   SplitterPanel,
-  ToolToggleGroup,
-  ToolToggle,
+  ToggleGroup,
+  Toggle,
   useConfirm,
   useToast,
   Separator,
@@ -286,7 +286,7 @@ onUnmounted(() => service.destroy());
   <Dialog v-model:open="open" fullscreen :dismissible="false" :title="$t('pdf-export')" :class="$style.dialog">
     <template #body>
       <div :class="$style.aside">
-        <ToolToggle
+        <Toggle
           :model-value="typstEditorStateStore.activeAsideBlock === TypstEditorAsideBlock.Assets"
           icon="file-storage"
           :tooltip="$t('pdf-export-assets')"
@@ -296,9 +296,10 @@ onUnmounted(() => service.destroy());
 
         <Separator />
 
-        <ToolToggleGroup
+        <ToggleGroup
           v-model="typstEditorStateStore.viewMode"
           orientation="vertical"
+          :deselectable="false"
           :items="[
             {
               icon: 'code',
@@ -319,7 +320,7 @@ onUnmounted(() => service.destroy());
           :tooltip-options="{ side: 'right' }"
         />
 
-        <ToolToggle
+        <Toggle
           :model-value="typstEditorStateStore.activeAsideBlock === TypstEditorAsideBlock.Settings"
           icon="settings"
           :tooltip="$t('pdf-export-settings')"

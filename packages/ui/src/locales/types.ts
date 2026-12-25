@@ -58,6 +58,9 @@ export type Messages = {
     noData: string;
     noMatches: string;
   };
+  splitToggle: {
+    menu: string;
+  };
   toast: {
     close: string;
   };

@@ -10,7 +10,11 @@ import DocsTemplate from "./DocsTemplate.mdx";
 
 import "../src/index.css";
 
+let appCount = 0;
+
 setup((app) => {
+  // The docs page runs each story as its own app, so without a prefix `useId` repeats IDs and anchor names across stories.
+  app.config.idPrefix = `story${appCount++}`;
   app.component("Placeholder", Placeholder);
 });
 
@@ -64,7 +68,7 @@ export default definePreview({
     docs: { page: DocsTemplate },
     options: {
       storySort: {
-        order: ["General", "Layout", "Element", "Form", "Toolbar", "Data", "Navigation", "Overlay"],
+        order: ["General", "Layout", "Element", "Form", "Data", "Navigation", "Overlay"],
       },
     },
   },

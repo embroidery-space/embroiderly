@@ -256,6 +256,11 @@ onScopeDispose(release);
     margin-inline-end: calc(var(--spacing) * 0.5);
   }
 
+  /* Without a text, a narrow window would otherwise show an empty tooltip. */
+  &:only-child {
+    display: inline-flex;
+  }
+
   @media (width >= 64rem) {
     display: inline-flex;
   }

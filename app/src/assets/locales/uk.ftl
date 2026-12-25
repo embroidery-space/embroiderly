@@ -448,6 +448,7 @@ palette-panel-menu = Меню палітри
 
 ## Palette toolbar.
 
+palette-toolbar = Інструменти
 palette-toolbar-eraser = Гумка
 palette-toolbar-cursor = Курсор
 

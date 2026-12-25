@@ -6,6 +6,7 @@ export {
   type SplitterPanelProps,
   type SplitterPanelEmits,
 } from "./Splitter/SplitterPanel.vue";
+export { default as Toolbar, type ToolbarProps } from "./Toolbar/Toolbar.vue";
 
 // Element.
 export { default as Button, type ButtonProps } from "./Button/Button.vue";
@@ -38,17 +39,11 @@ export {
 } from "./Listbox/Listbox.vue";
 export { default as RadioGroup, type RadioGroupProps, type RadioGroupItem } from "./RadioGroup/RadioGroup.vue";
 export { default as Select, type SelectProps, type SelectItem, type SelectItemObject } from "./Select/Select.vue";
+export { default as SplitToggle, type SplitToggleProps, type SplitToggleItem } from "./SplitToggle/SplitToggle.vue";
 export { default as Switch, type SwitchProps } from "./Switch/Switch.vue";
 export { default as Textarea, type TextareaProps } from "./Textarea/Textarea.vue";
-
-// Toolbar.
-export { default as ToolToggle, type ToolToggleProps } from "./ToolToggle/ToolToggle.vue";
-export {
-  default as ToolToggleGroup,
-  type ToolToggleGroupProps,
-  type ToolToggleItem,
-} from "./ToolToggleGroup/ToolToggleGroup.vue";
-export { default as ToolSelect, type ToolSelectProps, type ToolSelectItem } from "./ToolSelect/ToolSelect.vue";
+export { default as Toggle, type ToggleProps } from "./Toggle/Toggle.vue";
+export { default as ToggleGroup, type ToggleGroupProps, type ToggleGroupItem } from "./ToggleGroup/ToggleGroup.vue";
 
 // Navigation.
 export { default as Menubar, type MenubarProps, type MenubarItem, type MenubarMenu } from "./Menubar/Menubar.vue";
