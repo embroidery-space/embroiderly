@@ -84,9 +84,7 @@ describe("PaletteListItem", () => {
 
     await userEvent.hover(getSwatch(screen));
 
-    await expect
-      .element(page.getByRole("tooltip", { name: TEST_PALITEM.getTitle(), includeHidden: true }))
-      .toBeInTheDocument();
+    await expect.element(page.getByRole("tooltip", { name: TEST_PALITEM.getTitle() })).toBeVisible();
   });
 
   test("renders the default slot content before the title", async () => {

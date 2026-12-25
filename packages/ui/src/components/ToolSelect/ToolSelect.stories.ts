@@ -76,7 +76,7 @@ export const States: Story = {
 
 export const Open: Story = {
   tags: ["!autodocs"],
-  args: { ...Demo.args, defaultOpen: true, portal: false },
+  args: { ...Demo.args, defaultOpen: true },
   render: (args) => ({
     components: { ToolSelectOpen },
     setup: () => ({ args, multipleItems }),
@@ -85,7 +85,7 @@ export const Open: Story = {
 };
 
 export const Selected: Story = {
-  args: { items: multipleItems, portal: false, "onUpdate:modelValue": fn() },
+  args: { items: multipleItems, "onUpdate:modelValue": fn() },
   tags: ["!autodocs", "!snapshot"],
   render: (args) => ({
     components: { ToolSelectDemo },

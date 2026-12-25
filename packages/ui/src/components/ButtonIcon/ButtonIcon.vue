@@ -17,7 +17,7 @@ export interface ButtonIconProps
   tooltip: string;
 
   /** Additional options for the tooltip. */
-  tooltipOptions?: Omit<TooltipProps, "text" | "disabled" | "delayDuration">;
+  tooltipOptions?: Pick<TooltipProps, "side" | "align">;
 }
 
 defineOptions({ inheritAttrs: false });

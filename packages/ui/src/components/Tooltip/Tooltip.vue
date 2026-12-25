@@ -1,9 +1,20 @@
-<script setup lang="ts">
-import type { TooltipContentProps } from "reka-ui";
-import { Tooltip } from "reka-ui/namespaced";
-import { computed, toRef } from "vue";
+<script lang="ts">
+const SKIP_DELAY = 300;
+const CLOSE_DELAY = 100;
 
-import { usePortal } from "../../composables/usePortal.ts";
+// Shared by all tooltips: only one is open at a time, and moving to another trigger opens its tooltip without a delay.
+let closeActive: (() => void) | undefined;
+let closedAt = -Infinity;
+</script>
+
+<script setup lang="ts">
+import { unrefElement, useEventListener, whenever } from "@vueuse/core";
+import type { MaybeElement } from "@vueuse/core";
+import { cloneVNode, computed, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watch } from "vue";
+
+import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
+import type { PopoverAlign, PopoverSide } from "../../composables/useAnchoredPopover.ts";
+import { useHoverIntent } from "../../composables/useHoverIntent.ts";
 import { parseShortcutDisplay } from "../../utils/shortcut.ts";
 import Kbd from "../Kbd/Kbd.vue";
 
@@ -17,30 +28,25 @@ export interface TooltipProps {
    * The preferred side of the trigger to render against when open.
    * @default "bottom"
    */
-  side?: TooltipContentProps["side"];
+  side?: PopoverSide;
   /**
    * The preferred alignment against the trigger.
    * @default "center"
    */
-  align?: TooltipContentProps["align"];
+  align?: PopoverAlign;
 
   /**
-   * The time in milliseconds to delay before showing the tooltip.
+   * The time in milliseconds to delay before showing the tooltip on hover.
    * @default 700
    */
   delayDuration?: number;
 
   /** Whether the tooltip is disabled. */
   disabled?: boolean;
-
-  /**
-   * Render the tooltip in a portal.
-   * @default true
-   */
-  portal?: boolean | string | HTMLElement;
 }
 
 export interface TooltipSlots {
+  /** The trigger. It must be a single element or component. */
   default(): any;
 }
 
@@ -50,46 +56,165 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   align: "center",
 
   delayDuration: 700,
-
-  portal: true,
 });
-defineSlots<TooltipSlots>();
+const slots = defineSlots<TooltipSlots>();
 
-const contentProps = computed<TooltipContentProps>(() => ({
-  side: props.side,
-  align: props.align,
-  sideOffset: 0,
-  collisionPadding: 4,
-}));
-const portalProps = usePortal(toRef(() => props.portal));
+const contentId = useId();
+const content = useTemplateRef<HTMLElement>("content");
+const trigger = shallowRef<HTMLElement | null>(null);
+
+const canShow = computed(() => !props.disabled && !!(props.text || props.shortcut));
+const visible = computed({
+  get: () => open.value && canShow.value,
+  set: (value) => (open.value = value),
+});
+
+const { contentAttrs } = useAnchoredPopover({
+  anchor: trigger,
+  content,
+  open: visible,
+  mode: "manual",
+  placement: () => ({ side: props.side, align: props.align, sideOffset: 4 }),
+});
+
+const hoverIntent = useHoverIntent();
+
+function show() {
+  hoverIntent.cancel();
+  if (canShow.value) open.value = true;
+}
+
+function hide() {
+  hoverIntent.cancel();
+  open.value = false;
+}
+
+whenever(() => !canShow.value, hide);
+
+// The content of a closed tooltip isn't in the DOM. It stays there until the exit transition ends.
+const rendered = ref(visible.value);
+
+function release() {
+  if (closeActive !== hide) return;
+  closeActive = undefined;
+  closedAt = performance.now();
+}
+
+watch(
+  visible,
+  (isVisible) => {
+    if (!isVisible) return release();
+
+    rendered.value = true;
+    if (closeActive !== hide) closeActive?.();
+    closeActive = hide;
+  },
+  { immediate: true },
+);
+
+async function onToggle(event: Event) {
+  if ((event as ToggleEvent).newState !== "closed") return;
+
+  await Promise.allSettled(content.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  if (!visible.value) rendered.value = false;
+}
+
+function onPointerenter(event: PointerEvent) {
+  if (event.pointerType === "touch") return;
+
+  // The pointer came back before the tooltip closed.
+  if (visible.value) return hoverIntent.cancel();
+
+  const skipDelay = closeActive !== undefined || performance.now() - closedAt < SKIP_DELAY;
+  if (skipDelay) show();
+  else hoverIntent.schedule(show, props.delayDuration);
+}
+
+// The delay lets the pointer move from the trigger onto the tooltip.
+function onPointerleave(event: PointerEvent) {
+  if (event.pointerType === "touch") return;
+
+  if (visible.value) hoverIntent.schedule(hide, CLOSE_DELAY);
+  else hoverIntent.cancel();
+}
+
+function onFocus(event: FocusEvent) {
+  if ((event.target as HTMLElement).matches(":focus-visible")) show();
+}
+
+// The capture phase on `window` runs first, so `Escape` closes the tooltip before a popover or a dialog around it.
+useEventListener(
+  window,
+  "keydown",
+  (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || !visible.value) return;
+    event.preventDefault();
+    hide();
+  },
+  { capture: true },
+);
+
+function setTrigger(element: unknown) {
+  const node = unrefElement(element as MaybeElement);
+  trigger.value = node instanceof HTMLElement ? node : null;
+}
+
+// Cloning the slot's vnode attaches the tooltip to the trigger without a wrapper element,
+// so the trigger stays a direct child of whatever surrounds the tooltip.
+function renderTrigger() {
+  const [vnode] = slots.default?.() ?? [];
+  if (!vnode) return;
+
+  return cloneVNode(
+    vnode,
+    {
+      ref: setTrigger,
+      ...(visible.value && { "aria-describedby": contentId }),
+      onPointerenter,
+      onPointerleave,
+      onPointerdown: hide,
+      onFocus,
+      onBlur: hide,
+    },
+    true,
+  );
+}
+
+onScopeDispose(release);
 </script>
 
 <template>
-  <Tooltip.Root v-model:open="open" :delay-duration="delayDuration" :disabled="disabled || (!text && !shortcut)">
-    <Tooltip.Trigger v-bind="$attrs" as-child>
-      <slot :open="open" />
-    </Tooltip.Trigger>
+  <component :is="renderTrigger()" />
 
-    <Tooltip.Portal v-bind="portalProps">
-      <Tooltip.Content v-bind="contentProps" data-slot="content" :class="$style.content">
-        <span v-if="text" data-slot="text" :class="$style.text">{{ text }}</span>
-        <span v-if="shortcut" data-slot="kbds" :class="$style.kbds">
-          <Kbd v-for="(key, i) in parseShortcutDisplay(shortcut)" :key="i" :value="key" />
-        </span>
-        <Tooltip.Arrow data-slot="arrow" :class="$style.arrow" />
-      </Tooltip.Content>
-    </Tooltip.Portal>
-  </Tooltip.Root>
+  <!-- `mousedown` and `click` stop here, so that a press on the tooltip doesn't reach a clickable element around the trigger. -->
+  <div
+    v-if="rendered"
+    :id="contentId"
+    ref="content"
+    v-bind="contentAttrs"
+    role="tooltip"
+    data-slot="tooltip"
+    :class="$style.tooltip"
+    @toggle="onToggle"
+    @pointerenter="hoverIntent.cancel"
+    @pointerleave="onPointerleave"
+    @mousedown.stop.prevent
+    @click.stop
+  >
+    <span v-if="text" data-slot="tooltip-text" :class="$style.tooltipText">{{ text }}</span>
+    <span v-if="shortcut" data-slot="tooltip-kbds" :class="$style.tooltipKbds">
+      <Kbd v-for="(key, i) in parseShortcutDisplay(shortcut)" :key="i" :value="key" />
+    </span>
+  </div>
 </template>
 
 <style module>
-.content {
-  pointer-events: auto;
+.tooltip {
+  composes: popup from "../../styles/modules/popup.css";
+
+  cursor: default;
   user-select: none;
 
-  transform-origin: var(--reka-tooltip-content-transform-origin);
-
-  display: flex;
   gap: calc(var(--spacing) * 1);
   align-items: center;
 
@@ -99,29 +224,27 @@ const portalProps = usePortal(toRef(() => props.portal));
   border-radius: var(--radius-sm);
 
   font-size: var(--text-xs);
+  font-weight: 400;
+  text-align: start;
 
-  background-color: var(--background-color-default);
   box-shadow:
     0 0 0 1px var(--border-color-default),
     var(--shadow-sm);
 
-  &[data-state="closed"] {
-    animation: global(scale-out) 100ms ease-in;
-  }
-
-  &[data-state="delayed-open"] {
-    animation: global(scale-in) 100ms ease-out;
+  /* `display` on the closed tooltip would override the `display: none` of a closed popover. */
+  &:popover-open {
+    display: flex;
   }
 }
 
-.text {
+.tooltip-text {
   overflow: hidden;
 
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.kbds {
+.tooltip-kbds {
   display: none;
   flex-shrink: 0;
   gap: calc(var(--spacing) * 0.5);
@@ -136,9 +259,5 @@ const portalProps = usePortal(toRef(() => props.portal));
   @media (width >= 64rem) {
     display: inline-flex;
   }
-}
-
-.arrow {
-  fill: var(--border-color-default);
 }
 </style>

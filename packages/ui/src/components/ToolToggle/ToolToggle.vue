@@ -22,7 +22,7 @@ export interface ToolToggleProps extends Pick<TooltipProps, "delayDuration"> {
   /** Hover tooltip text (for compact mode). */
   tooltip?: string;
   /** Additional options for the tooltip. */
-  tooltipOptions?: Omit<TooltipProps, "text" | "shortcut" | "disabled" | "delayDuration">;
+  tooltipOptions?: Pick<TooltipProps, "side" | "align">;
 
   /** Whether the toggle is disabled. */
   disabled?: boolean;

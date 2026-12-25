@@ -35,7 +35,7 @@ export interface ToolSelectProps<T extends ToolSelectItem = ToolSelectItem> exte
   dropdownOptions?: MenuContentOptions;
 
   /** Additional options for the tooltip. */
-  tooltipOptions?: Omit<TooltipProps, "text" | "disabled" | "delayDuration">;
+  tooltipOptions?: Pick<TooltipProps, "side" | "align">;
 
   /** Whether the tool select is disabled. */
   disabled?: boolean;
@@ -45,18 +45,10 @@ export interface ToolSelectProps<T extends ToolSelectItem = ToolSelectItem> exte
    * @default false
    */
   defaultOpen?: boolean;
-
-  /**
-   * Render the tooltip in a portal.
-   * @default true
-   */
-  portal?: boolean | string | HTMLElement;
 }
 
 const model = defineModel<unknown>();
-const props = withDefaults(defineProps<ToolSelectProps<T>>(), {
-  portal: true,
-});
+const props = defineProps<ToolSelectProps<T>>();
 
 const dropdownItems = computed<DropdownMenuItem[]>(() => {
   return props.items.map((item) => {
@@ -154,7 +146,6 @@ function handleKeydown(e: KeyboardEvent) {
       :shortcut="currentOption.shortcut"
       :delay-duration="delayDuration"
       :disabled="props.disabled"
-      :portal="props.portal"
     >
       <button
         ref="main-button"

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ConfigProvider, TooltipProvider } from "reka-ui";
-import type { TooltipProviderProps } from "reka-ui";
+import { ConfigProvider } from "reka-ui";
 import { provide, toRef, useId } from "vue";
 
 import { localeInjectionKey } from "../../composables/useLocale.ts";
@@ -14,8 +13,6 @@ import type { ToasterProps } from "../Toast/Toaster.vue";
 import OverlayProvider from "./OverlayProvider.vue";
 
 export interface AppProps {
-  /** Tooltip options. */
-  tooltip?: TooltipProviderProps;
   /** Toast options. Pass `null` to disable toasts. */
   toaster?: ToasterProps | null;
   /** Shortcuts options. */
@@ -51,13 +48,11 @@ provide(PORTAL_TARGET_INJECTION_KEY, portal);
 
 <template>
   <ConfigProvider :dir="locale.dir" :locale="locale.code" :translations="locale.messages.a11y" :use-id="useId">
-    <TooltipProvider v-bind="tooltip">
-      <Toaster v-if="toaster !== null" v-bind="toaster">
-        <slot />
-      </Toaster>
-      <slot v-else />
+    <Toaster v-if="toaster !== null" v-bind="toaster">
+      <slot />
+    </Toaster>
+    <slot v-else />
 
-      <OverlayProvider />
-    </TooltipProvider>
+    <OverlayProvider />
   </ConfigProvider>
 </template>

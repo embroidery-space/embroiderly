@@ -85,17 +85,23 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
     return { popover: options.mode ?? "auto", style: style as StyleValue };
   });
 
-  function applyAnchorName(element: HTMLElement | null | undefined) {
-    element?.style.setProperty("anchor-name", anchorName);
+  // Several popovers can share an anchor, such as a tooltip and a menu on one button, so `anchor-name` is a list.
+  function setAnchorName(element: HTMLElement | null | undefined, present: boolean) {
+    if (!element) return;
+
+    const names = element.style.getPropertyValue("anchor-name").split(",");
+    const others = names.map((name) => name.trim()).filter((name) => name && name !== anchorName);
+    const next = present ? [...others, anchorName] : others;
+
+    if (next.length) element.style.setProperty("anchor-name", next.join(", "));
+    else element.style.removeProperty("anchor-name");
   }
 
   watch(
     () => toValue(options.anchor),
     (anchor, previous) => {
-      if (previous && previous.style.getPropertyValue("anchor-name") === anchorName) {
-        previous.style.removeProperty("anchor-name");
-      }
-      applyAnchorName(anchor);
+      setAnchorName(previous, false);
+      setAnchorName(anchor, true);
     },
     { immediate: true, flush: "post" },
   );
@@ -129,11 +135,8 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
   function handleBeforeToggle(event: Event) {
     isHiding = (event as ToggleEvent).newState === "closed";
 
-    if (!isHiding) {
-      // The anchor may re-render with a new inline style, which drops `anchor-name`.
-      applyAnchorName(toValue(options.anchor));
-      return;
-    }
+    // The anchor may re-render with a new inline style, which drops `anchor-name`.
+    if (!isHiding) return setAnchorName(toValue(options.anchor), true);
     options.open.value = false;
 
     const content = options.content.value;
@@ -165,12 +168,7 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
     { immediate: true },
   );
 
-  onScopeDispose(() => {
-    const anchor = toValue(options.anchor);
-    if (anchor && anchor.style.getPropertyValue("anchor-name") === anchorName) {
-      anchor.style.removeProperty("anchor-name");
-    }
-  });
+  onScopeDispose(() => setAnchorName(toValue(options.anchor), false));
 
   return { anchorName, contentAttrs };
 }

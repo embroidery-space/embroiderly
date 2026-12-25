@@ -44,7 +44,7 @@ export interface ToolToggleGroupProps<T extends ToolToggleItem = ToolToggleItem>
   disabled?: boolean;
 
   /** Additional options for the tooltip. */
-  tooltipOptions?: Omit<TooltipProps, "text" | "shortcut" | "disabled" | "delayDuration">;
+  tooltipOptions?: Pick<TooltipProps, "side" | "align">;
 }
 
 const modelValue = defineModel<AcceptableValue>();
