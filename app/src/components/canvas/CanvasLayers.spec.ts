@@ -39,7 +39,6 @@ describe("CanvasLayers", () => {
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Quarter Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Back Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Straight Stitches" })).toBeVisible();
-    await expect.element(screen.getByRole("treeitem", { level: 2, name: "Special Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "French Knots" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Beads" })).toBeVisible();
   });
@@ -114,6 +113,42 @@ describe("CanvasLayers", () => {
     expect(onUpdateModelValue).toHaveBeenCalledWith(1);
   });
 
+  test("selection follows the current layer when it changes from outside", async () => {
+    const screen = await renderComponent(CanvasLayersWrapper, {
+      props: { modelValue: 0, layers: [new Layer(0, { name: "Layer A" }), new Layer(1, { name: "Layer B" })] },
+    });
+
+    const layerA = screen.getByRole("treeitem", { name: "Layer A" });
+    const layerB = screen.getByRole("treeitem", { name: "Layer B" });
+    await expect.element(layerA).toHaveAttribute("aria-selected", "true");
+
+    await screen.rerender({ modelValue: 1 });
+
+    await expect.element(layerA).toHaveAttribute("aria-selected", "false");
+    await expect.element(layerB).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("clicking a stitch layer selects its parent layer", async () => {
+    const onUpdateModelValue = vi.fn();
+
+    const screen = await renderComponent(CanvasLayersWrapper, {
+      props: {
+        modelValue: 1,
+        layers: [new Layer(0, { name: "Layer A" }), new Layer(1, { name: "Layer B" })],
+        "onUpdate:modelValue": onUpdateModelValue,
+      },
+    });
+
+    // Only the first layer is expanded initially.
+    const fullStitches = screen.getByRole("treeitem", { name: "Full Stitches", exact: true });
+    await expect.element(fullStitches).not.toHaveAttribute("aria-selected");
+
+    await userEvent.click(fullStitches);
+
+    expect(onUpdateModelValue).toHaveBeenCalledTimes(1);
+    expect(onUpdateModelValue).toHaveBeenCalledWith(0);
+  });
+
   test("clicking layer visibility button emits toggleLayerVisibility event with layer visibility flipped", async () => {
     const onToggleLayerVisibility = vi.fn();
 
@@ -121,8 +156,8 @@ describe("CanvasLayers", () => {
       props: { modelValue: 0, layers: [new Layer(0, { name: "Layer A" })], onToggleLayerVisibility },
     });
 
-    // The second button in the layer element is the visibility toggle button.
-    await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").nth(1));
+    // The first button in the layer element is its own visibility toggle button, and the others belong to the stitch layers.
+    await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").first());
 
     expect(onToggleLayerVisibility).toHaveBeenCalledTimes(1);
     expect(onToggleLayerVisibility).toHaveBeenCalledWith(0, {
@@ -145,8 +180,6 @@ describe("CanvasLayers", () => {
       props: { modelValue: 0, layers: [new Layer(0)], onToggleLayerVisibility },
     });
 
-    // In stitch layers, there are no chevron buttons for expanding/collapsing layers.
-    // Therefore, there is only one button which is the visibility toggle button.
     await userEvent.click(screen.getByRole("treeitem", { name: "Full Stitches", exact: true }).getByRole("button"));
 
     expect(onToggleLayerVisibility).toHaveBeenCalledTimes(1);

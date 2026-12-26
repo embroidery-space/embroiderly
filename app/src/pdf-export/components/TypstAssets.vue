@@ -31,8 +31,10 @@ const { fluent } = useI18n();
 const fontItems = computed<AssetTreeItem[]>(() => [
   {
     label: fluent.$t("pdf-export-assets-fonts"),
+    selectable: false,
     children: fonts.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
         square: true,
         color: "neutral",
@@ -66,8 +68,10 @@ const fontItems = computed<AssetTreeItem[]>(() => [
   },
   {
     label: fluent.$t("pdf-export-assets-images"),
+    selectable: false,
     children: images.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
         square: true,
         color: "neutral",
@@ -101,8 +105,10 @@ const fontItems = computed<AssetTreeItem[]>(() => [
   },
   {
     label: fluent.$t("pdf-export-assets-files"),
+    selectable: false,
     children: files.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
         square: true,
         color: "neutral",
@@ -158,36 +164,10 @@ async function removeAsset(type: TypstAssetType, index: number, fileName: string
 
 <template>
   <AsideBlock :title="$t('pdf-export-assets')">
-    <Tree :items="fontItems" scroll :class="$style.tree">
+    <Tree :items="fontItems" scroll :aria-label="$t('pdf-export-assets')">
       <template #item-trailing="{ item }">
         <Component :is="item.trailingButton" />
       </template>
     </Tree>
   </AsideBlock>
 </template>
-
-<style module>
-/*
-  Disable hover and active states.
-  The tree isn't interactive in the regular sense.
-*/
-.tree [data-slot="item"] {
-  cursor: default;
-
-  &:focus-visible {
-    outline: none;
-  }
-
-  &[aria-selected="true"] {
-    background: none;
-  }
-
-  &[data-ancestor-selected] {
-    background: none;
-  }
-
-  &:hover {
-    background: none;
-  }
-}
-</style>

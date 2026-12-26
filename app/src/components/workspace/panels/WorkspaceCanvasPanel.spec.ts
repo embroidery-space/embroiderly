@@ -115,7 +115,7 @@ describe("WorkspaceCanvasPanel", () => {
     const button = screen.getByRole("button", { name: "Layers", includeHidden: true });
 
     useEditorStateStore().canvasPanelCollapsed = false;
-    await expect.element(tree).toHaveAttribute("data-disabled");
+    await expect.element(tree).toHaveAttribute("aria-disabled", "true");
     await expect.element(button).not.toBeInTheDocument();
 
     useEditorStateStore().canvasPanelCollapsed = true;
@@ -319,7 +319,7 @@ describe("WorkspaceCanvasPanel", () => {
 
         // Click the treeitem first to dismiss any lingering tooltip from the Layers popover trigger button, then click the visibility button.
         await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }));
-        await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").nth(1));
+        await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").first());
 
         expect(usePatternStore().updateLayerVisibility).toHaveBeenCalledTimes(1);
         expect(usePatternStore().updateLayerVisibility).toHaveBeenCalledWith(

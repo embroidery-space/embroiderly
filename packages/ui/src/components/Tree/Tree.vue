@@ -1,363 +1,387 @@
 <script setup lang="ts" generic="T extends TreeItem">
 import { createReusableTemplate } from "@vueuse/core";
-import type { TreeItemSelectEvent, TreeItemToggleEvent, TreeRootProps } from "reka-ui";
-import { Tree } from "reka-ui/namespaced";
-import { computed } from "vue";
+import { computed, ref, useId, useTemplateRef } from "vue";
 
-import Button from "../Button/Button.vue";
+import { useRovingFocus } from "../../composables/useRovingFocus.ts";
+import { useTypeahead } from "../../composables/useTypeahead.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface TreeItem {
   /** Display text. */
   label: string;
   /** Unique identifier; falls back to `label` if not provided. */
-  value?: string;
+  value?: string | number;
   /** Leading icon. */
   icon?: string;
 
   /** Whether the item is disabled. */
   disabled?: boolean;
-  /** If true, show the dropdown icon even if `children` is empty. */
-  nested?: boolean;
+  /**
+   * Whether the item can be selected.
+   * Selecting an item that can't be selected selects its closest ancestor that can.
+   * @default true
+   */
+  selectable?: boolean;
 
   /** Nested items. */
   children?: TreeItem[];
-
-  /** Whether the item is initially expanded. */
+  /** Whether the item can be expanded even if `children` is empty. */
+  nested?: boolean;
+  /** Whether the item is expanded until the user toggles it. */
   defaultExpanded?: boolean;
-
-  /** Named slot for custom rendering. */
-  slot?: string;
-
-  /** Called when the item is selected. */
-  onSelect?: (e: TreeItemSelectEvent<TreeItem>) => void;
 }
 
-export interface TreeItemSlotProps<T extends TreeItem> {
-  item: T;
-  index: number;
-  level: number;
-  expanded: boolean;
-  selected: boolean;
-  disabled: boolean;
-  handleSelect: () => void;
-  handleToggle: () => void;
-}
-
-export interface TreeProps<T extends TreeItem = TreeItem> extends Pick<
-  TreeRootProps,
-  "disabled" | "defaultValue" | "defaultExpanded" | "selectionBehavior"
-> {
+export interface TreeProps<T extends TreeItem = TreeItem> {
   /** The items to display. */
   items?: T[];
 
-  /**
-   * The size of the tree.
-   * @default "md"
-   */
-  size?: "sm" | "md" | "lg";
+  /** Whether the tree is disabled. */
+  disabled?: boolean;
 
   /**
    * Whether the tree scrolls vertically when it overflows its container.
    * @default false
    */
   scroll?: boolean;
+}
 
-  /** Called when any item is selected (tree-level). */
-  onSelect?: (e: TreeItemSelectEvent<T>) => void;
+export interface TreeItemSlotProps<T extends TreeItem = TreeItem> {
+  item: T;
+  /** The depth of the item, starting from 1. */
+  level: number;
+  disabled: boolean;
 }
 
 export interface TreeSlots<T extends TreeItem = TreeItem> {
-  item?(props: TreeItemSlotProps<T>): any;
-  "item-leading"?(props: TreeItemSlotProps<T>): any;
   "item-label"?(props: TreeItemSlotProps<T>): any;
   "item-trailing"?(props: TreeItemSlotProps<T>): any;
-  [key: string]: ((props: TreeItemSlotProps<T>) => any) | undefined;
 }
 
-defineOptions({ inheritAttrs: false });
+interface TreeEntry {
+  id: string;
+  key: string | number;
+  item: T;
+  level: number;
+  position: number;
+  setSize: number;
+  disabled: boolean;
+  selectable: boolean;
+  expandable: boolean;
+  parent: TreeEntry | undefined;
+  children: TreeEntry[];
+}
 
-const modelValue = defineModel<T>();
-const expanded = defineModel<string[]>("expanded");
-
-const props = withDefaults(defineProps<TreeProps<T>>(), {
-  size: "md",
-});
+const modelValue = defineModel<string | number>();
+const props = defineProps<TreeProps<T>>();
 defineSlots<TreeSlots<T>>();
 
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: T; index: number; level: number }>();
-const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items: T[]; level: number }>();
+const [DefineEntries, ReuseEntries] = createReusableTemplate<{ entries: TreeEntry[] }>({ inheritAttrs: false });
 
-const defaultExpanded = computed<string[]>(() => {
-  const keys = new Set<string>(props.defaultExpanded ?? []);
+const baseId = useId();
+const root = useTemplateRef<HTMLElement>("root");
 
-  function collect(items: T[]) {
-    for (const item of items) {
-      if (item.defaultExpanded) keys.add(item.value ?? item.label);
-      if (item.children?.length) collect(item.children as T[]);
-    }
-  }
-
-  if (props.items) collect(props.items);
-  return [...keys];
+const typeahead = useTypeahead();
+const rovingFocus = useRovingFocus({
+  items: () => Array.from(root.value?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []),
+  orientation: "vertical",
+  loop: false,
 });
 
-/** Keys of all ancestors of the currently selected item. */
-const selectedAncestors = computed<Set<string>>(() => {
-  const ancestors = new Set<string>();
-  if (!modelValue.value || !props.items) return ancestors;
+function createEntries(items: T[], parent?: TreeEntry): TreeEntry[] {
+  return items.map((item, index) => {
+    const entry: TreeEntry = {
+      id: `${parent?.id ?? baseId}-${index}`,
+      key: item.value ?? item.label,
+      item,
+      level: (parent?.level ?? 0) + 1,
+      position: index + 1,
+      setSize: items.length,
+      disabled: !!(props.disabled || item.disabled),
+      selectable: item.selectable ?? true,
+      expandable: !!(item.children?.length || item.nested),
+      parent,
+      children: [],
+    };
+    entry.children = createEntries((item.children ?? []) as T[], entry);
+    return entry;
+  });
+}
 
-  const selectedKey = modelValue.value.value ?? modelValue.value.label;
+function getVisibleEntries(entries: TreeEntry[]): TreeEntry[] {
+  return entries.flatMap((entry) => (isExpanded(entry) ? [entry, ...getVisibleEntries(entry.children)] : [entry]));
+}
 
-  function findAncestors(items: T[], path: string[]): boolean {
-    for (const item of items) {
-      const key = item.value ?? item.label;
-      if (key === selectedKey) {
-        for (const k of path) ancestors.add(k);
-        return true;
-      }
-      if (item.children?.length && findAncestors(item.children as T[], [...path, key])) {
-        return true;
-      }
-    }
-    return false;
-  }
+const rootEntries = computed(() => createEntries(props.items ?? []));
+const visibleEntries = computed(() => getVisibleEntries(rootEntries.value));
 
-  findAncestors(props.items, []);
-  return ancestors;
+/** The items that the user expanded or collapsed. The others follow their `defaultExpanded`. */
+const toggledKeys = ref(new Map<string | number, boolean>());
+
+function isExpanded({ key, item, expandable }: TreeEntry) {
+  return expandable && (toggledKeys.value.get(key) ?? item.defaultExpanded ?? false);
+}
+
+function toggle(entry: TreeEntry) {
+  if (entry.disabled || !entry.expandable) return;
+  toggledKeys.value.set(entry.key, !isExpanded(entry));
+}
+
+/** Returns the item that selecting an item selects: the item itself, or its closest ancestor that can be selected. */
+function getSelectionTarget(entry: TreeEntry): TreeEntry | undefined {
+  if (entry.selectable) return entry;
+  return entry.parent && getSelectionTarget(entry.parent);
+}
+
+function select(entry: TreeEntry) {
+  if (entry.disabled) return;
+
+  const target = getSelectionTarget(entry);
+  if (target && !target.disabled) modelValue.value = target.key;
+}
+
+/** The item that the user last interacted with while the focus is in the tree. */
+const activeKey = ref<string | number>();
+
+/** The item that `Tab` moves to: the active one, the selected one, or the first one. */
+const tabStop = computed(() => {
+  const candidates = visibleEntries.value.filter(({ disabled }) => !disabled);
+  return (
+    candidates.find(({ key }) => key === activeKey.value) ??
+    candidates.find(({ key }) => key === modelValue.value) ??
+    candidates[0]
+  );
 });
 
-function getAncestorItems(target: T, items: T[], path: T[] = []): T[] | null {
-  for (const item of items) {
-    if ((item.value ?? item.label) === (target.value ?? target.label)) return path;
-    if (item.children?.length) {
-      const result = getAncestorItems(target, item.children as T[], [...path, item]);
-      if (result !== null) return result;
-    }
-  }
-  return null;
+function getElement(id: string) {
+  return root.value?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
 }
 
-function handleItemSelect(e: TreeItemSelectEvent<T>, item: T) {
-  item.onSelect?.(e as any);
-  if (e.defaultPrevented) return;
-
-  const ancestors = getAncestorItems(item, props.items ?? []) ?? [];
-  for (const ancestor of ancestors) {
-    ancestor.onSelect?.(e as any);
-    if (e.defaultPrevented) return;
-  }
-
-  props.onSelect?.(e);
+function getLabelId(entry: TreeEntry) {
+  return `${entry.id}-label`;
 }
 
-function handleItemToggle(e: TreeItemToggleEvent<T>) {
-  // Prevent item collapsing/expanding by clicking on the item itself.
-  // Items are toggled by clicking on a chevron button or via keyboard arrows.
-  if (e.detail.originalEvent.type === "click") e.preventDefault();
+function findClosestEntry(target: EventTarget | null) {
+  const element = (target as Element).closest('[role="treeitem"]');
+  return visibleEntries.value.find(({ id }) => id === element?.id);
+}
+
+/**
+ * Scrolls to the row of an item.
+ * Focusing an item doesn't do it when the item is taller than the tree, because the item includes its expanded children.
+ */
+function scrollToRow(item: HTMLElement) {
+  item.firstElementChild?.scrollIntoView({ block: "nearest" });
+}
+
+function focusEntry(entry: TreeEntry | undefined) {
+  const element = entry && getElement(entry.id);
+  if (!element) return;
+
+  element.focus();
+  scrollToRow(element);
+}
+
+function onClick(event: MouseEvent) {
+  const entry = findClosestEntry(event.target);
+  if (entry) select(entry);
+}
+
+function onFocusin(event: FocusEvent) {
+  activeKey.value = findClosestEntry(event.target)?.key;
+}
+
+function onFocusout(event: FocusEvent) {
+  if (!root.value?.contains(event.relatedTarget as Node | null)) activeKey.value = undefined;
+}
+
+function onKeydown(event: KeyboardEvent) {
+  // The controls inside an item handle their own keys.
+  const entry = visibleEntries.value.find(({ id }) => id === (event.target as HTMLElement).id);
+  if (!entry) return;
+
+  const navigated = rovingFocus.onKeydown(event);
+  if (navigated) {
+    scrollToRow(navigated);
+    return;
+  }
+
+  if (typeahead.isTypeaheadKey(event)) {
+    event.preventDefault();
+
+    const candidates = visibleEntries.value.filter(({ disabled }) => !disabled);
+    focusEntry(
+      typeahead.search(event.key, candidates, entry, (item) => getElement(getLabelId(item))?.textContent ?? ""),
+    );
+    return;
+  }
+
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowRight") {
+    if (isExpanded(entry)) focusEntry(entry.children.find(({ disabled }) => !disabled));
+    else toggle(entry);
+  } else if (event.key === "ArrowLeft") {
+    if (isExpanded(entry)) toggle(entry);
+    else focusEntry(entry.parent);
+  } else if (event.key === "Enter" || event.key === " ") {
+    select(entry);
+  } else return;
+
+  event.preventDefault();
 }
 </script>
 
 <template>
-  <DefineItemTemplate v-slot="{ item, index, level }">
-    <Tree.Item
-      v-slot="{ isExpanded, isSelected, isDisabled, handleSelect, handleToggle }"
-      :level="level"
-      :value="item"
-      :disabled="item.disabled"
-      @select="(e) => handleItemSelect(e as TreeItemSelectEvent<T>, item)"
-      @toggle="(e) => handleItemToggle(e as TreeItemToggleEvent<T>)"
-    >
-      <div
-        data-slot="item"
-        :aria-selected="isSelected || undefined"
-        :aria-disabled="isDisabled || undefined"
-        :data-ancestor-selected="selectedAncestors.has(item.value ?? item.label) || undefined"
-        :class="$style.item"
+  <ul
+    ref="root"
+    role="tree"
+    :aria-disabled="disabled || undefined"
+    data-slot="tree"
+    :class="[$style.tree, scroll && $style.scroll]"
+    @click="onClick"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
+    @keydown="onKeydown"
+  >
+    <DefineEntries v-slot="{ entries }">
+      <li
+        v-for="entry in entries"
+        :id="entry.id"
+        :key="entry.key"
+        role="treeitem"
+        :aria-labelledby="getLabelId(entry)"
+        :aria-level="entry.level"
+        :aria-posinset="entry.position"
+        :aria-setsize="entry.setSize"
+        :aria-expanded="entry.expandable ? isExpanded(entry) : undefined"
+        :aria-selected="entry.selectable ? entry.key === modelValue : undefined"
+        :aria-disabled="entry.disabled || undefined"
+        :tabindex="entry.disabled ? undefined : entry === tabStop ? 0 : -1"
+        data-slot="tree-item"
+        :class="$style.treeItem"
       >
-        <slot
-          :name="(item.slot || 'item') as keyof TreeSlots"
-          :item="item"
-          :index="index"
-          :level="level"
-          :expanded="isExpanded"
-          :selected="isSelected"
-          :disabled="isDisabled"
-          :handle-select="handleSelect"
-          :handle-toggle="handleToggle"
-        >
-          <slot
-            name="item-leading"
-            :item="item"
-            :index="index"
-            :level="level"
-            :expanded="isExpanded"
-            :selected="isSelected"
-            :disabled="isDisabled"
-            :handle-select="handleSelect"
-            :handle-toggle="handleToggle"
-          >
-            <Icon v-if="item.icon" :name="item.icon" data-slot="item-leading-icon" :class="$style.itemLeadingIcon" />
-          </slot>
+        <div data-slot="tree-item-row" :class="[$style.treeItemRow, getSelectionTarget(entry) && $style.selectable]">
+          <Icon
+            v-if="entry.item.icon"
+            :name="entry.item.icon"
+            aria-hidden="true"
+            data-slot="tree-item-icon"
+            :class="$style.treeItemIcon"
+          />
 
-          <span data-slot="item-label" :title="item.label" :class="$style.itemLabel">
-            <slot
-              name="item-label"
-              :item="item"
-              :index="index"
-              :level="level"
-              :expanded="isExpanded"
-              :selected="isSelected"
-              :disabled="isDisabled"
-              :handle-select="handleSelect"
-              :handle-toggle="handleToggle"
-            >
-              {{ item.label }}
+          <span
+            :id="getLabelId(entry)"
+            :title="entry.item.label"
+            data-slot="tree-item-label"
+            :class="$style.treeItemLabel"
+          >
+            <slot name="item-label" :item="entry.item" :level="entry.level" :disabled="entry.disabled">
+              {{ entry.item.label }}
             </slot>
           </span>
 
-          <Button
-            v-if="item.children?.length || item.nested"
-            square
-            color="neutral"
-            variant="ghost"
-            size="sm"
-            icon="chevron-down"
-            :disabled="isDisabled"
-            tabindex="-1"
-            data-slot="item-chevron"
-            :class="[$style.itemChevron, { [$style.expanded]: isExpanded }]"
-            @click.stop="handleToggle()"
-          />
+          <!-- The chevron only serves the pointer: `aria-expanded` and the arrow keys cover the rest. -->
+          <span
+            v-if="entry.expandable"
+            aria-hidden="true"
+            data-slot="tree-item-chevron"
+            :class="$style.treeItemChevron"
+            @click.stop="toggle(entry)"
+          >
+            <Icon name="chevron-down" />
+          </span>
 
-          <slot
-            name="item-trailing"
-            :item="item"
-            :index="index"
-            :level="level"
-            :expanded="isExpanded"
-            :selected="isSelected"
-            :disabled="isDisabled"
-            :handle-select="handleSelect"
-            :handle-toggle="handleToggle"
-          />
-        </slot>
-      </div>
+          <slot name="item-trailing" :item="entry.item" :level="entry.level" :disabled="entry.disabled" />
+        </div>
 
-      <ul v-if="isExpanded && item.children?.length" data-slot="list" :class="$style.list">
-        <ReuseTreeTemplate :items="item.children as T[]" :level="level + 1" />
-      </ul>
-    </Tree.Item>
-  </DefineItemTemplate>
+        <ul
+          v-if="entry.children.length && isExpanded(entry)"
+          role="group"
+          data-slot="tree-item-children"
+          :class="$style.treeItemChildren"
+        >
+          <ReuseEntries :entries="entry.children" />
+        </ul>
+      </li>
+    </DefineEntries>
 
-  <!-- eslint-disable-next-line vue/no-template-shadow -->
-  <DefineTreeTemplate v-slot="{ items, level }">
-    <!-- @vue-expect-error `vue-tsc` fails to resolve the item template as a component when a generic type parameter is used in the props definition. -->
-    <ReuseItemTemplate
-      v-for="(item, index) in items"
-      :key="item.value ?? item.label"
-      :item="item"
-      :index="index"
-      :level="level"
-    />
-  </DefineTreeTemplate>
-
-  <Tree.Root
-    v-bind="$attrs"
-    v-model="modelValue"
-    v-model:expanded="expanded"
-    :items="items"
-    :default-value="defaultValue"
-    :default-expanded="defaultExpanded"
-    :get-key="(item) => item.value ?? item.label"
-    :disabled="disabled"
-    :multiple="false"
-    :selection-behavior="props.selectionBehavior"
-    data-slot="root"
-    :class="[$style.root, $style[`size-${size}`], { [$style.scroll]: scroll }]"
-  >
-    <ReuseTreeTemplate :items="items ?? []" :level="1" />
-  </Tree.Root>
+    <ReuseEntries :entries="rootEntries" />
+  </ul>
 </template>
 
 <style module>
-.item {
-  cursor: pointer;
+.tree {
+  --tree-indent: 1.25rem;
+
+  user-select: none;
+
+  width: 100%;
+
+  list-style-type: none;
+
+  &.scroll {
+    overflow-y: auto;
+  }
+}
+
+.tree-item {
+  outline-style: none;
+
+  &:not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 0.5);
+  }
+}
+
+.tree-item-row {
+  cursor: default;
 
   display: flex;
   gap: calc(var(--spacing) * 1.5);
   align-items: center;
 
+  padding-block: calc(var(--spacing) * 1.5);
+  padding-inline: calc(var(--spacing) * 2.5);
   border-radius: var(--radius-md);
+
+  font-size: var(--text-sm);
 
   color: var(--text-color-default);
 
-  .size-sm & {
-    padding-block: calc(var(--spacing) * 1);
-    padding-inline: calc(var(--spacing) * 2);
-
-    font-size: var(--text-xs);
+  &.selectable {
+    cursor: pointer;
   }
 
-  .size-md & {
-    padding-block: calc(var(--spacing) * 1.5);
-    padding-inline: calc(var(--spacing) * 2.5);
-
-    font-size: var(--text-sm);
+  .tree-item[aria-selected="true"] > & {
+    background-color: var(--background-color-elevated);
   }
 
-  .size-lg & {
-    padding-block: calc(var(--spacing) * 2);
-    padding-inline: calc(var(--spacing) * 3);
-
-    font-size: var(--text-base);
-  }
-
-  &:focus-visible {
+  .tree-item:focus-visible > & {
     outline: 2px solid var(--border-color-inverted);
+
+    /* A scrolling tree clips an outline outside the row. */
+    outline-offset: -2px;
   }
 
-  &[aria-disabled="true"] {
+  .tree-item[aria-disabled="true"] > & {
     cursor: not-allowed;
 
     opacity: 75%;
   }
 
-  &[aria-selected="true"] {
-    background-color: var(--background-color-elevated);
-  }
-
-  &[data-ancestor-selected] {
-    background-color: var(--background-color-elevated);
-  }
-
-  &:not([aria-disabled="true"]):hover {
+  .tree-item:not([aria-disabled="true"]) > &.selectable:hover {
     background-color: var(--background-color-elevated);
   }
 }
 
-.item-leading-icon {
+.tree-item-icon {
   flex-shrink: 0;
 
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+
   color: var(--text-color-muted);
-
-  .size-sm & {
-    width: calc(var(--spacing) * 3);
-    height: calc(var(--spacing) * 3);
-  }
-
-  .size-md & {
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
-  }
-
-  .size-lg & {
-    width: calc(var(--spacing) * 5);
-    height: calc(var(--spacing) * 5);
-  }
 }
 
-.item-label {
+.tree-item-label {
   overflow: hidden;
   flex: 1;
 
@@ -366,32 +390,30 @@ function handleItemToggle(e: TreeItemToggleEvent<T>) {
   white-space: nowrap;
 }
 
-.item-chevron[data-slot="item-chevron"] {
+.tree-item-chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
-  transition-property: transform, translate, scale, rotate;
+  transition-property: rotate;
 
-  &.expanded {
+  .tree-item[aria-expanded="true"] > * > & {
     rotate: 180deg;
   }
 
-  .size-sm & {
+  & > svg {
     width: calc(var(--spacing) * 3);
     height: calc(var(--spacing) * 3);
   }
-
-  .size-md & {
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
-  }
-
-  .size-lg & {
-    width: calc(var(--spacing) * 5);
-    height: calc(var(--spacing) * 5);
-  }
 }
 
-.list {
+.tree-item-children {
   position: relative;
 
   margin-top: calc(var(--spacing) * 0.5);
@@ -410,38 +432,6 @@ function handleItemToggle(e: TreeItemToggleEvent<T>) {
     width: 1px;
 
     background-color: var(--border-color-default);
-  }
-
-  & > :not(:last-child) {
-    margin-block-end: calc(var(--spacing) * 0.5);
-  }
-}
-
-.root {
-  user-select: none;
-
-  width: 100%;
-
-  list-style-type: none;
-
-  &.size-sm {
-    --tree-indent: 1rem;
-  }
-
-  &.size-md {
-    --tree-indent: 1.25rem;
-  }
-
-  &.size-lg {
-    --tree-indent: 1.5rem;
-  }
-
-  &.scroll {
-    overflow-y: auto;
-  }
-
-  & > :not(:last-child) {
-    margin-block-end: calc(var(--spacing) * 0.5);
   }
 }
 </style>
