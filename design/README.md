@@ -8,3 +8,58 @@ To see the components in action, including hover, focus and other interactive st
 
 - `embroiderly-ui.lib.pen`: the UI Kit library. Other design files link to it.
 - `embroiderly.pen`: the main app design.
+
+## UI Kit coverage
+
+| Component       | Design | Reason                    | Notes                                                              |
+| --------------- | :----: | ------------------------- | ------------------------------------------------------------------ |
+| **General**     |        |                           |                                                                    |
+| App             |   ❌   | No visuals of its own     |                                                                    |
+| **Layout**      |        |                           |                                                                    |
+| Splitter        |   ❌   | No visuals of its own     |                                                                    |
+| Toolbar         |   ❌   | No visuals of its own     |                                                                    |
+| **Element**     |        |                           |                                                                    |
+| Button          |   ✅   |                           |                                                                    |
+| ButtonIcon      |   ✅   |                           | Covered by the `square` variants of `Button`, without the tooltip. |
+| Icon            |   ✅   |                           | One variant per icon in [`icons.svg`](../app/public/icons.svg).    |
+| Kbd             |   ✅   |                           |                                                                    |
+| Progress        |   ✅   |                           |                                                                    |
+| Separator       |   ✅   |                           |                                                                    |
+| **Form**        |        |                           |                                                                    |
+| Checkbox        |   ✅   |                           |                                                                    |
+| ColorPicker     |   ❌   | Only visible in a popover |                                                                    |
+| Editable        |   ❌   | No visuals of its own     |                                                                    |
+| Form            |   ❌   | No visuals of its own     |                                                                    |
+| FormField       |   ✅   |                           |                                                                    |
+| FormFieldGroup  |   ✅   |                           |                                                                    |
+| FormFieldSet    |   ✅   |                           |                                                                    |
+| Input           |   ✅   |                           |                                                                    |
+| InputColor      |   ✅   |                           | The swatch color is a fill override on the instance.               |
+| InputDimensions |   ❌   | Not designed yet          |                                                                    |
+| InputFile       |   ❌   | Not designed yet          |                                                                    |
+| InputNumber     |   ❌   | Not designed yet          |                                                                    |
+| InputTags       |   ✅   |                           |                                                                    |
+| Listbox         |   ❌   | Not designed yet          |                                                                    |
+| RadioGroup      |   ✅   |                           |                                                                    |
+| Select          |   ❌   | Not designed yet          |                                                                    |
+| SplitToggle     |   ❌   | Not designed yet          |                                                                    |
+| Switch          |   ✅   |                           |                                                                    |
+| Textarea        |   ✅   |                           |                                                                    |
+| Toggle          |   ❌   | Not designed yet          |                                                                    |
+| ToggleGroup     |   ❌   | Not designed yet          |                                                                    |
+| **Data**        |        |                           |                                                                    |
+| Tree            |   ❌   | Not designed yet          |                                                                    |
+| **Navigation**  |        |                           |                                                                    |
+| Menubar         |   ✅   |                           |                                                                    |
+| Pagination      |   ✅   |                           |                                                                    |
+| Tabs            |   ❌   | Not designed yet          |                                                                    |
+| **Overlay**     |        |                           |                                                                    |
+| BlockUI         |   ❌   | Not designed yet          |                                                                    |
+| ConfirmDialog   |   ❌   | Not designed yet          |                                                                    |
+| ContextMenu     |   ✅   |                           | Uses the `Menu` design.                                            |
+| Dialog          |   ❌   | Not designed yet          |                                                                    |
+| DropdownMenu    |   ✅   |                           | Uses the `Menu` design.                                            |
+| Menu            |   ✅   |                           |                                                                    |
+| Popover         |   ❌   | Not designed yet          |                                                                    |
+| Toast           |   ❌   | Not designed yet          |                                                                    |
+| Tooltip         |   ❌   | Not designed yet          |                                                                    |

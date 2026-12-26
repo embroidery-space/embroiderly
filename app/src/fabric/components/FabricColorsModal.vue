@@ -171,11 +171,7 @@ async function handleSave() {
             <Icon name="drag-handle" :class="$style.handleIcon" />
           </span>
 
-          <InputColor
-            v-model="row.color"
-            :aria-label="$t('fabric-colors-color')"
-            @update:model-value="history.commit"
-          />
+          <InputColor v-model="row.color" :aria-label="$t('fabric-colors-color')" @change="history.commit" />
 
           <Input
             v-model="row.name"

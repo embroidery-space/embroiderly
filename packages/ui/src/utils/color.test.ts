@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { hexToHsv, hsvToHex, isValidHex } from "./color.ts";
+import { hexToHsv, hsvToHex, isValidHex, parseHex } from "./color.ts";
 import type { HSV } from "./color.ts";
 
 const COLORS: Array<[hex: string, hsv: HSV]> = [
@@ -42,6 +42,20 @@ describe("isValidHex", () => {
     ["#ＦＦＦ"],
   ])("rejects %j", (hex) => {
     expect(isValidHex(hex)).toBe(false);
+  });
+});
+
+describe("parseHex", () => {
+  it.each([
+    ["#FF0000", "FF0000"],
+    ["00ff00", "00FF00"],
+    ["#0f0", "00FF00"],
+  ])("normalizes %j to %s", (hex, expected) => {
+    expect(parseHex(hex)).toBe(expected);
+  });
+
+  it.each([[""], ["#"], ["#12"], ["#12345"], ["#GGGGGG"]])("returns nothing for %j", (hex) => {
+    expect(parseHex(hex)).toBeUndefined();
   });
 });
 

@@ -8,6 +8,12 @@ export default Object.freeze<Locale>({
     a11y: {
       comboboxTrigger: "Show options",
     },
+    colorPicker: {
+      area: "Saturation and brightness",
+      saturation: "Saturation",
+      brightness: "Brightness",
+      hue: "Hue",
+    },
     confirmDialog: {
       cancel: "Cancel",
       no: "No",
@@ -21,6 +27,9 @@ export default Object.freeze<Locale>({
     },
     filePicker: {
       chooseFile: "Choose file",
+    },
+    inputColor: {
+      picker: "Choose color",
     },
     inputDimensions: {
       lockAspectRatio: "Lock aspect ratio",

@@ -14220,6 +14220,63 @@
     },
     {
       "type": "page",
+      "id": "BbCQc",
+      "name": "Form/InputColor",
+      "children": [
+        {
+          "type": "frame",
+          "id": "wrpvN",
+          "x": 0,
+          "y": 0,
+          "name": "InputColor",
+          "reusable": true,
+          "gap": -1,
+          "children": [
+            {
+              "id": "uJzae",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Swatch",
+              "variant": {
+                "color": "primary",
+                "variant": "solid",
+                "size": "md",
+                "shape": "square"
+              },
+              "width": 32,
+              "height": 32,
+              "fill": "#FF0000",
+              "cornerRadius": [
+                "$radius-md",
+                0,
+                0,
+                "$radius-md"
+              ]
+            },
+            {
+              "id": "bYMH3",
+              "type": "ref",
+              "ref": "dlBtU",
+              "name": "Input",
+              "height": "fill_container",
+              "cornerRadius": [
+                0,
+                "$radius-md",
+                "$radius-md",
+                0
+              ],
+              "descendants": {
+                "V8L2TI": {
+                  "content": "#FF0000"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "aeTeT",
       "name": "Form/InputTags",
       "children": [

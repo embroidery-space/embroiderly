@@ -12,6 +12,12 @@ export type Messages = {
   a11y: {
     comboboxTrigger: string;
   };
+  colorPicker: {
+    area: string;
+    saturation: string;
+    brightness: string;
+    hue: string;
+  };
   confirmDialog: {
     cancel: string;
     no: string;
@@ -25,6 +31,9 @@ export type Messages = {
   };
   filePicker: {
     chooseFile: string;
+  };
+  inputColor: {
+    picker: string;
   };
   inputDimensions: {
     lockAspectRatio: string;

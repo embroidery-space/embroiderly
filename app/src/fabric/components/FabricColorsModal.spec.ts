@@ -128,6 +128,18 @@ describe("FabricColorsModal", () => {
       await userEvent.keyboard("{Control>}y{/Control}");
       await expect.element(nameInput).toHaveValue("Snow");
     });
+
+    test("a typed color is one undo step", async () => {
+      const screen = await setupTest();
+
+      const colorInput = screen.getByRole("textbox", { name: "Color" }).nth(0);
+      await userEvent.clear(colorInput);
+      await userEvent.type(colorInput, "#00FF00");
+      await userEvent.tab();
+
+      await userEvent.keyboard("{Control>}z{/Control}");
+      await expect.element(colorInput).toHaveValue("#FFFFFF");
+    });
   });
 
   describe("restore defaults", () => {

@@ -8,6 +8,12 @@ export default Object.freeze<Locale>({
     a11y: {
       comboboxTrigger: "Показати варіанти",
     },
+    colorPicker: {
+      area: "Насиченість та яскравість",
+      saturation: "Насиченість",
+      brightness: "Яскравість",
+      hue: "Відтінок",
+    },
     confirmDialog: {
       cancel: "Скасувати",
       no: "Ні",
@@ -21,6 +27,9 @@ export default Object.freeze<Locale>({
     },
     filePicker: {
       chooseFile: "Вибрати файл",
+    },
+    inputColor: {
+      picker: "Вибрати колір",
     },
     inputDimensions: {
       lockAspectRatio: "Зафіксувати співвідношення сторін",
