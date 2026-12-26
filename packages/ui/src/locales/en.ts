@@ -38,7 +38,6 @@ export default Object.freeze<Locale>({
       deleteItem: "Delete item",
     },
     listbox: {
-      search: "Search…",
       empty: "No items",
     },
     pagination: {
@@ -48,11 +47,6 @@ export default Object.freeze<Locale>({
       next: "Next page",
       last: "Last page",
       page: "Page {page}",
-    },
-    select: {
-      search: "Search…",
-      noData: "No data",
-      noMatches: "No matches",
     },
     splitToggle: {
       menu: "{label} options",

@@ -477,6 +477,7 @@ palette-ctx-menu-delete-all = Delete All
 
 palette-catalog = Colors
 
+palette-catalog-select = Palette
 palette-catalog-menu = Palette options
 palette-catalog-menu-import-palettes = Import Palettes
 
@@ -506,6 +507,7 @@ stitch-symbols-usage = { $total ->
 }
 stitch-symbols-empty = No symbols available
 
+stitch-symbols-select = Symbol font
 stitch-symbols-menu = Symbols options
 stitch-symbols-menu-import-fonts = Import Fonts
 

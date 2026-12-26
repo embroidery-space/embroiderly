@@ -6,6 +6,7 @@ import Input from "./Input.vue";
 import InputDemo from "./stories/InputDemo.vue";
 import InputFieldGroup from "./stories/InputFieldGroup.vue";
 import InputStates from "./stories/InputStates.vue";
+import InputVariants from "./stories/InputVariants.vue";
 
 const meta = preview.meta({
   title: "Form/Input",
@@ -15,12 +16,20 @@ const meta = preview.meta({
 export const Demo = meta.story({
   args: {
     defaultValue: "Lorem ipsum",
+    variant: "subtle",
     disabled: false,
   },
   render: (args) => ({
     components: { InputDemo },
     setup: () => ({ args }),
     template: `<InputDemo v-bind="args" />`,
+  }),
+});
+
+export const Variants = meta.story({
+  render: () => ({
+    components: { InputVariants },
+    template: `<InputVariants />`,
   }),
 });
 

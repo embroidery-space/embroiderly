@@ -42,7 +42,6 @@ export type Messages = {
     deleteItem: string;
   };
   listbox: {
-    search: string;
     empty: string;
   };
   pagination: {
@@ -52,11 +51,6 @@ export type Messages = {
     next: string;
     last: string;
     page: string;
-  };
-  select: {
-    search: string;
-    noData: string;
-    noMatches: string;
   };
   splitToggle: {
     menu: string;

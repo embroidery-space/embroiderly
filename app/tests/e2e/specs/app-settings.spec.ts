@@ -65,7 +65,7 @@ describe("App Settings", () => {
 
       // Restore to default.
       await $("aria/Мова").click();
-      await $(`//div[@role="option"][normalize-space()="English"]`).click();
+      await $(`//li[@role="option"][normalize-space()="English"]`).click();
     });
   });
 

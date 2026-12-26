@@ -26,7 +26,6 @@ const tabs = computed<TabsItem[]>(() => [
   { label: i18n.fluent.$t("settings-other"), slot: "other" },
 ]);
 
-const themeIcon = computed(() => themeOptions.value.find((item) => item!.value === settingsStore.ui.theme)?.icon);
 const themeOptions = computed(() => [
   { label: i18n.fluent.$t("settings-theme-dark"), value: "dark", icon: "moon" },
   { label: i18n.fluent.$t("settings-theme-light"), value: "light", icon: "sun" },
@@ -96,7 +95,7 @@ async function reset() {
         <template #ui>
           <div :class="$style.fields">
             <FormField :label="$t('settings-theme')">
-              <Select v-model="settingsStore.ui.theme" :items="themeOptions" :icon="themeIcon" />
+              <Select v-model="settingsStore.ui.theme" :items="themeOptions" />
             </FormField>
 
             <FormField :label="$t('settings-scale')">

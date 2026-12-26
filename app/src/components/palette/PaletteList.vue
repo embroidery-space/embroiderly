@@ -10,10 +10,7 @@ import { BasePaletteItem, PaletteSettings } from "~/lib/pattern/";
 
 import PaletteListItem from "./PaletteListItem.vue";
 
-interface PaletteListProps<T> extends Pick<
-  ListboxProps,
-  "disabled" | "multiple" | "filterInput" | "selectionBehavior"
-> {
+interface PaletteListProps<T> extends Pick<ListboxProps, "disabled" | "multiple" | "selectionBehavior"> {
   options?: T[];
   optionValue?: (option: T) => V;
 
@@ -23,7 +20,6 @@ interface PaletteListProps<T> extends Pick<
 }
 
 const value = defineModel<V | V[]>({ required: true });
-const filterValue = defineModel<string>("filterValue", { default: "" });
 
 const props = defineProps<PaletteListProps<T>>();
 const emits = defineEmits<{
@@ -96,15 +92,15 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
       <slot name="header"></slot>
     </div>
 
+    <slot name="search"></slot>
+
     <!-- @vue-expect-error The `v-model` type is correct. Anyway, we use `dequal` for comparing items. -->
     <Listbox
       v-model="value"
-      v-model:filter-value="filterValue"
       :items="items"
       :multiple="multiple"
       :disabled="disabled"
       :selection-behavior="selectionBehavior"
-      :filter-input="filterInput"
       :columns="displaySettings.columnsNumber"
       :empty-message="$t('palette-empty')"
       :class="$style.listbox"
@@ -155,12 +151,6 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
   border-radius: 0;
 
   box-shadow: none;
-
-  /* The filter input. */
-  > [data-slot="input"] {
-    width: auto;
-    margin: calc(var(--spacing) * 1);
-  }
 
   [data-slot="listbox-option"] {
     padding: 0;

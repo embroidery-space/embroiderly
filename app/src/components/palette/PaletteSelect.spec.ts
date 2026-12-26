@@ -37,7 +37,7 @@ describe("PaletteSelect", () => {
   test("renders grouped palette options in the menu", async () => {
     const screen = await renderComponent(PaletteSelect, { editorContext: createMockEditorContext() });
 
-    await userEvent.click(screen.getByRole("button"));
+    await userEvent.click(screen.getByRole("combobox"));
 
     await expect.element(screen.getByText("System")).toBeVisible();
     await expect.element(screen.getByRole("option", { name: "DMC" })).toBeVisible();
@@ -60,7 +60,7 @@ describe("PaletteSelect", () => {
       editorContext,
       props: { onPaletteSelected, onPaletteLoaded },
     });
-    const trigger = screen.getByRole("button");
+    const trigger = screen.getByRole("combobox");
 
     // Open and select "Anchor".
     await userEvent.click(trigger);
@@ -81,7 +81,7 @@ describe("PaletteSelect", () => {
       .mockResolvedValueOnce(PALETTE_DMC_BYTES); // 2nd selection, should be cache-hit
 
     const screen = await renderComponent(PaletteSelect, { editorContext });
-    const trigger = screen.getByRole("button");
+    const trigger = screen.getByRole("combobox");
 
     // Select Anchor.
     await userEvent.click(trigger);
@@ -89,9 +89,9 @@ describe("PaletteSelect", () => {
     await expect.element(trigger).not.toHaveAttribute("aria-busy", "true");
 
     // Select DMC again (cache hit).
-    await userEvent.click(screen.getByRole("button"));
+    await userEvent.click(screen.getByRole("combobox"));
     await userEvent.click(screen.getByRole("option", { name: "DMC" }));
-    await expect.element(screen.getByRole("button")).not.toHaveAttribute("aria-busy", "true");
+    await expect.element(screen.getByRole("combobox")).not.toHaveAttribute("aria-busy", "true");
 
     expect(editorContext.files.loadPalette).toHaveBeenCalledTimes(2);
   });

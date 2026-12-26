@@ -149,36 +149,6 @@ describe("PaletteList", () => {
     expect(onUpdateModelValue).not.toHaveBeenCalled();
   });
 
-  describe("filter input", () => {
-    test("shows the filter input when filterInput is truthy", async () => {
-      const screen = await renderComponent(PaletteListWrapper, {
-        props: {
-          options: PALETTE,
-          displaySettings: DEFAULT_DISPLAY_SETTINGS,
-          filterInput: { placeholder: "Search..." },
-        },
-      });
-      await expect.element(screen.getByRole("textbox")).toBeVisible();
-    });
-
-    test("emits update:filterValue on typing in the filter input", async () => {
-      const onUpdateFilterValue = vi.fn();
-
-      const screen = await renderComponent(PaletteListWrapper, {
-        props: {
-          options: PALETTE,
-          displaySettings: DEFAULT_DISPLAY_SETTINGS,
-          filterInput: true,
-          "onUpdate:filterValue": onUpdateFilterValue,
-        },
-      });
-
-      await userEvent.fill(screen.getByRole("textbox"), "DMC");
-
-      expect(onUpdateFilterValue).toHaveBeenCalledWith("DMC");
-    });
-  });
-
   describe("slots", () => {
     test("renders header slot", async () => {
       const screen = await renderComponent(PaletteListWrapper, {

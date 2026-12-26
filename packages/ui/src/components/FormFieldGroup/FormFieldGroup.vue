@@ -29,7 +29,8 @@ defineSlots<FormFieldGroupSlots>();
 
   /* First child */
   > :not(:only-child):first-child,
-  > :not(:only-child):first-child :is([data-slot="base"], [data-slot="input-number-input"], [data-slot="button"]) {
+  > :not(:only-child):first-child
+    :is([data-slot="select-trigger"], [data-slot="input-number-input"], [data-slot="button"]) {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
   }
@@ -37,13 +38,14 @@ defineSlots<FormFieldGroupSlots>();
   /* Intermediate children */
   > :not(:last-child, :first-child),
   /* stylelint-disable-next-line no-descending-specificity */
-  > :not(:last-child, :first-child) :is([data-slot="base"], [data-slot="input-number-input"], [data-slot="button"]) {
+  > :not(:last-child, :first-child) :is([data-slot="select-trigger"], [data-slot="input-number-input"], [data-slot="button"]) {
     border-radius: 0;
   }
 
   /* Last child */
   > :not(:only-child):last-child,
-  > :not(:only-child):last-child :is([data-slot="base"], [data-slot="input-number-input"], [data-slot="button"]) {
+  > :not(:only-child):last-child
+    :is([data-slot="select-trigger"], [data-slot="input-number-input"], [data-slot="button"]) {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }

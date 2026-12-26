@@ -1,30 +1,9 @@
-<script lang="ts">
-import { defineComponent, provide } from "vue";
-import type { PropType } from "vue";
-
-import { PORTAL_TARGET_INJECTION_KEY } from "../../composables/usePortal.ts";
-
-// Overlays that teleport to `body` would render behind the popover, which is in the top layer.
-// Remove `PortalTarget` once no Reka overlay can open inside a popover.
-const PortalTarget = defineComponent({
-  props: { target: { type: Object as PropType<HTMLElement | null>, default: null } },
-  setup(props, { slots }) {
-    provide(
-      PORTAL_TARGET_INJECTION_KEY,
-      computed(() => props.target ?? GLOBAL_PORTAL),
-    );
-    return () => slots["default"]?.();
-  },
-});
-</script>
-
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
-import { computed, onMounted, onUpdated, ref, shallowRef, useId, useTemplateRef, watch, watchEffect } from "vue";
+import { onMounted, onUpdated, ref, shallowRef, useId, useTemplateRef, watch, watchEffect } from "vue";
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverSide } from "../../composables/useAnchoredPopover.ts";
-import { GLOBAL_PORTAL } from "../../composables/usePortal.ts";
 
 export interface PopoverProps {
   /**
@@ -171,9 +150,7 @@ onUpdated(updateTrigger);
       @toggle="onToggle"
       @mousedown.stop
     >
-      <PortalTarget v-if="rendered" :target="popover">
-        <slot name="content" :close="() => (open = false)" />
-      </PortalTarget>
+      <slot v-if="rendered" name="content" :close="() => (open = false)" />
     </div>
   </span>
 </template>

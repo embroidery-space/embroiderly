@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Select, useToast } from "@embroiderly/ui";
-import type { SelectProps, SelectItem } from "@embroiderly/ui";
+import type { SelectProps, SelectGroup } from "@embroiderly/ui";
 
 import { ref, onMounted, shallowRef, watch } from "vue";
 
@@ -20,7 +20,7 @@ const { fluent } = useI18n();
 const toast = useToast();
 
 const paletteCatalog = new Map<string, BrandPaletteItem[]>();
-const paletteCatalogOptions = shallowRef<SelectItem[][]>([]);
+const paletteCatalogOptions = shallowRef<SelectGroup[]>([]);
 
 const selectedPaletteKey = ref("system/DMC");
 
@@ -30,13 +30,16 @@ watch(selectedPaletteKey, loadPalette, { immediate: true });
 async function loadPalettesList() {
   const { system, custom } = await files.getPalettesList();
 
-  const systemPalettes: SelectItem[] = [{ label: fluent.$t("files-group-system"), type: "label" }];
-  for (const palette of system) systemPalettes.push({ label: palette, value: `system/${palette}` });
-
-  const customPalettes: SelectItem[] = [{ label: fluent.$t("files-group-custom"), type: "label" }];
-  for (const palette of custom) customPalettes.push({ label: palette, value: `custom/${palette}` });
-
-  paletteCatalogOptions.value = [systemPalettes, customPalettes];
+  paletteCatalogOptions.value = [
+    {
+      label: fluent.$t("files-group-system"),
+      items: system.map((palette) => ({ label: palette, value: `system/${palette}` })),
+    },
+    {
+      label: fluent.$t("files-group-custom"),
+      items: custom.map((palette) => ({ label: palette, value: `custom/${palette}` })),
+    },
+  ];
 }
 
 async function loadPalette(key: string) {

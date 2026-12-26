@@ -1,11 +1,10 @@
 import { expect, fn } from "storybook/test";
-import { computed, ref } from "vue";
 
 import preview from "~storybook/preview.ts";
 import { renderWithLocalModel } from "~storybook/utils/render-with-local-model.ts";
 
 import Listbox from "./Listbox.vue";
-import type { ListboxItem } from "./Listbox.vue";
+import type { ListboxGroup, ListboxItem } from "./Listbox.vue";
 import ListboxDemo from "./stories/ListboxDemo.vue";
 import ListboxGrid from "./stories/ListboxGrid.vue";
 import ListboxStates from "./stories/ListboxStates.vue";
@@ -25,14 +24,16 @@ Follows the [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | \`Ctrl\` + \`A\`            | Selects all options (\`multiple\`)                                                     |
 
 With \`multiple\` and \`selectionBehavior: "replace"\`, \`Shift\` with a click or a navigation key selects a range, and \`Ctrl\` with a click toggles an option.
-
-In the filter input, \`ArrowDown\`/\`ArrowUp\` move the highlight and \`Enter\` selects the highlighted option.
-The other keys edit the text.
 `;
 
 const flatItems: ListboxItem[] = ["Backlog", "Todo", "In Progress", "Done", "Cancelled"];
 
 const months: ListboxItem[] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const statusGroups: ListboxGroup[] = [
+  { label: "Active", items: ["Backlog", "Todo"] },
+  { label: "Closed", items: ["Done"] },
+];
 
 const meta = preview.meta({
   title: "Form/Listbox",
@@ -53,29 +54,20 @@ export const Demo = meta.story({
     selectionBehavior: "toggle",
     columns: undefined,
     disabled: false,
-    filterInput: false,
     emptyMessage: undefined,
+    highlightOnHover: false,
   },
+  render: renderWithLocalModel(ListboxDemo, "ListboxDemo"),
+});
+
+export const Groups = meta.story({
+  args: { items: statusGroups, modelValue: "Backlog" },
   render: renderWithLocalModel(ListboxDemo, "ListboxDemo"),
 });
 
 export const Grid = meta.story({
   args: { items: months, columns: 4, modelValue: "Jun" },
   render: renderWithLocalModel(ListboxGrid, "ListboxGrid"),
-});
-
-export const Filtering = meta.story({
-  render: () => ({
-    components: { ListboxDemo },
-    setup() {
-      const filterValue = ref("");
-      const filteredItems = computed(() =>
-        flatItems.filter((item) => String(item).toLowerCase().includes(filterValue.value.toLowerCase())),
-      );
-      return { filterValue, filteredItems };
-    },
-    template: `<ListboxDemo v-model:filter-value="filterValue" :items="filteredItems" filter-input />`,
-  }),
 });
 
 export const States = meta.story({
@@ -286,27 +278,6 @@ export const Disabled = meta.story({
   },
 });
 
-export const Filtered = meta.story({
-  args: { items: flatItems, filterInput: true, "onUpdate:filterValue": fn(), "onUpdate:modelValue": fn() },
-  render: renderWithLocalModel(Listbox, "Listbox"),
-  tags: ["!autodocs", "!snapshot"],
-  async play({ canvas, userEvent, args }) {
-    const input = canvas.getByRole("textbox");
-    const option = (name: string) => canvas.getByRole("option", { name });
-
-    await userEvent.type(input, "Back");
-    await expect(args["onUpdate:filterValue"]).toHaveBeenLastCalledWith("Back");
-    await expect(input).toHaveAttribute("aria-activedescendant", option("Backlog").id);
-
-    await userEvent.keyboard("{ArrowDown}");
-    await expect(input).toHaveAttribute("aria-activedescendant", option("Todo").id);
-
-    await userEvent.keyboard("{Enter}");
-    await expect(args["onUpdate:modelValue"]).toHaveBeenLastCalledWith("Todo");
-    await expect(input).toHaveFocus();
-  },
-});
-
 export const DoubleClicked = meta.story({
   args: { items: flatItems, onOptionDblclick: fn() },
   tags: ["!autodocs", "!snapshot"],
@@ -340,5 +311,21 @@ export const Highlighted = meta.story({
 
     await userEvent.keyboard("{ArrowDown}");
     await expect(args.onOptionHighlight).toHaveBeenLastCalledWith({ item: "Todo" });
+  },
+});
+
+export const GroupNavigation = meta.story({
+  args: { items: statusGroups },
+  tags: ["!autodocs", "!snapshot"],
+  async play({ canvas, userEvent }) {
+    const listbox = canvas.getByRole("listbox");
+    const option = (name: string) => canvas.getByRole("option", { name });
+
+    await expect(canvas.getByRole("group", { name: "Active" })).toContainElement(option("Todo"));
+    await expect(canvas.getByRole("group", { name: "Closed" })).toContainElement(option("Done"));
+
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await expect(listbox).toHaveAttribute("aria-activedescendant", option("Done").id);
   },
 });

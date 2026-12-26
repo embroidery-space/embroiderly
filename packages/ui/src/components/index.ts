@@ -34,11 +34,18 @@ export {
   default as Listbox,
   type ListboxProps,
   type ListboxEmits,
+  type ListboxGroup,
   type ListboxItem,
   type ListboxItemObject,
 } from "./Listbox/Listbox.vue";
 export { default as RadioGroup, type RadioGroupProps, type RadioGroupItem } from "./RadioGroup/RadioGroup.vue";
-export { default as Select, type SelectProps, type SelectItem, type SelectItemObject } from "./Select/Select.vue";
+export {
+  default as Select,
+  type SelectProps,
+  type SelectItem,
+  type SelectItemObject,
+  type SelectGroup,
+} from "./Select/Select.vue";
 export { default as SplitToggle, type SplitToggleProps, type SplitToggleItem } from "./SplitToggle/SplitToggle.vue";
 export { default as Switch, type SwitchProps } from "./Switch/Switch.vue";
 export { default as Textarea, type TextareaProps } from "./Textarea/Textarea.vue";

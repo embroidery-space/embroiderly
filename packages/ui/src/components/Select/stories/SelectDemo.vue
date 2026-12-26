@@ -1,18 +1,17 @@
 <script setup lang="ts">
-import FormField from "../../FormField/FormField.vue";
 import Select from "../Select.vue";
 
 defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <FormField class="select-demo">
-    <Select v-bind="$attrs" />
-  </FormField>
+  <div class="select-demo">
+    <Select aria-label="Status" v-bind="$attrs" />
+  </div>
 </template>
 
 <style>
-.select-demo [data-slot="form-field-content"] > [data-slot="root"] {
+.select-demo > [data-slot="select"] {
   width: calc(var(--spacing) * 48);
 }
 </style>

@@ -20,7 +20,7 @@ export class FabricModal extends BaseModal {
   /** Sets the fabric count (SPI - stitches per inch). */
   async setSpi(count: number) {
     await this.countSelect.click();
-    await $(`//div[@role="option" and normalize-space()="${count}"]`).click();
+    await $(`//li[@role="option" and normalize-space()="${count}"]`).click();
   }
 
   get kindSelect() {
@@ -30,7 +30,7 @@ export class FabricModal extends BaseModal {
   /** Sets the fabric kind. */
   async setKind(kind: "Aida" | "Evenweave" | "Linen") {
     await this.kindSelect.click();
-    await $(`//div[@role="option" and normalize-space()="${kind}"]`).click();
+    await $(`//li[@role="option" and normalize-space()="${kind}"]`).click();
   }
 
   get unitRadioGroup() {

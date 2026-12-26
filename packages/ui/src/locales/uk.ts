@@ -38,7 +38,6 @@ export default Object.freeze<Locale>({
       deleteItem: "Видалити елемент",
     },
     listbox: {
-      search: "Пошук…",
       empty: "Немає елементів",
     },
     pagination: {
@@ -48,11 +47,6 @@ export default Object.freeze<Locale>({
       next: "Наступна сторінка",
       last: "Остання сторінка",
       page: "Сторінка {page}",
-    },
-    select: {
-      search: "Пошук…",
-      noData: "Немає даних",
-      noMatches: "Збігів не знайдено",
     },
     splitToggle: {
       menu: "Варіанти: {label}",
