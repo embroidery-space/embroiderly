@@ -14009,6 +14009,8 @@
                   "layout": "vertical",
                   "slot": [
                     "dlBtU",
+                    "wrpvN",
+                    "u5naup",
                     "Z78Od",
                     "NkXUr",
                     "mgvxI",
@@ -14229,6 +14231,7 @@
           "x": 0,
           "y": 0,
           "name": "InputColor",
+          "context": "To change the color, override the `Swatch` fill on the instance and edit the `Input` text to match.",
           "reusable": true,
           "gap": -1,
           "children": [
@@ -14270,6 +14273,494 @@
                   "content": "#FF0000"
                 }
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "PkDal",
+      "name": "Form/InputNumber",
+      "children": [
+        {
+          "type": "variants",
+          "id": "u5naup",
+          "x": 0,
+          "y": 0,
+          "name": "InputNumber",
+          "context": "The hidden `Range` layer shows where the value sits between `min` and `max`. Enable it and set its width on the instance.",
+          "width": 512,
+          "height": 96,
+          "layout": "none",
+          "reusable": {
+            "variant": [
+              "subtle",
+              "outline"
+            ],
+            "orientation": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "Li9Wy",
+              "x": 0,
+              "y": 0,
+              "name": "subtle / vertical",
+              "width": 240,
+              "height": 32,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-elevated",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "subtle",
+                "orientation": "vertical"
+              },
+              "padding": [
+                0,
+                0,
+                0,
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "v2omJc",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Range",
+                  "enabled": false,
+                  "opacity": 0.2,
+                  "layoutPosition": "absolute",
+                  "width": 96,
+                  "height": 32,
+                  "fill": "$color-primary",
+                  "cornerRadius": [
+                    "$radius-md",
+                    0,
+                    0,
+                    "$radius-md"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ZuQLT",
+                  "name": "Value",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "content": "42",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "xxzgv",
+                  "name": "Buttons",
+                  "width": 32,
+                  "height": 32,
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    "$spacing-1",
+                    0,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "id": "P3O2F9",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Increment",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "link",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "width": 28,
+                      "height": 16,
+                      "padding": 0,
+                      "descendants": {
+                        "SIiW9": {
+                          "variant": {
+                            "name": "chevron-up"
+                          },
+                          "enabled": true,
+                          "width": 12.8,
+                          "height": 12.8
+                        },
+                        "SIiW9/K6HALU": {
+                          "width": 12.8,
+                          "height": 12.8
+                        }
+                      }
+                    },
+                    {
+                      "id": "KPDAN",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Decrement",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "link",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "width": 28,
+                      "height": 16,
+                      "padding": 0,
+                      "descendants": {
+                        "SIiW9": {
+                          "variant": {
+                            "name": "chevron-down"
+                          },
+                          "enabled": true,
+                          "width": 12.8,
+                          "height": 12.8
+                        },
+                        "SIiW9/QGgdL": {
+                          "width": 12.8,
+                          "height": 12.8
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iVIVi",
+              "x": 0,
+              "y": 64,
+              "name": "subtle / horizontal",
+              "width": 240,
+              "height": 32,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-elevated",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "subtle",
+                "orientation": "horizontal"
+              },
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I8IHqN",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Range",
+                  "enabled": false,
+                  "opacity": 0.2,
+                  "layoutPosition": "absolute",
+                  "width": 96,
+                  "height": 32,
+                  "fill": "$color-primary",
+                  "cornerRadius": [
+                    "$radius-md",
+                    0,
+                    0,
+                    "$radius-md"
+                  ]
+                },
+                {
+                  "id": "K9b5mT",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Decrement",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "link",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "width": 32,
+                  "height": 32,
+                  "padding": 0,
+                  "descendants": {
+                    "SIiW9": {
+                      "variant": {
+                        "name": "minus"
+                      },
+                      "enabled": true
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "l8GqqQ",
+                  "name": "Value",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "textAlign": "center",
+                  "content": "42",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "id": "XIZQG",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Increment",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "link",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "width": 32,
+                  "height": 32,
+                  "padding": 0,
+                  "descendants": {
+                    "SIiW9": {
+                      "enabled": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Izkj9",
+              "x": 272,
+              "y": 0,
+              "name": "outline / vertical",
+              "width": 240,
+              "height": 32,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-default",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "outline",
+                "orientation": "vertical"
+              },
+              "padding": [
+                0,
+                0,
+                0,
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sz8t7",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Range",
+                  "enabled": false,
+                  "opacity": 0.2,
+                  "layoutPosition": "absolute",
+                  "width": 96,
+                  "height": 32,
+                  "fill": "$color-primary",
+                  "cornerRadius": [
+                    "$radius-md",
+                    0,
+                    0,
+                    "$radius-md"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "NA2Oe",
+                  "name": "Value",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "content": "42",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "B4RDC",
+                  "name": "Buttons",
+                  "width": 32,
+                  "height": 32,
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    "$spacing-1",
+                    0,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "id": "Hss4o",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Increment",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "link",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "width": 28,
+                      "height": 16,
+                      "padding": 0,
+                      "descendants": {
+                        "SIiW9": {
+                          "variant": {
+                            "name": "chevron-up"
+                          },
+                          "enabled": true,
+                          "width": 12.8,
+                          "height": 12.8
+                        },
+                        "SIiW9/K6HALU": {
+                          "width": 12.8,
+                          "height": 12.8
+                        }
+                      }
+                    },
+                    {
+                      "id": "WV9uj",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Decrement",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "link",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "width": 28,
+                      "height": 16,
+                      "padding": 0,
+                      "descendants": {
+                        "SIiW9": {
+                          "variant": {
+                            "name": "chevron-down"
+                          },
+                          "enabled": true,
+                          "width": 12.8,
+                          "height": 12.8
+                        },
+                        "SIiW9/QGgdL": {
+                          "width": 12.8,
+                          "height": 12.8
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qk3nd",
+              "x": 272,
+              "y": 64,
+              "name": "outline / horizontal",
+              "width": 240,
+              "height": 32,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-default",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "outline",
+                "orientation": "horizontal"
+              },
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iGarB",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Range",
+                  "enabled": false,
+                  "opacity": 0.2,
+                  "layoutPosition": "absolute",
+                  "width": 96,
+                  "height": 32,
+                  "fill": "$color-primary",
+                  "cornerRadius": [
+                    "$radius-md",
+                    0,
+                    0,
+                    "$radius-md"
+                  ]
+                },
+                {
+                  "id": "uhy7j",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Decrement",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "link",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "width": 32,
+                  "height": 32,
+                  "padding": 0,
+                  "descendants": {
+                    "SIiW9": {
+                      "variant": {
+                        "name": "minus"
+                      },
+                      "enabled": true
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "ZFKhK",
+                  "name": "Value",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "textAlign": "center",
+                  "content": "42",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "id": "OmhYL",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Increment",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "link",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "width": 32,
+                  "height": 32,
+                  "padding": 0,
+                  "descendants": {
+                    "SIiW9": {
+                      "enabled": true
+                    }
+                  }
+                }
+              ]
             }
           ]
         }

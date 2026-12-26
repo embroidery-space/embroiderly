@@ -34,10 +34,10 @@ To see the components in action, including hover, focus and other interactive st
 | FormFieldGroup  |   ✅   |                           |                                                                    |
 | FormFieldSet    |   ✅   |                           |                                                                    |
 | Input           |   ✅   |                           |                                                                    |
-| InputColor      |   ✅   |                           | The swatch color is a fill override on the instance.               |
+| InputColor      |   ✅   |                           |                                                                    |
 | InputDimensions |   ❌   | Not designed yet          |                                                                    |
 | InputFile       |   ❌   | Not designed yet          |                                                                    |
-| InputNumber     |   ❌   | Not designed yet          |                                                                    |
+| InputNumber     |   ✅   |                           |                                                                    |
 | InputTags       |   ✅   |                           |                                                                    |
 | Listbox         |   ❌   | Not designed yet          |                                                                    |
 | RadioGroup      |   ✅   |                           |                                                                    |
