@@ -7,9 +7,6 @@ export default Object.freeze<Locale>({
   messages: {
     a11y: {
       comboboxTrigger: "Show options",
-
-      toastLabel: "Notification",
-      toastViewportLabel: "Notifications ({hotkey})",
     },
     confirmDialog: {
       cancel: "Cancel",
@@ -52,6 +49,7 @@ export default Object.freeze<Locale>({
       menu: "{label} options",
     },
     toast: {
+      region: "Notifications",
       close: "Close",
     },
   },

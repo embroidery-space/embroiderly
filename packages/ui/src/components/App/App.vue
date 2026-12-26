@@ -8,13 +8,10 @@ import { provideShortcutsContext } from "../../composables/useShortcuts.ts";
 import type { ShortcutsOptions } from "../../composables/useShortcuts.ts";
 import { locales } from "../../locales/index.ts";
 import Toaster from "../Toast/Toaster.vue";
-import type { ToasterProps } from "../Toast/Toaster.vue";
 
 import OverlayProvider from "./OverlayProvider.vue";
 
 export interface AppProps {
-  /** Toast options. Pass `null` to disable toasts. */
-  toaster?: ToasterProps | null;
   /** Shortcuts options. */
   shortcuts?: ShortcutsOptions;
 
@@ -48,11 +45,9 @@ provide(PORTAL_TARGET_INJECTION_KEY, portal);
 
 <template>
   <ConfigProvider :dir="locale.dir" :locale="locale.code" :translations="locale.messages.a11y" :use-id="useId">
-    <Toaster v-if="toaster !== null" v-bind="toaster">
-      <slot />
-    </Toaster>
-    <slot v-else />
+    <slot />
 
     <OverlayProvider />
+    <Toaster />
   </ConfigProvider>
 </template>

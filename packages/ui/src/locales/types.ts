@@ -11,9 +11,6 @@ export type Messages = {
   /** Accessible labels of the Reka UI primitives. */
   a11y: {
     comboboxTrigger: string;
-
-    toastLabel: string;
-    toastViewportLabel: string;
   };
   confirmDialog: {
     cancel: string;
@@ -56,6 +53,7 @@ export type Messages = {
     menu: string;
   };
   toast: {
+    region: string;
     close: string;
   };
 };

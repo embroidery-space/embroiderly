@@ -37,7 +37,7 @@ export default definePreview({
     () => ({
       components: { App },
       template: `
-        <App :toaster="null">
+        <App>
           <div data-vis-subject>
             <story />
           </div>

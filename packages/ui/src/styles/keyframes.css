@@ -68,34 +68,6 @@
   }
 }
 
-@keyframes slide-in-right {
-  from {
-    transform: translateX(100%);
-
-    opacity: 0%;
-  }
-
-  to {
-    transform: translateX(0);
-
-    opacity: 100%;
-  }
-}
-
-@keyframes slide-out-right {
-  from {
-    transform: translateX(0);
-
-    opacity: 100%;
-  }
-
-  to {
-    transform: translateX(100%);
-
-    opacity: 0%;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);

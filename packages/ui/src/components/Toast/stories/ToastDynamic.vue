@@ -1,47 +1,31 @@
 <script setup lang="ts">
+import { onScopeDispose } from "vue";
+
 import { useToast } from "../../../composables/useToast.ts";
 import Button from "../../Button/Button.vue";
-import Toaster from "../Toaster.vue";
+import type { ToastProps } from "../Toast.vue";
+
+const props = defineProps<Pick<ToastProps, "type" | "duration" | "actions">>();
 
 const colors = ["primary", "error", "warning", "success", "info", "help", "neutral"] as const;
 
-const toast = useToast();
+const { toasts, add } = useToast();
 let counter = 0;
 
 function addToast() {
   counter++;
-  toast.add({
+  add({
     title: `Toast #${counter}`,
     description: `This is toast number ${counter}.`,
     color: colors[counter % colors.length],
+    ...props,
   });
 }
 
-function addToastWithActions() {
-  counter++;
-  toast.add({
-    title: "Something went wrong",
-    description: "There was a problem with your request.",
-    color: "error",
-    actions: [{ label: "Retry", color: "neutral", variant: "outline" }],
-  });
-}
+// The toasts are shared, so the next story would show the ones left here.
+onScopeDispose(() => (toasts.value = []));
 </script>
 
 <template>
-  <Toaster>
-    <div id="toast-dynamic">
-      <Button label="Add Toast" @click="addToast" />
-      <Button label="Add Toast with Actions" color="neutral" variant="outline" @click="addToastWithActions" />
-      <Button label="Clear All" color="neutral" variant="ghost" @click="toast.clear" />
-    </div>
-  </Toaster>
+  <Button label="Add Toast" @click="addToast" />
 </template>
-
-<style>
-#toast-dynamic {
-  display: flex;
-  gap: calc(var(--spacing) * 4);
-  align-items: flex-start;
-}
-</style>
