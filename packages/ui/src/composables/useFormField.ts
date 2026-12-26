@@ -13,7 +13,6 @@ export interface FormError {
 /** The context provided by `Form`. */
 export interface FormContext {
   errors: Readonly<Ref<FormError[]>>;
-  disabled: Readonly<Ref<boolean>>;
   validateField: (name: string, trigger: FormEventType) => void;
 }
 
@@ -66,7 +65,7 @@ export function useFormField(props?: UseFormFieldProps, options?: UseFormFieldOp
   const descriptionId = useId();
   const fallbackId = useId();
   const id = computed(() => (field ? inputId?.value : fallbackId));
-  const disabled = computed(() => form?.disabled.value || props?.disabled || undefined);
+  const disabled = computed(() => props?.disabled || undefined);
 
   function describedByParts(): string[] {
     const parts: string[] = [];

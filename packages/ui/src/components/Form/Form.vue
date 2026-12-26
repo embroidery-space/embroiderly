@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="S extends StandardSchemaV1">
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { getDotPath as getIssueDotPath } from "@standard-schema/utils";
-import { computed, provide, ref } from "vue";
+import { nextTick, provide, ref, useTemplateRef } from "vue";
 
 import { formContextKey } from "../../composables/useFormField.ts";
 import type { FormError } from "../../composables/useFormField.ts";
@@ -16,26 +16,23 @@ export interface FormProps<S extends StandardSchemaV1> {
   state: Record<string, any>;
   /** The schema used to validate the state. */
   schema: S;
+}
 
-  /** Whether all controls in the form are disabled. */
-  disabled?: boolean;
-
-  /**
-   * Called when the form is submitted and its state is valid.
-   * The form is `loading` until the returned promise settles.
-   */
-  onSubmit?: (event: FormSubmitEvent<StandardSchemaV1.InferOutput<S>>) => void | Promise<void>;
+export interface FormEmits<T> {
+  /** The form is submitted and its state is valid. */
+  submit: [event: FormSubmitEvent<T>];
 }
 
 export interface FormSlots {
-  default(props: { errors: FormError[]; loading: boolean }): any;
+  default(): any;
 }
 
 const props = defineProps<FormProps<S>>();
+const emit = defineEmits<FormEmits<StandardSchemaV1.InferOutput<S>>>();
 defineSlots<FormSlots>();
 
+const form = useTemplateRef<HTMLFormElement>("form");
 const errors = ref<FormError[]>([]);
-const loading = ref(false);
 
 /** Identifies the latest full validation, so that stale field validations are ignored. */
 let epoch = 0;
@@ -83,29 +80,30 @@ async function validateField(name: string) {
   ];
 }
 
-async function handleSubmit(event: SubmitEvent) {
-  if (loading.value) return;
-
-  const result = await validate();
-  if (!result.success) return;
-
-  loading.value = true;
-  try {
-    await props.onSubmit?.(Object.assign(event, { data: result.data }));
-  } finally {
-    loading.value = false;
-  }
+function focusFirstInvalid() {
+  // A group of controls, such as radio buttons, is marked as a whole, so its first focusable element gets the focus.
+  const focusable = ":is(input, select, textarea, button, [tabindex])";
+  const selector = `[aria-invalid="true"]${focusable}, [aria-invalid="true"] ${focusable}`;
+  form.value?.querySelector<HTMLElement>(selector)?.focus();
 }
 
-provide(formContextKey, {
-  errors,
-  disabled: computed(() => !!props.disabled || loading.value),
-  validateField,
-});
+async function onSubmit(event: SubmitEvent) {
+  const result = await validate();
+  if (result.success) {
+    emit("submit", Object.assign(event, { data: result.data }));
+    return;
+  }
+
+  // The controls are marked as invalid on the next render.
+  await nextTick();
+  focusFirstInvalid();
+}
+
+provide(formContextKey, { errors, validateField });
 </script>
 
 <template>
-  <form novalidate data-slot="root" @submit.prevent="handleSubmit">
-    <slot :errors="errors" :loading="loading" />
+  <form ref="form" novalidate data-slot="form" @submit.prevent="onSubmit">
+    <slot />
   </form>
 </template>
