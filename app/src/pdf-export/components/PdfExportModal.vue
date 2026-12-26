@@ -126,7 +126,7 @@ async function exportDocument() {
     const { output, diagnostics } = await service.export();
     if (output === null) {
       LoggerService.error(`Failed to export pattern as PDF: ${diagnostics}`);
-      toast.add({ color: "error", title: fluent.$t("pattern-export-failure"), duration: 3000 });
+      toast.add({ title: fluent.$t("pattern-export-failure"), color: "error" });
       return;
     }
 
@@ -140,7 +140,7 @@ async function exportDocument() {
     MetricsService.capturePatternExportedAsPdf();
   } catch (err) {
     LoggerService.error(`Failed to export pattern as PDF: ${err}`);
-    toast.add({ color: "error", title: fluent.$t("pattern-export-failure"), duration: 3000 });
+    toast.add({ title: fluent.$t("pattern-export-failure"), color: "error" });
   } finally {
     exportInProgress.value = false;
   }
@@ -157,7 +157,7 @@ async function saveTemplate() {
     templateSaved.value = true;
   } catch (err) {
     LoggerService.error(`Failed to save Typst template: ${err}`);
-    toast.add({ color: "error", duration: 3000, ...fluent.$ta("pdf-export-save-template-failed") });
+    toast.add({ ...fluent.$ta("pdf-export-save-template-failed"), color: "error" });
   } finally {
     saveInProgress.value = false;
   }

@@ -188,7 +188,7 @@ export const usePatternFileStore = defineStore(
             MetricsService.capturePatternSaved(picked.name.split(".").pop());
             return true;
           } catch {
-            toast.add({ color: "error", title: fluent.$t("pattern-save-failure"), duration: 3000 });
+            toast.add({ title: fluent.$t("pattern-save-failure"), color: "error" });
             return false;
           }
         }
@@ -201,11 +201,7 @@ export const usePatternFileStore = defineStore(
             noButton: null,
           });
         } else {
-          toast.add({
-            color: "error",
-            title: fluent.$t("pattern-save-failure"),
-            duration: 3000,
-          });
+          toast.add({ title: fluent.$t("pattern-save-failure"), color: "error" });
         }
 
         return false;

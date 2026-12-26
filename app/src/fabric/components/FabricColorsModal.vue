@@ -144,13 +144,13 @@ async function handleSave() {
   try {
     await files.saveFabricColors(serializeFabricColors(working.value));
 
-    toast.add({ color: "success", title: fluent.$t("fabric-colors-save-success") });
+    toast.add({ title: fluent.$t("fabric-colors-save-success"), color: "success" });
 
     // Clears `isDirty` so the close below doesn't re-prompt.
     original.value = structuredClone(working.value.map((row) => toRaw(row)));
     open.value = false;
   } catch {
-    toast.add({ color: "error", title: fluent.$t("error") });
+    toast.add({ title: fluent.$t("error"), color: "error" });
   }
 }
 </script>

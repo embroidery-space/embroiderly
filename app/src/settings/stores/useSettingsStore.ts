@@ -171,8 +171,10 @@ export const useSettingsStore = defineStore(
             const { currentVersion, version } = update;
             const date = new Date(update.date!);
             toast.add({
-              type,
+              ...fluent.$ta("updater-update-available-desktop", { currentVersion, version, date }),
               color: "info",
+              type,
+              duration: Infinity,
               actions: [
                 {
                   label: fluent.$t("updater-update-now"),
@@ -181,7 +183,7 @@ export const useSettingsStore = defineStore(
                       loadingUpdate.value = true;
 
                       if (!(await closeAllPatterns())) {
-                        toast.add({ type: "foreground", color: "warning", ...fluent.$ta("updater-unsaved-changes") });
+                        toast.add({ ...fluent.$ta("updater-unsaved-changes"), color: "warning", type: "foreground" });
                         return;
                       }
 
@@ -193,10 +195,9 @@ export const useSettingsStore = defineStore(
                   },
                 },
               ],
-              ...fluent.$ta("updater-update-available-desktop", { currentVersion, version, date }),
             });
           } else if (!options?.auto) {
-            toast.add({ type, color: "info", ...fluent.$ta("updater-no-updates-available") });
+            toast.add({ ...fluent.$ta("updater-no-updates-available"), color: "info", type });
           }
         } else {
           const { useServiceWorker } = await import("~/composables/pwa");
@@ -206,8 +207,10 @@ export const useSettingsStore = defineStore(
           const hasUpdate = await pwa.check();
           if (hasUpdate) {
             toast.add({
-              type,
+              ...fluent.$ta("updater-update-available-pwa"),
               color: "info",
+              type,
+              duration: Infinity,
               actions: [
                 {
                   label: fluent.$t("updater-update-now"),
@@ -216,7 +219,7 @@ export const useSettingsStore = defineStore(
                       loadingUpdate.value = true;
 
                       if (!(await closeAllPatterns())) {
-                        toast.add({ type: "foreground", color: "warning", ...fluent.$ta("updater-unsaved-changes") });
+                        toast.add({ ...fluent.$ta("updater-unsaved-changes"), color: "warning", type: "foreground" });
                         return;
                       }
 
@@ -227,10 +230,9 @@ export const useSettingsStore = defineStore(
                   },
                 },
               ],
-              ...fluent.$ta("updater-update-available-pwa"),
             });
           } else if (!options?.auto) {
-            toast.add({ type, color: "info", ...fluent.$ta("updater-no-updates-available") });
+            toast.add({ ...fluent.$ta("updater-no-updates-available"), color: "info", type });
           }
         }
       } finally {

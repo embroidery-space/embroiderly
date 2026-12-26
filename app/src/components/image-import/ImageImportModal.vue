@@ -69,7 +69,7 @@ async function loadImageFile(file: File) {
     imageImportOptions.patternSize = [Math.round(width * 0.1), Math.round(height * 0.1)];
   } catch (err) {
     LoggerService.error(`Failed to load image file: ${err}`);
-    toast.add({ color: "error", title: fluent.$t("error"), duration: 3000 });
+    toast.add({ title: fluent.$t("error"), color: "error" });
   }
 }
 
