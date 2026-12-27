@@ -3,7 +3,6 @@ import type { Locale } from "./types.ts";
 export default Object.freeze<Locale>({
   name: "English",
   code: "en",
-  dir: "ltr",
   messages: {
     colorPicker: {
       area: "Saturation and brightness",

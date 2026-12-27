@@ -1,11 +1,8 @@
 export interface Locale {
   name: string;
   code: string;
-  dir: Direction;
   messages: Messages;
 }
-
-export type Direction = "ltr" | "rtl";
 
 export type Messages = {
   colorPicker: {
