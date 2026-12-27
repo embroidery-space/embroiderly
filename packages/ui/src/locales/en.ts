@@ -5,9 +5,6 @@ export default Object.freeze<Locale>({
   code: "en",
   dir: "ltr",
   messages: {
-    a11y: {
-      comboboxTrigger: "Show options",
-    },
     colorPicker: {
       area: "Saturation and brightness",
       saturation: "Saturation",

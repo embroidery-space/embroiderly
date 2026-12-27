@@ -39,8 +39,8 @@ for (const language of LANGUAGES) {
     it("Zoom Controls", async () => {
       await openDemoPattern();
 
-      await $(`//div[input[@role="spinbutton"]]/following-sibling::button[1]`).click();
-      await $("[data-reka-menu-content]").waitForDisplayed();
+      await $(`//div[input[@role="spinbutton"]]/following-sibling::span/button`).click();
+      await $('[data-slot="menu"]:popover-open').waitForDisplayed();
 
       const screen = (await browser.saveFullPageScreen("guide-working-with-patterns-zoom-controls")) as {
         fileName: string;

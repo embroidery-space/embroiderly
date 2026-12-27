@@ -27,7 +27,6 @@ catalog:
   "vue-component-type-helpers": 3.3.14
   "pinia": 4.1.0
   "pinia-plugin-persistedstate": 4.7.1
-  "reka-ui": 2.12.0
 
   # Form validation
   "@standard-schema/spec": 1.1.0

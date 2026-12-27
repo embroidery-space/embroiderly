@@ -5,9 +5,6 @@ export default Object.freeze<Locale>({
   code: "uk",
   dir: "ltr",
   messages: {
-    a11y: {
-      comboboxTrigger: "Показати варіанти",
-    },
     colorPicker: {
       area: "Насиченість та яскравість",
       saturation: "Насиченість",

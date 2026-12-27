@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ConfigProvider } from "reka-ui";
-import { provide, toRef, useId } from "vue";
+import { provide, toRef } from "vue";
 
 import { localeInjectionKey } from "../../composables/useLocale.ts";
 import { provideShortcutsContext } from "../../composables/useShortcuts.ts";
@@ -37,10 +36,8 @@ provide(localeInjectionKey, locale);
 </script>
 
 <template>
-  <ConfigProvider :dir="locale.dir" :locale="locale.code" :translations="locale.messages.a11y" :use-id="useId">
-    <slot />
+  <slot />
 
-    <OverlayProvider />
-    <Toaster />
-  </ConfigProvider>
+  <OverlayProvider />
+  <Toaster />
 </template>

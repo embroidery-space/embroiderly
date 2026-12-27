@@ -27,7 +27,7 @@ for (const language of LANGUAGES) {
 
     async function saveContextMenu(name: string) {
       const rect = await browser.execute(() => {
-        const root = document.querySelector("[data-reka-menu-content]");
+        const root = document.querySelector('[data-slot="menu"]:popover-open');
         if (!root) return null;
 
         let minX = Infinity;
@@ -36,7 +36,7 @@ for (const language of LANGUAGES) {
         let maxY = -Infinity;
 
         // Traverse root menu and any opened submenus.
-        for (const menu of [root, ...Array.from(root.querySelectorAll("[data-reka-menu-content]"))]) {
+        for (const menu of [root, ...Array.from(root.querySelectorAll('[data-slot="menu"]:popover-open'))]) {
           const r = menu.getBoundingClientRect();
           if (r.width === 0 && r.height === 0) continue;
 

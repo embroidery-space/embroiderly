@@ -47,7 +47,6 @@
   },
   "peerDependencies": {
     "@vueuse/core": "catalog:",
-    "reka-ui": "catalog:",
     "vue": "catalog:"
   }
 }

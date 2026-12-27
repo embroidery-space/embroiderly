@@ -72,7 +72,7 @@ export default defineConfig({
     __TAURI__: isTauri,
   },
   resolve: {
-    dedupe: ["@vueuse/*", "reka-ui", "vue"],
+    dedupe: ["@vueuse/*", "vue"],
     alias: {
       "~": fileURLToPath(new URL("src", import.meta.url)),
       "~test-utils": fileURLToPath(new URL("tests/components/utils", import.meta.url)),

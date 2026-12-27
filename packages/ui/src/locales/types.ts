@@ -8,10 +8,6 @@ export interface Locale {
 export type Direction = "ltr" | "rtl";
 
 export type Messages = {
-  /** Accessible labels of the Reka UI primitives. */
-  a11y: {
-    comboboxTrigger: string;
-  };
   colorPicker: {
     area: string;
     saturation: string;
