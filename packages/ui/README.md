@@ -14,10 +14,9 @@ While these libraries are excellent and served as inspiration, they come with tr
 ## Native First
 
 Our components don't depend on a headless UI library.
-Each component is a single SFC built on a few small kit composables and on the web platform wherever it covers the behavior on every target:
+Each component is a single SFC built on a few small kit composables and on the web platform wherever it covers the behavior on every target.
 
 This keeps the kit small, makes each component easy to read and change, and keeps it independent of anyone else's roadmap.
-The kit's components:
 
 Browser support follows [Baseline](https://web-platform-dx.github.io/baseline/).
 RTL, SSR, virtualization, native form submission, and touch-specific gestures are not supported, as we currently don't need such features.
