@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-import { useComponentIcons } from "../../composables/useComponentIcons.ts";
-import type { UseComponentIconsProps } from "../../composables/useComponentIcons.ts";
 import { getLinkRel, isExternalHref } from "../../utils/link.ts";
 import type { LinkTarget } from "../../utils/link.ts";
 import Icon from "../Icon/Icon.vue";
 
-export interface ButtonProps extends UseComponentIconsProps {
+export interface ButtonProps {
   /** The text label of the button. */
   label?: string;
+
+  /** The icon before the label. The loading spinner replaces it. */
+  icon?: string;
+  /**
+   * The icon after the label.
+   * @default "link-external" for external links, unless the button is `square`
+   */
+  trailingIcon?: string;
 
   /** The URL to navigate to; renders the button as an `<a>` element. */
   href?: string;
@@ -40,6 +46,8 @@ export interface ButtonProps extends UseComponentIconsProps {
    */
   size?: "sm" | "md" | "lg";
 
+  /** Whether to show a loading spinner before the label. */
+  loading?: boolean;
   /** Set loading state automatically based on the `@click` promise state. */
   loadingAuto?: boolean;
 
@@ -52,9 +60,7 @@ export interface ButtonProps extends UseComponentIconsProps {
 }
 
 export interface ButtonSlots {
-  leading(): any;
   default(): any;
-  trailing(): any;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -81,20 +87,11 @@ async function onClickWrapper(event: MouseEvent) {
   }
 }
 
-const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(
-  computed(() => ({
-    ...props,
-    loading: isLoading.value,
-    trailingIcon: props.trailingIcon
-      ? props.trailingIcon
-      : !props.trailing && isExternalHref(props.href)
-        ? "link-external"
-        : undefined,
-  })),
-);
-
-const isLeadingSpinning = computed(() => isLoading.value && isLeading.value);
-const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value && isTrailing.value);
+const leadingIcon = computed(() => (isLoading.value ? "loader-circle" : props.icon));
+const trailingIcon = computed(() => {
+  if (props.trailingIcon) return props.trailingIcon;
+  return !props.square && isExternalHref(props.href) ? "link-external" : undefined;
+});
 </script>
 
 <template>
@@ -115,29 +112,25 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
     ]"
     @click="onClickWrapper"
   >
-    <slot name="leading">
-      <Icon
-        v-if="isLeading && leadingIconName"
-        aria-hidden="true"
-        :name="leadingIconName"
-        data-slot="button-leading-icon"
-        :class="[$style.leadingIcon, { [$style.loading]: isLeadingSpinning }]"
-      />
-    </slot>
+    <Icon
+      v-if="leadingIcon"
+      aria-hidden="true"
+      :name="leadingIcon"
+      data-slot="button-leading-icon"
+      :class="[$style.leadingIcon, { [$style.loading]: isLoading }]"
+    />
 
     <slot>
       <span v-if="label" data-slot="button-label" :class="$style.label">{{ label }}</span>
     </slot>
 
-    <slot name="trailing">
-      <Icon
-        v-if="isTrailing && trailingIconName"
-        aria-hidden="true"
-        :name="trailingIconName"
-        data-slot="button-trailing-icon"
-        :class="[$style.trailingIcon, { [$style.loading]: isTrailingSpinning }]"
-      />
-    </slot>
+    <Icon
+      v-if="trailingIcon"
+      aria-hidden="true"
+      :name="trailingIcon"
+      data-slot="button-trailing-icon"
+      :class="$style.trailingIcon"
+    />
   </component>
 </template>
 
@@ -430,10 +423,6 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
 .trailing-icon {
   flex-shrink: 0;
 
-  &.loading {
-    animation: var(--animate-spin);
-  }
-
   .size-sm > & {
     width: calc(var(--spacing) * 3);
     height: calc(var(--spacing) * 3);
@@ -448,6 +437,10 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
   }
+}
+
+.leading-icon.loading {
+  animation: var(--animate-spin);
 }
 
 .label {

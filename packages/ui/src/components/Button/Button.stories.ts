@@ -5,6 +5,7 @@ import preview from "~storybook/preview.ts";
 import Button from "./Button.vue";
 import ButtonColorsAndVariants from "./stories/ButtonColorsAndVariants.vue";
 import ButtonFieldGroup from "./stories/ButtonFieldGroup.vue";
+import ButtonIcons from "./stories/ButtonIcons.vue";
 import ButtonLinks from "./stories/ButtonLinks.vue";
 import ButtonSquare from "./stories/ButtonSquare.vue";
 
@@ -31,6 +32,13 @@ export const ColorsAndVariants = meta.story({
   render: () => ({
     components: { ButtonColorsAndVariants },
     template: `<ButtonColorsAndVariants />`,
+  }),
+});
+
+export const Icons = meta.story({
+  render: () => ({
+    components: { ButtonIcons },
+    template: `<ButtonIcons />`,
   }),
 });
 
