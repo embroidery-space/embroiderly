@@ -53,7 +53,6 @@ watch(
 </script>
 
 <template>
-  <!-- `mousedown` stops here because the splitter's resize handles hit-test it on `body` by coordinates, regardless of the top layer. -->
   <!-- Everything outside an open modal dialog is inert, so the region moves into the dialog. -->
   <Teleport :to="topmostDialog ?? 'body'" :disabled="!topmostDialog">
     <section
@@ -67,7 +66,6 @@ watch(
       @pointerleave="hoveredElement = null"
       @focusin="onFocusin"
       @focusout="focusedElement = null"
-      @mousedown.stop
     >
       <TransitionGroup :leave-active-class="$style.leaving" @before-leave="onBeforeLeave">
         <Toast

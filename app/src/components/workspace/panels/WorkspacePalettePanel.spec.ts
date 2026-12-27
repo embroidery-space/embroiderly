@@ -44,15 +44,9 @@ const WorkspacePalettePanelWrapper = defineComponent({
   inheritAttrs: false,
   template: `
     <App>
-      <Splitter direction="horizontal" style="width: 100%; height: 100%">
-        <WorkspacePalettePanel
-          v-bind="$attrs"
-          collapsible
-          :collapsed-size="10"
-          :min-size="20"
-          :default-size="30"
-        />
-        <SplitterPanel :default-size="70" />
+      <Splitter style="width: 100%; height: 100%">
+        <WorkspacePalettePanel v-bind="$attrs" />
+        <SplitterPanel fill />
       </Splitter>
     </App>
   `,
@@ -167,6 +161,17 @@ describe("WorkspacePalettePanel", () => {
       await expect.element(screen.getByRole("button", { name: "Edit Palette" })).toBeVisible();
 
       expect(useEditorStateStore().paletteMode).toBe(PaletteMode.Regular);
+    });
+
+    test("expands the panel for editing and restores the collapsed state afterwards", async () => {
+      const screen = await renderPanel({ editorState: { palettePanelCollapsed: true } });
+      const editorState = useEditorStateStore();
+
+      await userEvent.click(screen.getByRole("button", { name: "Edit Palette" }));
+      await expect.poll(() => editorState.palettePanelCollapsed).toBe(false);
+
+      await userEvent.click(screen.getByRole("button", { name: "Save Palette" }));
+      await expect.poll(() => editorState.palettePanelCollapsed).toBe(true);
     });
   });
 

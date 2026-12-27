@@ -1,6 +1,6 @@
 // Layout.
 export { default as App, type AppProps } from "./App/App.vue";
-export { default as Splitter, type SplitterProps, type SplitterEmits } from "./Splitter/Splitter.vue";
+export { default as Splitter } from "./Splitter/Splitter.vue";
 export {
   default as SplitterPanel,
   type SplitterPanelProps,

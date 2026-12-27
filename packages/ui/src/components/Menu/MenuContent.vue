@@ -326,10 +326,6 @@ async function onToggle(event: Event) {
 </script>
 
 <template>
-  <!--
-    `mousedown` stops here because the splitter's resize handles hit-test `mousedown` on `body` by coordinates and DOM order.
-    That test doesn't know the top layer, so a press on an item over a handle would start a resize instead of a click.
-  -->
   <div
     :id="id"
     ref="content"
@@ -343,7 +339,6 @@ async function onToggle(event: Event) {
     @focusin="onFocusin"
     @focusout="onFocusout"
     @toggle="onToggle"
-    @mousedown.stop
   >
     <template v-if="rendered">
       <div

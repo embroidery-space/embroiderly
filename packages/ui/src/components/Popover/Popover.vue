@@ -134,10 +134,6 @@ onUpdated(updateTrigger);
   <span ref="root" data-slot="popover" :class="$style.popover" @keydown="onKeydown">
     <slot :open="open" :pinned="pinned" />
 
-    <!--
-      `mousedown` stops here because the splitter's resize handles hit-test `mousedown` on `body` by coordinates and DOM order.
-      That test does not know the top layer, so a press inside the popover over a handle would start a resize instead of a click.
-    -->
     <div
       :id="contentId"
       ref="popover"
@@ -149,7 +145,6 @@ onUpdated(updateTrigger);
       :class="$style.popoverContent"
       @beforetoggle="onBeforeToggle"
       @toggle="onToggle"
-      @mousedown.stop
     >
       <slot v-if="rendered" name="content" :close="() => (open = false)" />
     </div>

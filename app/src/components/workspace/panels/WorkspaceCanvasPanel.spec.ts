@@ -16,15 +16,9 @@ const WorkspaceCanvasPanelWrapper = defineComponent({
   inheritAttrs: false,
   template: `
     <App>
-      <Splitter direction="horizontal" style="width: 100%; height: 100%">
-        <SplitterPanel :default-size="70" />
-        <WorkspaceCanvasPanel
-          v-bind="$attrs"
-          collapsible
-          :collapsed-size="10"
-          :min-size="20"
-          :default-size="30"
-        />
+      <Splitter style="width: 100%; height: 100%">
+        <SplitterPanel fill />
+        <WorkspaceCanvasPanel v-bind="$attrs" />
       </Splitter>
     </App>
   `,

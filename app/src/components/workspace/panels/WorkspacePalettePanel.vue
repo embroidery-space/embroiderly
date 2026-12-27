@@ -1,16 +1,9 @@
 <script setup lang="ts">
-import {
-  Button,
-  ButtonIcon,
-  ContextMenu,
-  DropdownMenu,
-  SplitterPanel,
-  useForwardPropsEmits,
-  useToast,
-} from "@embroiderly/ui";
-import type { ContextMenuItem, DropdownMenuItem, SplitterPanelProps, SplitterPanelEmits } from "@embroiderly/ui";
+import { Button, ButtonIcon, ContextMenu, DropdownMenu, SplitterPanel, useToast } from "@embroiderly/ui";
+import type { ContextMenuItem, DropdownMenuItem } from "@embroiderly/ui";
 
-import { computed, reactive, ref, useTemplateRef, watch } from "vue";
+import { storeToRefs } from "pinia";
+import { computed, reactive, ref, watch } from "vue";
 
 import { PaletteCatalog, PaletteDisplaySettings, PaletteList, PaletteListItem } from "~/components/palette/";
 import { StitchSymbols } from "~/components/symbols/";
@@ -18,26 +11,14 @@ import { useI18n } from "~/composables/";
 import { PaletteItem, PaletteSettings, SortPaletteBy, Symbol } from "~/lib/pattern/";
 import { PaletteMode, useEditorStateStore, usePatternStore } from "~/stores/";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspacePalettePanelProps extends SplitterPanelProps {}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspacePalettePanelEmits extends SplitterPanelEmits {}
-
-const props = defineProps<WorkspacePalettePanelProps>();
-const emits = defineEmits<WorkspacePalettePanelEmits>();
-
-const splitterPanelProps = useForwardPropsEmits(props, emits);
-
 const editorStateStore = useEditorStateStore();
 const patternStore = usePatternStore();
+
+const { palettePanelCollapsed: collapsed } = storeToRefs(editorStateStore);
 
 const { fluent } = useI18n();
 const toast = useToast();
 
-const panel = useTemplateRef("panel");
-
-const collapsed = computed(() => editorStateStore.palettePanelCollapsed);
 const disabled = computed(() => patternStore.pattern.isNil);
 const paletteIsEmpty = computed(() => patternStore.pattern.palette.length === 0);
 
@@ -254,6 +235,7 @@ const palettePanelsMenuOptions = computed<DropdownMenuItem[]>(() => [
   },
 ]);
 
+let collapsedBeforeEditing = false;
 watch(
   () => editorStateStore.paletteMode,
   async (value) => {
@@ -264,19 +246,16 @@ watch(
       await updatePaletteDisplaySettings();
 
       // Restore collapsed state when exiting editing mode.
-      if (editorStateStore.palettePanelCollapsed) panel.value?.collapse();
+      if (collapsedBeforeEditing) collapsed.value = true;
+      collapsedBeforeEditing = false;
     } else {
       // Forcibly expand the panel and open the palette catalog when entering editing mode.
-      panel.value?.expand();
+      collapsedBeforeEditing = collapsed.value;
+      collapsed.value = false;
       sectionVisibility.paletteCatalog = true;
     }
   },
 );
-
-watch(collapsed, (value) => {
-  if (value) panel.value?.collapse();
-  else panel.value?.expand();
-});
 
 function handleSetSymbol({ fontFamily, codePoint }: { fontFamily: string; codePoint: number }) {
   if (editorStateStore.selectedPaletteItemIndex === undefined) {
@@ -344,11 +323,15 @@ async function updatePaletteDisplaySettings() {
 
 <template>
   <SplitterPanel
-    ref="panel"
-    v-bind="splitterPanelProps"
+    v-model:collapsed="collapsed"
+    collapsible
+    min-size="12rem"
+    :default-size="editorStateStore.palettePanelSize"
+    collapsed-size="2.25rem"
     tabindex="-1"
     :class="[$style.panel, { [$style.editing]: editorStateStore.paletteMode === PaletteMode.Editing }]"
-    :style="{ overflow: collapsed ? undefined : 'visible clip' }"
+    :style="{ overflow: collapsed ? 'hidden' : 'visible clip' }"
+    @resize="editorStateStore.palettePanelSize = $event"
     @keydown.escape="editorStateStore.paletteMode = PaletteMode.Regular"
   >
     <ContextMenu

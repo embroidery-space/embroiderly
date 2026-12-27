@@ -195,11 +195,7 @@ function onKeydown(event: KeyboardEvent) {
       />
     </button>
 
-    <!--
-      A press inside the popup must not move focus away from the trigger.
-      It also stops here because the splitter's resize handles hit-test `mousedown` on `body` by coordinates and DOM order.
-      That test doesn't know the top layer, so a press on an option over a handle would start a resize instead of a click.
-    -->
+    <!-- A press inside the popup must not move focus away from the trigger. -->
     <div
       :id="contentId"
       ref="content"
@@ -208,7 +204,7 @@ function onKeydown(event: KeyboardEvent) {
       :class="$style.selectContent"
       @beforetoggle="onBeforeToggle"
       @toggle="onToggle"
-      @mousedown.stop.prevent
+      @mousedown.prevent
     >
       <Listbox
         v-if="rendered"

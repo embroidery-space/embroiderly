@@ -372,8 +372,8 @@ onUnmounted(() => service.destroy());
         />
       </div>
 
-      <Splitter direction="horizontal" :class="$style.splitter">
-        <SplitterPanel v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Preview" :min-size="10">
+      <Splitter :class="$style.splitter">
+        <SplitterPanel v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Preview" fill min-size="10rem">
           <TypstEditor
             ref="typst-editor"
             v-model="pdf.template"
@@ -385,7 +385,8 @@ onUnmounted(() => service.destroy());
 
         <SplitterPanel
           v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Code"
-          :min-size="10"
+          fill
+          min-size="10rem"
           :class="$style.previewPanel"
         >
           <BlockUI :blocked="previewInProgress" :class="$style.previewContent">

@@ -1,43 +1,23 @@
 <script setup lang="ts">
-import {
-  ButtonIcon,
-  Popover,
-  Separator,
-  SplitterPanel,
-  Toggle,
-  ToggleGroup,
-  useConfirm,
-  useForwardPropsEmits,
-} from "@embroiderly/ui";
-import type { SplitterPanelProps, SplitterPanelEmits, ToggleGroupItem } from "@embroiderly/ui";
+import { ButtonIcon, Popover, Separator, SplitterPanel, Toggle, ToggleGroup, useConfirm } from "@embroiderly/ui";
+import type { ToggleGroupItem } from "@embroiderly/ui";
 
-import { computed, useTemplateRef, watch } from "vue";
+import { storeToRefs } from "pinia";
+import { computed } from "vue";
 
 import { CanvasLayers } from "~/components/canvas/";
 import { useI18n } from "~/composables/";
 import { DisplayMode } from "~/lib/pattern/";
 import { useEditorStateStore, usePatternStore } from "~/stores/";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspaceCanvasPanelProps extends SplitterPanelProps {}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspaceCanvasPanelEmits extends SplitterPanelEmits {}
-
-const props = defineProps<WorkspaceCanvasPanelProps>();
-const emits = defineEmits<WorkspaceCanvasPanelEmits>();
-
-const splitterPanelProps = useForwardPropsEmits(props, emits);
-
 const editorStateStore = useEditorStateStore();
 const patternStore = usePatternStore();
+
+const { canvasPanelCollapsed: collapsed } = storeToRefs(editorStateStore);
 
 const { fluent } = useI18n();
 const confirm = useConfirm();
 
-const panel = useTemplateRef("panel");
-
-const collapsed = computed(() => editorStateStore.canvasPanelCollapsed);
 const disabled = computed(() => patternStore.pattern.isNil);
 
 const displayMode = computed({
@@ -93,15 +73,19 @@ async function handleRemoveLayer(index: number) {
     editorStateStore.selectedLayerIndex = patternStore.pattern.layers.positions[0]!;
   }
 }
-
-watch(collapsed, (value) => {
-  if (value) panel.value?.collapse();
-  else panel.value?.expand();
-});
 </script>
 
 <template>
-  <SplitterPanel ref="panel" v-bind="splitterPanelProps" tabindex="-1" :class="$style.panel">
+  <SplitterPanel
+    v-model:collapsed="collapsed"
+    collapsible
+    min-size="12rem"
+    :default-size="editorStateStore.canvasPanelSize"
+    collapsed-size="2.25rem"
+    tabindex="-1"
+    :class="$style.panel"
+    @resize="editorStateStore.canvasPanelSize = $event"
+  >
     <div :class="$style.root">
       <ToggleGroup
         v-model="displayMode"
