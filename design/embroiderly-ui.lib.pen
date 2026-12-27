@@ -14281,6 +14281,548 @@
     },
     {
       "type": "page",
+      "id": "WqeQx",
+      "name": "Form/InputDimensions",
+      "children": [
+        {
+          "type": "variants",
+          "id": "zxwDn",
+          "x": 0,
+          "y": 0,
+          "name": "InputDimensions",
+          "context": "Switch `locked` to show whether the aspect ratio is locked. The fields are `FormField`s with an `InputNumber` each, so change labels and values on them.",
+          "width": 880,
+          "height": 208,
+          "layout": "none",
+          "reusable": {
+            "orientation": [
+              "horizontal",
+              "vertical"
+            ],
+            "locked": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "kpGVp",
+              "x": 0,
+              "y": 0,
+              "name": "horizontal / locked false",
+              "width": 420,
+              "reusable": {
+                "orientation": "horizontal",
+                "locked": "false"
+              },
+              "gap": "$spacing-2",
+              "alignItems": "end",
+              "children": [
+                {
+                  "id": "w6vCP",
+                  "type": "ref",
+                  "ref": "F4D1A",
+                  "name": "Width",
+                  "width": "fill_container",
+                  "descendants": {
+                    "M2LOk": {
+                      "content": "Width"
+                    },
+                    "tk1a3": {
+                      "enabled": false
+                    },
+                    "t8SZE": {
+                      "enabled": false
+                    },
+                    "l6yfB2": {
+                      "children": [
+                        {
+                          "id": "hi8fL",
+                          "type": "ref",
+                          "ref": "u5naup",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ZuQLT": {
+                              "content": "800"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "zw3Uy",
+                  "name": "Lock Area",
+                  "padding": [
+                    0,
+                    0,
+                    "$spacing-0.5",
+                    0
+                  ],
+                  "children": [
+                    {
+                      "id": "cm1Df",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Lock Button",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "BGEVz": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "unlink"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bvDOz",
+                  "type": "ref",
+                  "ref": "F4D1A",
+                  "name": "Height",
+                  "width": "fill_container",
+                  "descendants": {
+                    "M2LOk": {
+                      "content": "Height"
+                    },
+                    "tk1a3": {
+                      "enabled": false
+                    },
+                    "t8SZE": {
+                      "enabled": false
+                    },
+                    "l6yfB2": {
+                      "children": [
+                        {
+                          "id": "yeKgZ",
+                          "type": "ref",
+                          "ref": "u5naup",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ZuQLT": {
+                              "content": "600"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "g5ozUL",
+              "x": 460,
+              "y": 0,
+              "name": "horizontal / locked true",
+              "width": 420,
+              "reusable": {
+                "orientation": "horizontal",
+                "locked": "true"
+              },
+              "gap": "$spacing-2",
+              "alignItems": "end",
+              "children": [
+                {
+                  "id": "KgA93",
+                  "type": "ref",
+                  "ref": "F4D1A",
+                  "name": "Width",
+                  "width": "fill_container",
+                  "descendants": {
+                    "M2LOk": {
+                      "content": "Width"
+                    },
+                    "tk1a3": {
+                      "enabled": false
+                    },
+                    "t8SZE": {
+                      "enabled": false
+                    },
+                    "l6yfB2": {
+                      "children": [
+                        {
+                          "id": "BCVfM",
+                          "type": "ref",
+                          "ref": "u5naup",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ZuQLT": {
+                              "content": "800"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "qC2Ts",
+                  "name": "Lock Area",
+                  "padding": [
+                    0,
+                    0,
+                    "$spacing-0.5",
+                    0
+                  ],
+                  "children": [
+                    {
+                      "id": "TK2Ud",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Lock Button",
+                      "variant": {
+                        "color": "primary",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "OW9ts": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "link"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "snmmz",
+                  "type": "ref",
+                  "ref": "F4D1A",
+                  "name": "Height",
+                  "width": "fill_container",
+                  "descendants": {
+                    "M2LOk": {
+                      "content": "Height"
+                    },
+                    "tk1a3": {
+                      "enabled": false
+                    },
+                    "t8SZE": {
+                      "enabled": false
+                    },
+                    "l6yfB2": {
+                      "children": [
+                        {
+                          "id": "La69f",
+                          "type": "ref",
+                          "ref": "u5naup",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ZuQLT": {
+                              "content": "600"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ilVVK",
+              "x": 0,
+              "y": 88,
+              "name": "vertical / locked false",
+              "width": 420,
+              "reusable": {
+                "orientation": "vertical",
+                "locked": "false"
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "U6W8TV",
+                  "name": "Lock Area",
+                  "height": "fill_container",
+                  "padding": [
+                    0,
+                    "$spacing-1",
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "Md9OI",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Lock Button",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "BGEVz": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "unlink"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M7MgRP",
+                  "name": "Fields",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$spacing-2",
+                  "children": [
+                    {
+                      "id": "x2eOW",
+                      "type": "ref",
+                      "ref": "F4D1A",
+                      "name": "Width",
+                      "width": "fill_container",
+                      "descendants": {
+                        "M2LOk": {
+                          "content": "Width"
+                        },
+                        "tk1a3": {
+                          "enabled": false
+                        },
+                        "t8SZE": {
+                          "enabled": false
+                        },
+                        "l6yfB2": {
+                          "children": [
+                            {
+                              "id": "Fo7db",
+                              "type": "ref",
+                              "ref": "u5naup",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ZuQLT": {
+                                  "content": "800"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "sDVkm",
+                      "type": "ref",
+                      "ref": "F4D1A",
+                      "name": "Height",
+                      "width": "fill_container",
+                      "descendants": {
+                        "M2LOk": {
+                          "content": "Height"
+                        },
+                        "tk1a3": {
+                          "enabled": false
+                        },
+                        "t8SZE": {
+                          "enabled": false
+                        },
+                        "l6yfB2": {
+                          "children": [
+                            {
+                              "id": "s3lSE",
+                              "type": "ref",
+                              "ref": "u5naup",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ZuQLT": {
+                                  "content": "600"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "relgt",
+              "x": 460,
+              "y": 88,
+              "name": "vertical / locked true",
+              "width": 420,
+              "reusable": {
+                "orientation": "vertical",
+                "locked": "true"
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yzm7b",
+                  "name": "Lock Area",
+                  "height": "fill_container",
+                  "padding": [
+                    0,
+                    "$spacing-1",
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "dVRlw",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Lock Button",
+                      "variant": {
+                        "color": "primary",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "OW9ts": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "link"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v4l6b",
+                  "name": "Fields",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$spacing-2",
+                  "children": [
+                    {
+                      "id": "Fw56x",
+                      "type": "ref",
+                      "ref": "F4D1A",
+                      "name": "Width",
+                      "width": "fill_container",
+                      "descendants": {
+                        "M2LOk": {
+                          "content": "Width"
+                        },
+                        "tk1a3": {
+                          "enabled": false
+                        },
+                        "t8SZE": {
+                          "enabled": false
+                        },
+                        "l6yfB2": {
+                          "children": [
+                            {
+                              "id": "jMOOB",
+                              "type": "ref",
+                              "ref": "u5naup",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ZuQLT": {
+                                  "content": "800"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "XxN5f",
+                      "type": "ref",
+                      "ref": "F4D1A",
+                      "name": "Height",
+                      "width": "fill_container",
+                      "descendants": {
+                        "M2LOk": {
+                          "content": "Height"
+                        },
+                        "tk1a3": {
+                          "enabled": false
+                        },
+                        "t8SZE": {
+                          "enabled": false
+                        },
+                        "l6yfB2": {
+                          "children": [
+                            {
+                              "id": "O21XZ",
+                              "type": "ref",
+                              "ref": "u5naup",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ZuQLT": {
+                                  "content": "600"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "PkDal",
       "name": "Form/InputNumber",
       "children": [

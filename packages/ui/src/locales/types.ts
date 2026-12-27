@@ -37,7 +37,6 @@ export type Messages = {
   };
   inputDimensions: {
     lockAspectRatio: string;
-    unlockAspectRatio: string;
   };
   inputNumber: {
     roleDescription: string;

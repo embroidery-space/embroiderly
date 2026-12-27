@@ -33,7 +33,6 @@ export default Object.freeze<Locale>({
     },
     inputDimensions: {
       lockAspectRatio: "Зафіксувати співвідношення сторін",
-      unlockAspectRatio: "Зняти фіксацію співвідношення сторін",
     },
     inputNumber: {
       roleDescription: "Числове поле",

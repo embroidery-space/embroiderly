@@ -33,7 +33,6 @@ export default Object.freeze<Locale>({
     },
     inputDimensions: {
       lockAspectRatio: "Lock aspect ratio",
-      unlockAspectRatio: "Unlock aspect ratio",
     },
     inputNumber: {
       roleDescription: "Number field",

@@ -89,8 +89,8 @@ const imageImportOptions = reactive<Required<ImageImportOptions>>({
 });
 
 const patternSizeBounds = computed<{ width: ValueBounds; height: ValueBounds }>(() => {
-  const width = { min: 1, max: imageDimensions.value[1] };
-  const height = { min: 1, max: imageDimensions.value[0] };
+  const width = { min: 1, max: imageDimensions.value[0] };
+  const height = { min: 1, max: imageDimensions.value[1] };
   return { width, height };
 });
 const paletteSizeBounds = computed<ValueBounds>(() => {
@@ -176,8 +176,18 @@ onUnmounted(() => service.destroy());
             v-model:height="imageImportOptions.patternSize[1]"
             :width-field-options="{ label: $t('fabric-width') }"
             :height-field-options="{ label: $t('fabric-height') }"
-            :width-input-options="{ increment: false, decrement: false, ...patternSizeBounds.width }"
-            :height-input-options="{ increment: false, decrement: false, ...patternSizeBounds.height }"
+            :width-input-options="{
+              increment: false,
+              decrement: false,
+              formatOptions: { maximumFractionDigits: 0 },
+              ...patternSizeBounds.width,
+            }"
+            :height-input-options="{
+              increment: false,
+              decrement: false,
+              formatOptions: { maximumFractionDigits: 0 },
+              ...patternSizeBounds.height,
+            }"
             :aspect-ratio="imageDimensions[0] / imageDimensions[1]"
           />
 
