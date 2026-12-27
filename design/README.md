@@ -185,9 +185,9 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Select</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
       <td></td>
+      <td>Only the trigger, the menu appears dynamically.</td>
     </tr>
     <tr>
       <td>SplitToggle</td>

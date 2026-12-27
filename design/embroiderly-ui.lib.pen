@@ -14012,6 +14012,7 @@
                     "wrpvN",
                     "u5naup",
                     "Z78Od",
+                    "Vq1wz",
                     "NkXUr",
                     "mgvxI",
                     "coEel",
@@ -15200,6 +15201,168 @@
                     },
                     "XDsnH": {
                       "content": "Description 3"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "zHEdp",
+      "name": "Form/Select",
+      "children": [
+        {
+          "type": "variants",
+          "id": "Vq1wz",
+          "x": 0,
+          "y": 0,
+          "name": "Select",
+          "context": "The hidden `Placeholder` layer shows the trigger with no value selected. Enable it and disable `Value` on the instance.",
+          "width": 512,
+          "height": 32,
+          "layout": "none",
+          "reusable": {
+            "variant": [
+              "subtle",
+              "outline"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "qRArb",
+              "x": 0,
+              "y": 0,
+              "name": "subtle",
+              "width": 240,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-elevated",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "subtle"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "b2mWg",
+                  "name": "Value",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Lorem ipsum"
+                },
+                {
+                  "type": "text",
+                  "id": "mqMZ0",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Placeholder",
+                  "enabled": false,
+                  "fill": "$text-color-muted",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Select an option"
+                },
+                {
+                  "id": "HzpIH",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Trailing Icon",
+                  "variant": {
+                    "name": "chevron-down"
+                  },
+                  "width": 20,
+                  "height": 20,
+                  "descendants": {
+                    "QGgdL": {
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$text-color-muted"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cO99M",
+              "x": 272,
+              "y": 0,
+              "name": "outline",
+              "width": 240,
+              "stroke": "$border-color-accented",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "fill": "$background-color-default",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "variant": "outline"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lhlrl",
+                  "name": "Value",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Lorem ipsum"
+                },
+                {
+                  "type": "text",
+                  "id": "c9CjYX",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Placeholder",
+                  "enabled": false,
+                  "fill": "$text-color-muted",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Select an option"
+                },
+                {
+                  "id": "ZZVLB",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Trailing Icon",
+                  "variant": {
+                    "name": "chevron-down"
+                  },
+                  "width": 20,
+                  "height": 20,
+                  "descendants": {
+                    "QGgdL": {
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$text-color-muted"
                     }
                   }
                 }
