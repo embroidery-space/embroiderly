@@ -15,6 +15,7 @@ import { cloneVNode, computed, onScopeDispose, ref, shallowRef, useId, useTempla
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverSide } from "../../composables/useAnchoredPopover.ts";
 import { useHoverIntent } from "../../composables/useHoverIntent.ts";
+import { waitForAnimations } from "../../utils/animation.ts";
 import { parseShortcutDisplay } from "../../utils/shortcut.ts";
 import Kbd from "../Kbd/Kbd.vue";
 
@@ -115,7 +116,7 @@ watch(
 async function onToggle(event: Event) {
   if ((event as ToggleEvent).newState !== "closed") return;
 
-  await Promise.allSettled(content.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  await waitForAnimations(content.value);
   if (!visible.value) rendered.value = false;
 }
 

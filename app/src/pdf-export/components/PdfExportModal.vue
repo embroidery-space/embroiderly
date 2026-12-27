@@ -37,8 +37,6 @@ import TypstEditor from "./TypstEditor.vue";
 import TypstSettings from "./TypstSettings.vue";
 import TypstToolbar from "./TypstToolbar.vue";
 
-const open = defineModel<boolean>("open", { default: false });
-
 const patternStore = usePatternStore();
 const patternFileStore = usePatternFileStore();
 const settingsStore = useSettingsStore();
@@ -69,19 +67,16 @@ const isDark = computed(() => {
   return settingsStore.ui.theme === "system" ? prefersDark.value : settingsStore.ui.theme === "dark";
 });
 
-let forceClosing = false;
-watch(open, async (value) => {
-  if (value || forceClosing || !isDirty.value) return;
-
-  open.value = true; // Reka UI flips this to `false` on its own; revert immediately.
+/** Asks whether to save the unsaved changes, if there are any. */
+async function confirmClose() {
+  if (!isDirty.value) return true;
 
   const accepted = await confirm.open(fluent.$ta("pdf-export-unsaved-changes")).result;
-  if (accepted === undefined) return;
-  else if (accepted) await patternStore.updatePatternPdf(pdf.value);
+  if (accepted === undefined) return false;
+  if (accepted) await patternStore.updatePatternPdf(pdf.value);
 
-  forceClosing = true;
-  open.value = false;
-});
+  return true;
+}
 
 watch(
   () => pdf.value.template,
@@ -283,7 +278,7 @@ onUnmounted(() => service.destroy());
 </script>
 
 <template>
-  <Dialog v-model:open="open" fullscreen :dismissible="false" :title="$t('pdf-export')" :class="$style.dialog">
+  <Dialog fullscreen :dismissible="false" :title="$t('pdf-export')" :before-close="confirmClose" :class="$style.dialog">
     <template #body>
       <div :class="$style.aside">
         <Toggle
@@ -413,7 +408,7 @@ onUnmounted(() => service.destroy());
 </template>
 
 <style module>
-.dialog[data-slot="content"] > [data-slot="body"] {
+.dialog[data-slot="dialog"] > [data-slot="dialog-body"] {
   display: grid;
   grid-template: "aside settings toolbar" auto "aside settings main" 1fr / auto auto 1fr;
 

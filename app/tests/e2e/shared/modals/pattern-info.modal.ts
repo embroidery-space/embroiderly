@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Pattern Info_ modal. */
 export class PatternInfoModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="Pattern Information"]]`);
+    super(`//dialog[.//h2[text()="Pattern Information"]]`);
   }
 
   /** Opens the Pattern Info modal by clicking Pattern -> Pattern Information. */

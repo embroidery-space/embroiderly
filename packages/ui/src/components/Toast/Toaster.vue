@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useWindowFocus } from "@vueuse/core";
-import { computed, onMounted, shallowRef, useTemplateRef } from "vue";
+import { computed, onMounted, shallowRef, useTemplateRef, watch } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
+import { topmostDialog } from "../../composables/useModalDialog.ts";
 import { useToast } from "../../composables/useToast.ts";
 
 import Toast from "./Toast.vue";
@@ -38,45 +39,52 @@ function onBeforeLeave(toast: Element) {
 
 // The region stays open while it's empty, because screen readers only announce changes in a live region that already exists.
 onMounted(() => region.value?.showPopover());
+
+// The browser hides a popover when it moves in the DOM, and doesn't report that the pointer and focus left it.
+watch(
+  topmostDialog,
+  () => {
+    hoveredElement.value = null;
+    focusedElement.value = null;
+    region.value?.showPopover();
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
-  <!--
-    `pointerdown` stops here because a modal Reka dialog listens for it on `document` and closes on a press outside.
-    `mousedown` stops here because the splitter's resize handles hit-test it on `body` by coordinates, regardless of the top layer.
-  -->
-  <section
-    ref="region"
-    popover="manual"
-    :aria-label="locale.messages.toast.region"
-    aria-live="polite"
-    data-slot="toaster"
-    :class="$style.toaster"
-    @pointerover="hoveredElement = $event.target as Element"
-    @pointerleave="hoveredElement = null"
-    @focusin="onFocusin"
-    @focusout="focusedElement = null"
-    @pointerdown.stop
-    @mousedown.stop
-  >
-    <TransitionGroup :leave-active-class="$style.leaving" @before-leave="onBeforeLeave">
-      <Toast
-        v-for="{ id, ...toast } of toasts"
-        :key="id"
-        v-bind="toast"
-        :paused="isPaused"
-        :class="$style.toast"
-        @close="remove(id)"
-      />
-    </TransitionGroup>
-  </section>
+  <!-- `mousedown` stops here because the splitter's resize handles hit-test it on `body` by coordinates, regardless of the top layer. -->
+  <!-- Everything outside an open modal dialog is inert, so the region moves into the dialog. -->
+  <Teleport :to="topmostDialog ?? 'body'" :disabled="!topmostDialog">
+    <section
+      ref="region"
+      popover="manual"
+      :aria-label="locale.messages.toast.region"
+      aria-live="polite"
+      data-slot="toaster"
+      :class="$style.toaster"
+      @pointerover="hoveredElement = $event.target as Element"
+      @pointerleave="hoveredElement = null"
+      @focusin="onFocusin"
+      @focusout="focusedElement = null"
+      @mousedown.stop
+    >
+      <TransitionGroup :leave-active-class="$style.leaving" @before-leave="onBeforeLeave">
+        <Toast
+          v-for="{ id, ...toast } of toasts"
+          :key="id"
+          v-bind="toast"
+          :paused="isPaused"
+          :class="$style.toast"
+          @close="remove(id)"
+        />
+      </TransitionGroup>
+    </section>
+  </Teleport>
 </template>
 
 <style module>
 .toaster {
-  /* A modal Reka dialog sets `pointer-events: none` on `body`. */
-  pointer-events: auto;
-
   position: fixed;
   inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4) auto;
 

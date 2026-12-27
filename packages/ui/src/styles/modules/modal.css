@@ -1,0 +1,63 @@
+/* The surface, the backdrop and the enter/exit transition of a modal `<dialog>`. */
+.modal {
+  scale: 0.95;
+
+  overflow: visible;
+
+  max-width: 90%;
+  max-height: 90%;
+  margin: auto;
+  border-radius: var(--radius-lg);
+
+  color: var(--text-color-default);
+
+  opacity: 0%;
+  background-color: var(--background-color-default);
+  box-shadow:
+    0 0 0 1px var(--border-color-default),
+    var(--shadow-lg);
+
+  transition-timing-function: var(--ease-in);
+  transition-duration: 200ms;
+  transition-property: opacity, scale, display, overlay;
+  transition-behavior: allow-discrete;
+
+  &::backdrop {
+    opacity: 0%;
+    background-color: color-mix(in oklab, var(--background-color-elevated) 75%, transparent);
+
+    transition-timing-function: var(--ease-in);
+    transition-duration: 200ms;
+    transition-property: opacity, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+
+  &[open] {
+    /* A scale other than `none` would make the dialog the containing block of its fixed descendants. */
+    scale: none;
+
+    opacity: 100%;
+
+    transition-timing-function: var(--ease-out);
+
+    @starting-style {
+      scale: 0.95;
+
+      opacity: 0%;
+    }
+  }
+
+  &[open]::backdrop {
+    opacity: 100%;
+
+    transition-timing-function: var(--ease-out);
+
+    @starting-style {
+      opacity: 0%;
+    }
+  }
+
+  &:focus {
+    outline-style: none;
+  }
+}

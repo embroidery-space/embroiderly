@@ -208,7 +208,9 @@ describe("FabricColorsModal", () => {
       await userEvent.click(screen.getByRole("button", { name: "Close" }));
 
       await expect.element(screen.getByRole("alertdialog", { name: "Discard Changes" })).toBeVisible();
-      expect(screen.baseElement.querySelector('[data-slot="content"][role="dialog"]')).not.toBeNull();
+      await expect
+        .element(screen.getByRole("dialog", { name: "Fabric Colors", includeHidden: true }))
+        .toBeInTheDocument();
     });
 
     test("accepting the discard confirmation from the header close button closes the modal", async () => {
@@ -219,6 +221,26 @@ describe("FabricColorsModal", () => {
       await userEvent.click(screen.getByRole("button", { name: "Yes" }));
 
       await expect.element(screen.getByRole("dialog", { name: "Fabric Colors" })).not.toBeInTheDocument();
+    });
+
+    // Browsers let a page prevent only the first of several `Esc` presses in a row from closing native dialogs.
+    test("repeated Escape presses never discard unsaved changes", async () => {
+      const screen = await setupTest();
+      const modal = screen.getByRole("dialog", { name: "Fabric Colors", includeHidden: true });
+      const confirmDialog = screen.getByRole("alertdialog", { name: "Discard Changes" });
+
+      await userEvent.fill(screen.getByRole("textbox", { name: "Name" }).nth(0), "Snow");
+
+      for (let i = 0; i < 2; i++) {
+        await userEvent.keyboard("{Escape}");
+        await expect.element(confirmDialog).toBeVisible();
+
+        await userEvent.keyboard("{Escape}");
+        await expect.element(confirmDialog).not.toBeInTheDocument();
+        await expect.element(modal).toBeVisible();
+      }
+
+      await expect.element(screen.getByRole("textbox", { name: "Name" }).nth(0)).toHaveValue("Snow");
     });
   });
 

@@ -18,33 +18,33 @@ export function actions(language: Language) {
     async openPatternInfo() {
       await $(`button*=${$t(language, "app-menu-pattern")}`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "pattern-info")}")]`).click();
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "pattern-info")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "pattern-info")}"]]`).waitForDisplayed();
     },
 
     async openGridProperties() {
       await $(`button*=${$t(language, "app-menu-pattern")}`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "grid-properties")}")]`).click();
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "grid-properties")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "grid-properties")}"]]`).waitForDisplayed();
     },
 
     async openFabricProperties() {
       await $(`button*=${$t(language, "app-menu-pattern")}`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "fabric-properties")}")]`).click();
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "fabric-properties")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "fabric-properties")}"]]`).waitForDisplayed();
     },
 
     async openPdfExport() {
       await $(`button*=${$t(language, "app-menu-file")}`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "app-menu-file-export")}")]`).click();
       await $(`//div[@role="menuitem"][contains(., "PDF")]`).click();
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "pdf-export")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "pdf-export")}"]]`).waitForDisplayed();
     },
 
     async openImageImport() {
       await $(`button*=${$t(language, "app-menu-file")}`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "app-menu-file-import")}")]`).click();
       await $(`//div[@role="menuitem"][contains(., "${$t(language, "app-menu-file-import-image")}")]`).click();
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "image-import")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "image-import")}"]]`).waitForDisplayed();
 
       const fileInput = await $(`input[type="file"]`);
 
@@ -64,7 +64,7 @@ export function actions(language: Language) {
 
     async openSettings() {
       await browser.keys(["Control", ","]);
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "settings")}"]]`).waitForDisplayed();
+      await $(`//dialog[.//h2[text()="${$t(language, "settings")}"]]`).waitForDisplayed();
     },
 
     /** Reveals and widens the palette panel so its contents are fully visible in screenshots. */

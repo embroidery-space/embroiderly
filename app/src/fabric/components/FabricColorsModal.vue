@@ -16,7 +16,7 @@ import { insertNodeAt, removeNode, useSortable } from "@vueuse/integrations/useS
 import { isEqual } from "es-toolkit";
 import { useFluent } from "fluent-vue";
 import { v4 as uuidv4 } from "uuid";
-import { computed, nextTick, ref, toRaw, useTemplateRef } from "vue";
+import { computed, nextTick, ref, useTemplateRef } from "vue";
 
 import { useEditor } from "~/composables/";
 import { serializeFabricColors } from "~/lib/pattern/";
@@ -42,28 +42,19 @@ const { files } = useEditor();
 const working = ref<WorkingFabricColor[]>(
   props.colors.map((color) => ({ id: uuidv4(), name: color.name, color: color.hex.slice(1) })),
 );
-const original = ref<WorkingFabricColor[]>(working.value.map((row) => ({ ...row })));
-const isDirty = computed(() => !isEqual(working.value, original.value));
+const original = working.value.map((row) => ({ ...row }));
+const isDirty = computed(() => !isEqual(working.value, original));
 
 const history = useManualRefHistory(working, { clone: true });
 
-/**
- * Closes the modal, after a confirmation when there are unsaved changes.
- *
- * The `Dialog` is controlled, so a close request from it doesn't close it by itself.
- * If the `Dialog` saw `open` go to `false` and back, its modal layer would hide the confirmation dialog from assistive technology.
- */
-async function requestClose() {
-  if (isDirty.value) {
-    const accepted = await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result;
-    if (!accepted) return;
-  }
-  open.value = false;
+/** Asks whether to discard the unsaved changes, if there are any. */
+async function confirmClose() {
+  if (!isDirty.value) return true;
+  return !!(await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result);
 }
 
-async function onUpdateOpen(value: boolean) {
-  if (value) open.value = true;
-  else await requestClose();
+async function cancel() {
+  if (await confirmClose()) open.value = false;
 }
 
 const dialogRef = useTemplateRef<InstanceType<typeof Dialog>>("dialog");
@@ -74,7 +65,7 @@ useShortcuts(
     "Control+Z": () => history.undo(),
     "Control+Y": () => history.redo(),
   },
-  { target: () => dialogRef.value?.contentRef?.$el ?? null },
+  { target: () => dialogRef.value?.contentRef ?? null },
 );
 
 useSortable(rowsRef, [], {
@@ -146,8 +137,6 @@ async function handleSave() {
 
     toast.add({ title: fluent.$t("fabric-colors-save-success"), color: "success" });
 
-    // Clears `isDirty` so the close below doesn't re-prompt.
-    original.value = structuredClone(working.value.map((row) => toRaw(row)));
     open.value = false;
   } catch {
     toast.add({ title: fluent.$t("error"), color: "error" });
@@ -158,11 +147,10 @@ async function handleSave() {
 <template>
   <Dialog
     ref="dialog"
-    :open="open"
+    v-model:open="open"
     :title="$t('fabric-colors')"
-    :dismissible="!isDirty"
+    :before-close="confirmClose"
     :class="$style.dialog"
-    @update:open="onUpdateOpen"
   >
     <template #body>
       <div ref="rows" :class="$style.rows">
@@ -198,7 +186,7 @@ async function handleSave() {
       <!--
         `flex-wrap` keeps this row's min-content width down to its single widest button. Without
         it, the row's forced width (sum of all five controls) blows out the dialog's implicit
-        single grid column below ~480px, since `Dialog.Content` has no `minmax(0, ...)` clamp.
+        single grid column below ~480px, since `Dialog` has no `minmax(0, ...)` clamp.
       -->
       <div :class="$style.actions">
         <Button
@@ -212,7 +200,7 @@ async function handleSave() {
         <Button :label="$t('fabric-colors-restore-default')" color="neutral" variant="link" @click="restoreDefaults" />
 
         <div :class="$style.confirm">
-          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="requestClose" />
+          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="cancel" />
           <Button loading-auto :label="$t('modal-save')" :disabled="!canSave" @click="handleSave" />
         </div>
       </div>
@@ -221,10 +209,10 @@ async function handleSave() {
 </template>
 
 <style module>
-.dialog[data-slot="content"] {
+.dialog[data-slot="dialog"] {
   width: var(--container-xl);
 
-  > [data-slot="footer"] {
+  > [data-slot="dialog-footer"] {
     display: block;
   }
 }

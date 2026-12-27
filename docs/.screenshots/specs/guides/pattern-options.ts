@@ -30,7 +30,7 @@ for (const language of LANGUAGES) {
       await openDemoPattern();
       await openPatternInfo();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "pattern-info")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "pattern-info")}"]]`).saveScreenshot(
         path.join(guideDest(language, "pattern-options"), "pattern-info-modal.png"),
       );
     });
@@ -39,7 +39,7 @@ for (const language of LANGUAGES) {
       await openDemoPattern();
       await openFabricProperties();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "fabric-properties")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "fabric-properties")}"]]`).saveScreenshot(
         path.join(guideDest(language, "pattern-options"), "fabric-modal.png"),
       );
     });
@@ -48,7 +48,7 @@ for (const language of LANGUAGES) {
       await openDemoPattern();
       await openGridProperties();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "grid-properties")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "grid-properties")}"]]`).saveScreenshot(
         path.join(guideDest(language, "pattern-options"), "grid-modal.png"),
       );
     });

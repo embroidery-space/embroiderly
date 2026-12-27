@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Fabric Properties_ modal. */
 export class FabricModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="Fabric Properties"]]`);
+    super(`//dialog[.//h2[text()="Fabric Properties"]]`);
   }
 
   /** Opens the Fabric Properties modal by clicking Pattern -> Fabric Properties. */

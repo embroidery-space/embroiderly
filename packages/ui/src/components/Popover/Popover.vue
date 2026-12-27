@@ -4,6 +4,7 @@ import { onMounted, onUpdated, ref, shallowRef, useId, useTemplateRef, watch, wa
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverSide } from "../../composables/useAnchoredPopover.ts";
+import { waitForAnimations } from "../../utils/animation.ts";
 
 export interface PopoverProps {
   /**
@@ -102,7 +103,7 @@ function onBeforeToggle(event: Event) {
 async function onToggle(event: Event) {
   if ((event as ToggleEvent).newState !== "closed") return;
 
-  await Promise.allSettled(popover.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  await waitForAnimations(popover.value);
   if (!open.value) rendered.value = false;
 }
 

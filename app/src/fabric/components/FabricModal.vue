@@ -35,10 +35,10 @@ async function handleSave() {
 </template>
 
 <style module>
-.dialog[data-slot="content"] {
+.dialog[data-slot="dialog"] {
   width: var(--container-2xl);
 
-  > [data-slot="body"] {
+  > [data-slot="dialog-body"] {
     padding-top: 0;
   }
 }

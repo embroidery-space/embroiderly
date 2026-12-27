@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _New Pattern_ modal. */
 export class PatternCreationModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="New Pattern"]]`, { save: "Create" });
+    super(`//dialog[.//h2[text()="New Pattern"]]`, { save: "Create" });
   }
 
   /** Opens the New Pattern modal by clicking File -> Create. */

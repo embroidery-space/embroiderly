@@ -3,7 +3,6 @@ import { ConfigProvider } from "reka-ui";
 import { provide, toRef, useId } from "vue";
 
 import { localeInjectionKey } from "../../composables/useLocale.ts";
-import { GLOBAL_PORTAL, PORTAL_TARGET_INJECTION_KEY } from "../../composables/usePortal.ts";
 import { provideShortcutsContext } from "../../composables/useShortcuts.ts";
 import type { ShortcutsOptions } from "../../composables/useShortcuts.ts";
 import { locales } from "../../locales/index.ts";
@@ -20,8 +19,6 @@ export interface AppProps {
    * @default "en"
    */
   locale?: string;
-
-  portal?: boolean | string | HTMLElement;
 }
 
 export interface AppSlots {
@@ -30,7 +27,6 @@ export interface AppSlots {
 
 const props = withDefaults(defineProps<AppProps>(), {
   locale: "en",
-  portal: GLOBAL_PORTAL,
 });
 defineSlots<AppSlots>();
 
@@ -38,9 +34,6 @@ provideShortcutsContext(() => props.shortcuts);
 
 const locale = toRef(() => locales[props.locale]!);
 provide(localeInjectionKey, locale);
-
-const portal = toRef(() => props.portal);
-provide(PORTAL_TARGET_INJECTION_KEY, portal);
 </script>
 
 <template>

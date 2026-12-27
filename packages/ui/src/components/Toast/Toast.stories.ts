@@ -1,5 +1,5 @@
 import { delay } from "es-toolkit";
-import { expect, fireEvent, fn, screen, waitFor } from "storybook/test";
+import { expect, fireEvent, fn, screen, waitFor, within } from "storybook/test";
 
 import preview from "~storybook/preview.ts";
 
@@ -270,16 +270,26 @@ export const OverDialog = meta.story({
     // The dialog hides the button from assistive technology and blocks the pointer.
     await fireEvent.click(canvas.getByRole("button", { name: "Add Toast", hidden: true }));
 
-    const toast = canvas.getByRole("alert");
+    const toast = within(dialog).getByRole("alert");
     await expect(toast).toBeVisible();
 
     // The fullscreen dialog covers the whole page, so the toast is at this point only if it is above the dialog.
-    const close = canvas.getByRole("button", { name: "Close" });
+    const close = within(toast).getByRole("button", { name: "Close" });
     const { x, y, width, height } = close.getBoundingClientRect();
     await expect(close.contains(document.elementFromPoint(x + width / 2, y + height / 2))).toBe(true);
+
+    // Everything outside the dialog is inert, so the toast can take focus only inside it.
+    close.focus();
+    await expect(close).toHaveFocus();
 
     await userEvent.click(close);
     await waitFor(() => expect(toast).not.toBeInTheDocument());
     await expect(dialog).toBeVisible();
+
+    // The region leaves the dialog together with its toasts when the dialog closes.
+    await fireEvent.click(canvas.getByRole("button", { name: "Add Toast", hidden: true }));
+    await userEvent.click(within(dialog).getAllByRole("button", { name: "Close" })[0]!);
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    await expect(canvas.getByRole("alert")).toBeVisible();
   },
 });

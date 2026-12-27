@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Settings_ modal. */
 export class SettingsModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="Settings"]]`);
+    super(`//dialog[.//h2[text()="Settings"]]`);
   }
 
   /** Opens the Settings modal via the Ctrl+Comma shortcut. */

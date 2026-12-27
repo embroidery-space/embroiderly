@@ -18,7 +18,7 @@ for (const language of LANGUAGES) {
 
       await $(`button*=${$t(language, "settings-workarea")}`).click();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "settings")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "settings")}"]]`).saveScreenshot(
         path.join(guideDest(language, "working-with-patterns"), "workarea-settings.png"),
       );
     });
@@ -31,7 +31,7 @@ for (const language of LANGUAGES) {
       const checkbox = await $(`aria/${$t(language, "settings-use-palitem-color-for-stitch-tools")}`);
       await browser.execute((el) => el.focus({ focusVisible: true }), checkbox);
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "settings")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "settings")}"]]`).saveScreenshot(
         path.join(guideDest(language, "working-with-patterns"), "tool-color-setting.png"),
       );
     });

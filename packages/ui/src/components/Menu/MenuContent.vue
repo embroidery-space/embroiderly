@@ -10,6 +10,7 @@ import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverPlacement, PopoverSide } from "../../composables/useAnchoredPopover.ts";
 import { useHoverIntent } from "../../composables/useHoverIntent.ts";
 import { useTypeahead } from "../../composables/useTypeahead.ts";
+import { waitForAnimations } from "../../utils/animation.ts";
 import { getLinkRel, isExternalHref } from "../../utils/link.ts";
 import type { LinkTarget } from "../../utils/link.ts";
 import { getListNavigationTarget, isListNavigationKey } from "../../utils/list-navigation.ts";
@@ -319,7 +320,7 @@ function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
 async function onToggle(event: Event) {
   if ((event as ToggleEvent).newState !== "closed") return;
 
-  await Promise.allSettled(content.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  await waitForAnimations(content.value);
   if (!open.value) rendered.value = false;
 }
 </script>

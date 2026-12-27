@@ -5,6 +5,7 @@ import type { ComponentExposed } from "vue-component-type-helpers";
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import { useFormField } from "../../composables/useFormField.ts";
 import { useTypeahead } from "../../composables/useTypeahead.ts";
+import { waitForAnimations } from "../../utils/animation.ts";
 import Icon from "../Icon/Icon.vue";
 import Listbox, { isGroupList } from "../Listbox/Listbox.vue";
 import type { ListboxGroup } from "../Listbox/Listbox.vue";
@@ -120,7 +121,7 @@ function onBeforeToggle(event: Event) {
 async function onToggle(event: Event) {
   if ((event as ToggleEvent).newState !== "closed") return;
 
-  await Promise.allSettled(content.value?.getAnimations().map((animation) => animation.finished) ?? []);
+  await waitForAnimations(content.value);
   if (!open.value) rendered.value = false;
 }
 

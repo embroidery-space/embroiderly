@@ -264,7 +264,7 @@ onUnmounted(() => service.destroy());
 </template>
 
 <style module>
-.dialog[data-slot="content"] > [data-slot="body"] {
+.dialog[data-slot="dialog"] > [data-slot="dialog-body"] {
   padding: 0;
 }
 
