@@ -2,7 +2,7 @@
 
 Design files for the Embroiderly, made in [pen.dev](https://pen.dev). They hold the kit's colors, typography, spacing and component styles, so screens can be designed with the same building blocks as the app.
 
-To see the components in action, including hover, focus and other interactive states that the design files leave out, visit [UI Kit webstie](https://ui.embroiderly.niusia.me/).
+To see the components in action, including hover, focus and other interactive states that the design files leave out, visit [UI Kit website](https://ui.embroiderly.niusia.me/).
 
 ## Files
 
@@ -11,55 +11,306 @@ To see the components in action, including hover, focus and other interactive st
 
 ## UI Kit coverage
 
-| Component       | Design | Reason                    | Notes                                                              |
-| --------------- | :----: | ------------------------- | ------------------------------------------------------------------ |
-| **General**     |        |                           |                                                                    |
-| App             |   ❌   | No visuals of its own     |                                                                    |
-| **Layout**      |        |                           |                                                                    |
-| Splitter        |   ❌   | No visuals of its own     |                                                                    |
-| Toolbar         |   ❌   | No visuals of its own     |                                                                    |
-| **Element**     |        |                           |                                                                    |
-| Button          |   ✅   |                           |                                                                    |
-| ButtonIcon      |   ✅   |                           | Covered by the `square` variants of `Button`, without the tooltip. |
-| Icon            |   ✅   |                           | One variant per icon in [`icons.svg`](../app/public/icons.svg).    |
-| Kbd             |   ✅   |                           |                                                                    |
-| Progress        |   ✅   |                           |                                                                    |
-| Separator       |   ✅   |                           |                                                                    |
-| **Form**        |        |                           |                                                                    |
-| Checkbox        |   ✅   |                           |                                                                    |
-| ColorPicker     |   ❌   | Only visible in a popover |                                                                    |
-| Editable        |   ❌   | No visuals of its own     |                                                                    |
-| Form            |   ❌   | No visuals of its own     |                                                                    |
-| FormField       |   ✅   |                           |                                                                    |
-| FormFieldGroup  |   ✅   |                           |                                                                    |
-| FormFieldSet    |   ✅   |                           |                                                                    |
-| Input           |   ✅   |                           |                                                                    |
-| InputColor      |   ✅   |                           |                                                                    |
-| InputDimensions |   ❌   | Not designed yet          |                                                                    |
-| InputFile       |   ❌   | Not designed yet          |                                                                    |
-| InputNumber     |   ✅   |                           |                                                                    |
-| InputTags       |   ✅   |                           |                                                                    |
-| Listbox         |   ❌   | Not designed yet          |                                                                    |
-| RadioGroup      |   ✅   |                           |                                                                    |
-| Select          |   ❌   | Not designed yet          |                                                                    |
-| SplitToggle     |   ❌   | Not designed yet          |                                                                    |
-| Switch          |   ✅   |                           |                                                                    |
-| Textarea        |   ✅   |                           |                                                                    |
-| Toggle          |   ❌   | Not designed yet          |                                                                    |
-| ToggleGroup     |   ❌   | Not designed yet          |                                                                    |
-| **Data**        |        |                           |                                                                    |
-| Tree            |   ❌   | Not designed yet          |                                                                    |
-| **Navigation**  |        |                           |                                                                    |
-| Menubar         |   ✅   |                           |                                                                    |
-| Pagination      |   ✅   |                           |                                                                    |
-| Tabs            |   ❌   | Not designed yet          |                                                                    |
-| **Overlay**     |        |                           |                                                                    |
-| BlockUI         |   ❌   | Not designed yet          |                                                                    |
-| ConfirmDialog   |   ❌   | Not designed yet          |                                                                    |
-| ContextMenu     |   ✅   |                           | Uses the `Menu` design.                                            |
-| Dialog          |   ❌   | Not designed yet          |                                                                    |
-| DropdownMenu    |   ✅   |                           | Uses the `Menu` design.                                            |
-| Menu            |   ✅   |                           |                                                                    |
-| Popover         |   ❌   | Not designed yet          |                                                                    |
-| Toast           |   ❌   | Not designed yet          |                                                                    |
-| Tooltip         |   ❌   | Not designed yet          |                                                                    |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Component</th>
+      <th align="center">Design</th>
+      <th align="left">Reason</th>
+      <th align="left">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">General</th>
+    </tr>
+    <tr>
+      <td>App</td>
+      <td align="center">❌</td>
+      <td>No visuals of its own</td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Layout</th>
+    </tr>
+    <tr>
+      <td>Splitter</td>
+      <td align="center">❌</td>
+      <td>No visuals of its own</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Toolbar</td>
+      <td align="center">❌</td>
+      <td>No visuals of its own</td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Element</th>
+    </tr>
+    <tr>
+      <td>Button</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ButtonIcon</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td>Covered by the <code>square</code> variants of <code>Button</code>, without the tooltip.</td>
+    </tr>
+    <tr>
+      <td>Icon</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td>One variant per icon in <a href="../app/public/icons.svg"><code>icons.svg</code></a>.</td>
+    </tr>
+    <tr>
+      <td>Kbd</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Progress</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Separator</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Form</th>
+    </tr>
+    <tr>
+      <td>Checkbox</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ColorPicker</td>
+      <td align="center">❌</td>
+      <td>Only visible in a popover</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Editable</td>
+      <td align="center">❌</td>
+      <td>No visuals of its own</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Form</td>
+      <td align="center">❌</td>
+      <td>No visuals of its own</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>FormField</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>FormFieldGroup</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>FormFieldSet</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Input</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>InputColor</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>InputDimensions</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>InputFile</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>InputNumber</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>InputTags</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Listbox</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>RadioGroup</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Select</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>SplitToggle</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Switch</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Textarea</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Toggle</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ToggleGroup</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Data</th>
+    </tr>
+    <tr>
+      <td>Tree</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Navigation</th>
+    </tr>
+    <tr>
+      <td>Menubar</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Pagination</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Tabs</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th colspan="4" align="left">Overlay</th>
+    </tr>
+    <tr>
+      <td>BlockUI</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ConfirmDialog</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ContextMenu</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td>Uses the <code>Menu</code> design.</td>
+    </tr>
+    <tr>
+      <td>Dialog</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>DropdownMenu</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td>Uses the <code>Menu</code> design.</td>
+    </tr>
+    <tr>
+      <td>Menu</td>
+      <td align="center">✅</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Popover</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Toast</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Tooltip</td>
+      <td align="center">❌</td>
+      <td>Not designed yet</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
