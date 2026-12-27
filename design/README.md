@@ -278,9 +278,9 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Dialog</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
       <td></td>
+      <td>Without the backdrop, which depends on the screen behind the dialog.</td>
     </tr>
     <tr>
       <td>DropdownMenu</td>

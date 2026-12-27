@@ -16380,6 +16380,207 @@
           ]
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "YbkkR",
+      "name": "Overlay/Dialog",
+      "children": [
+        {
+          "type": "frame",
+          "id": "ihyoe",
+          "x": 0,
+          "y": 0,
+          "name": "Dialog",
+          "context": "Fill `Body` with the content. Without a description, hide `Description`; without actions, hide `Footer`. For a fullscreen dialog, set `width` and `height` to fill the screen, `cornerRadius` to 0, and the `height` of `Body` to `fill_container`; the screen frame needs `clip` to cut off the border and the shadow. Below a dialog that isn't fullscreen, a screen needs a backdrop: `$background-color-elevated` at 75% opacity.",
+          "width": 512,
+          "effect": [
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#0000001a",
+              "offset": {
+                "x": 0,
+                "y": 10
+              },
+              "blur": 15
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "color": "#0000001a",
+              "offset": {
+                "x": 0,
+                "y": 4
+              },
+              "blur": 6
+            }
+          ],
+          "stroke": "$border-color-default",
+          "strokeWidth": 1,
+          "strokeAlignment": "outer",
+          "fill": "$background-color-default",
+          "cornerRadius": "$radius-lg",
+          "reusable": true,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HPGlb",
+              "name": "Header",
+              "width": "fill_container",
+              "stroke": "$border-color-default",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": "$spacing-1.5",
+              "padding": "$spacing-4",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ZdTYB",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$spacing-1",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TIump",
+                      "name": "Title",
+                      "width": "fill_container",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-base",
+                      "fontWeight": "600",
+                      "lineHeight": "$leading-base",
+                      "content": "Dialog Title",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZYsDe",
+                      "name": "Description",
+                      "width": "fill_container",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
+                      "content": "This is a description of the dialog.",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BIx40",
+                  "name": "Close Area",
+                  "height": 24,
+                  "children": [
+                    {
+                      "id": "sNXry",
+                      "type": "ref",
+                      "ref": "UWnL4",
+                      "name": "Close",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "BGEVz": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "close"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CptWt",
+              "name": "Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": "$spacing-4",
+              "slot": [
+                "F4D1A",
+                "MIdc0"
+              ],
+              "children": [
+                {
+                  "id": "Cd1Kt",
+                  "type": "ref",
+                  "ref": "F4D1A",
+                  "name": "Field",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pmiKP",
+              "name": "Footer",
+              "width": "fill_container",
+              "stroke": "$border-color-default",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": "$spacing-1.5",
+              "padding": "$spacing-4",
+              "justifyContent": "end",
+              "alignItems": "center",
+              "slot": [
+                "UWnL4"
+              ],
+              "children": [
+                {
+                  "id": "TM03Q",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Cancel",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "outline",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "descendants": {
+                    "D8vh6": {
+                      "content": "Cancel"
+                    }
+                  }
+                },
+                {
+                  "id": "Ukiq8",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Confirm",
+                  "variant": {
+                    "color": "primary",
+                    "variant": "solid",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "descendants": {
+                    "NSZse": {
+                      "content": "Confirm"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "themes": {
