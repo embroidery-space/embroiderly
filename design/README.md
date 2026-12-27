@@ -261,13 +261,13 @@ To see the components in action, including hover, focus and other interactive st
     <tr>
       <td>BlockUI</td>
       <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
     <tr>
       <td>ConfirmDialog</td>
       <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
     <tr>
@@ -303,13 +303,13 @@ To see the components in action, including hover, focus and other interactive st
     <tr>
       <td>Toast</td>
       <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
     <tr>
       <td>Tooltip</td>
       <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
   </tbody>
