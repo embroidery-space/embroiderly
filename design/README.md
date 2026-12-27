@@ -191,9 +191,9 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>SplitToggle</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
       <td></td>
+      <td>Without the menu, which appears dynamically.</td>
     </tr>
     <tr>
       <td>Switch</td>
@@ -209,15 +209,15 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Toggle</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
+      <td></td>
       <td></td>
     </tr>
     <tr>
       <td>ToggleGroup</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
       <td></td>
+      <td>On the same page as <code>Toggle</code>.</td>
     </tr>
   </tbody>
   <tbody>

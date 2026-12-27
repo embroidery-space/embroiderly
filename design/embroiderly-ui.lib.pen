@@ -15374,6 +15374,146 @@
     },
     {
       "type": "page",
+      "id": "nEr0J",
+      "name": "Form/SplitToggle",
+      "children": [
+        {
+          "type": "variants",
+          "id": "HNu0V",
+          "x": 0,
+          "y": 0,
+          "name": "SplitToggle",
+          "context": "Disable `Menu Button` for a toggle with a single item. Change the icon on the `Leading Icon` inside `Button`.",
+          "width": 92,
+          "height": 28,
+          "layout": "none",
+          "reusable": {
+            "pressed": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "C987E0",
+              "x": 0,
+              "y": 0,
+              "name": "pressed false",
+              "width": 28,
+              "height": 28,
+              "reusable": {
+                "pressed": "false"
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "id": "t0OkS",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "x": 0,
+                  "y": 0,
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "ghost",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "BGEVz": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "stitch-full"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "EkfQp",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Menu Button",
+                  "variant": {
+                    "name": "chevron-down"
+                  },
+                  "x": 15.93,
+                  "y": 23,
+                  "rotation": 45,
+                  "width": 10,
+                  "height": 10,
+                  "descendants": {
+                    "QGgdL": {
+                      "width": 10,
+                      "height": 10
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "v8FlEE",
+              "x": 64,
+              "y": 0,
+              "name": "pressed true",
+              "width": 28,
+              "height": 28,
+              "reusable": {
+                "pressed": "true"
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "id": "BcsiG",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "x": 0,
+                  "y": 0,
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "soft",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "z6hcRq": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "stitch-full"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "jfKRK",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Menu Button",
+                  "variant": {
+                    "name": "chevron-down"
+                  },
+                  "x": 15.93,
+                  "y": 23,
+                  "rotation": 45,
+                  "width": 10,
+                  "height": 10,
+                  "descendants": {
+                    "QGgdL": {
+                      "width": 10,
+                      "height": 10
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "Bnt88",
       "name": "Form/Switch",
       "children": [
@@ -15574,6 +15714,429 @@
               "fontWeight": "normal",
               "content": "Lorem ipsum",
               "textGrowth": "fixed-width"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "eSYkD",
+      "name": "Form/Toggle",
+      "children": [
+        {
+          "type": "variants",
+          "id": "lTytZ",
+          "x": 0,
+          "y": 0,
+          "name": "Toggle",
+          "context": "`compact` keeps the hidden text layers, so the texts survive a switch of `layout`. Without `Description`, set `alignItems` to `center`. Change the icon on the `Leading Icon` inside `Button`.",
+          "width": 360,
+          "height": 104,
+          "layout": "none",
+          "reusable": {
+            "pressed": [
+              "false",
+              "true"
+            ],
+            "layout": [
+              "compact",
+              "expanded"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "Mb6oe",
+              "x": 0,
+              "y": 0,
+              "name": "pressed false / compact",
+              "reusable": {
+                "pressed": "false",
+                "layout": "compact"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "id": "u7YTRK",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "ghost",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "BGEVz": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "grid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "b6oSfM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Text",
+                  "enabled": false,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xF83k",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PsbTC",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IqtNO",
+              "x": 200,
+              "y": 0,
+              "name": "pressed true / compact",
+              "reusable": {
+                "pressed": "true",
+                "layout": "compact"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "id": "By5gf",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "soft",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "z6hcRq": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "grid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "pMgfM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Text",
+                  "enabled": false,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Q9MKy",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nZKdC",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eddvF",
+              "x": 0,
+              "y": 64,
+              "name": "pressed false / expanded",
+              "reusable": {
+                "pressed": "false",
+                "layout": "expanded"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "id": "xqQF6",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "ghost",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "BGEVz": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "grid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "TKjvn",
+                  "name": "Text",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "qLdFB",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZNewI",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FhfDF",
+              "x": 200,
+              "y": 64,
+              "name": "pressed true / expanded",
+              "reusable": {
+                "pressed": "true",
+                "layout": "expanded"
+              },
+              "gap": "$spacing-2",
+              "children": [
+                {
+                  "id": "MsAwF",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Button",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "soft",
+                    "size": "md",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "z6hcRq": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "grid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "fBgnq",
+                  "name": "Text",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gLLBz",
+                      "name": "Label",
+                      "fill": "$text-color-default",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "500",
+                      "content": "Label"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IyByM",
+                      "name": "Description",
+                      "fill": "$text-color-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": "$text-sm",
+                      "fontWeight": "normal",
+                      "content": "Description"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "variants",
+          "id": "R3YXW",
+          "x": 0,
+          "y": 160,
+          "name": "ToggleGroup",
+          "width": 200,
+          "height": 100,
+          "layout": "none",
+          "reusable": {
+            "orientation": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "rOZKU",
+              "x": 0,
+              "y": 0,
+              "name": "horizontal",
+              "reusable": {
+                "orientation": "horizontal"
+              },
+              "gap": "$spacing-1",
+              "slot": [
+                "lTytZ"
+              ],
+              "children": [
+                {
+                  "id": "JAJI6",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 1",
+                  "variant": {
+                    "pressed": "true",
+                    "layout": "compact"
+                  }
+                },
+                {
+                  "id": "aaRA7",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 2",
+                  "variant": {
+                    "pressed": "false",
+                    "layout": "compact"
+                  },
+                  "descendants": {
+                    "u7YTRK/BGEVz": {
+                      "variant": {
+                        "name": "rulers"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "JyHMI",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 3",
+                  "variant": {
+                    "pressed": "false",
+                    "layout": "compact"
+                  },
+                  "descendants": {
+                    "u7YTRK/BGEVz": {
+                      "variant": {
+                        "name": "symbols"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HKB7h",
+              "x": 160,
+              "y": 0,
+              "name": "vertical",
+              "reusable": {
+                "orientation": "vertical"
+              },
+              "layout": "vertical",
+              "gap": "$spacing-1",
+              "slot": [
+                "lTytZ"
+              ],
+              "children": [
+                {
+                  "id": "ulToK",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 1",
+                  "variant": {
+                    "pressed": "true",
+                    "layout": "compact"
+                  }
+                },
+                {
+                  "id": "afjXk",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 2",
+                  "variant": {
+                    "pressed": "false",
+                    "layout": "compact"
+                  },
+                  "descendants": {
+                    "u7YTRK/BGEVz": {
+                      "variant": {
+                        "name": "rulers"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "Kb0gl",
+                  "type": "ref",
+                  "ref": "lTytZ",
+                  "name": "Toggle 3",
+                  "variant": {
+                    "pressed": "false",
+                    "layout": "compact"
+                  },
+                  "descendants": {
+                    "u7YTRK/BGEVz": {
+                      "variant": {
+                        "name": "symbols"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           ]
         }
