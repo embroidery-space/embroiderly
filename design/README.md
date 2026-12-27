@@ -237,9 +237,9 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Menubar</td>
-      <td align="center">✅</td>
-      <td></td>
-      <td></td>
+      <td align="center">❌</td>
+      <td>Built in the app design</td>
+      <td>Made of <code>Button</code>s with the <code>ghost</code> variant.</td>
     </tr>
     <tr>
       <td>Pagination</td>
@@ -272,9 +272,9 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>ContextMenu</td>
-      <td align="center">✅</td>
+      <td align="center">❌</td>
+      <td>Only appears dynamically</td>
       <td></td>
-      <td>Uses the <code>Menu</code> design.</td>
     </tr>
     <tr>
       <td>Dialog</td>
@@ -284,14 +284,14 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>DropdownMenu</td>
-      <td align="center">✅</td>
+      <td align="center">❌</td>
+      <td>Only appears dynamically</td>
       <td></td>
-      <td>Uses the <code>Menu</code> design.</td>
     </tr>
     <tr>
       <td>Menu</td>
-      <td align="center">✅</td>
-      <td></td>
+      <td align="center">❌</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
     <tr>
