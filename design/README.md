@@ -22,7 +22,7 @@ To see the components in action, including hover, focus and other interactive st
   </thead>
   <tbody>
     <tr>
-      <th colspan="4" align="left">General</th>
+      <th colspan="4" align="left"><strong>General</strong></th>
     </tr>
     <tr>
       <td>App</td>
@@ -33,7 +33,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Layout</th>
+      <th colspan="4" align="left"><strong>Layout</strong></th>
     </tr>
     <tr>
       <td>Splitter</td>
@@ -50,7 +50,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Element</th>
+      <th colspan="4" align="left"><strong>Element</strong></th>
     </tr>
     <tr>
       <td>Button</td>
@@ -91,7 +91,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Form</th>
+      <th colspan="4" align="left"><strong>Form</strong></th>
     </tr>
     <tr>
       <td>Checkbox</td>
@@ -222,7 +222,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Data</th>
+      <th colspan="4" align="left"><strong>Data</strong></th>
     </tr>
     <tr>
       <td>Tree</td>
@@ -233,7 +233,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Navigation</th>
+      <th colspan="4" align="left"><strong>Navigation</strong></th>
     </tr>
     <tr>
       <td>Menubar</td>
@@ -256,7 +256,7 @@ To see the components in action, including hover, focus and other interactive st
   </tbody>
   <tbody>
     <tr>
-      <th colspan="4" align="left">Overlay</th>
+      <th colspan="4" align="left"><strong>Overlay</strong></th>
     </tr>
     <tr>
       <td>BlockUI</td>
