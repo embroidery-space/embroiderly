@@ -14147,7 +14147,7 @@
               "type": "frame",
               "id": "SFgpC",
               "x": 12,
-              "y": -8,
+              "y": -10,
               "name": "Legend",
               "layoutPosition": "absolute",
               "fill": "$background-color-default",
@@ -14164,6 +14164,7 @@
                   "fontFamily": "$font-sans",
                   "fontSize": "$text-sm",
                   "fontWeight": "500",
+                  "lineHeight": "$leading-sm",
                   "content": "Legend"
                 }
               ]
@@ -14174,7 +14175,6 @@
               "name": "Content",
               "width": "fill_container",
               "layout": "vertical",
-              "gap": "$spacing-4",
               "slot": [
                 "F4D1A"
               ],
@@ -15591,6 +15591,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "500",
+                      "lineHeight": "$leading-sm",
                       "content": "Option"
                     },
                     {
@@ -15601,6 +15602,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
                       "content": "Description"
                     }
                   ]
@@ -15662,6 +15664,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "500",
+                      "lineHeight": "$leading-sm",
                       "content": "Option"
                     },
                     {
@@ -15672,6 +15675,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
                       "content": "Description"
                     }
                   ]

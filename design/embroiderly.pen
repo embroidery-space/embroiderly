@@ -3811,6 +3811,1233 @@
               "content": "Save"
             }
           }
+        },
+        {
+          "id": "Fw51l",
+          "type": "ref",
+          "ref": "8:ihyoe",
+          "name": "Fabric Properties",
+          "x": 592,
+          "y": 880,
+          "width": 672,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "8:TIump": {
+              "content": "Fabric Properties"
+            },
+            "8:ZYsDe": {
+              "enabled": false
+            },
+            "8:CptWt": {
+              "type": "frame",
+              "id": "kcMAM",
+              "name": "Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-4",
+              "padding": "$8:spacing-4",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XO8Xk",
+                  "name": "Top Row",
+                  "width": "fill_container",
+                  "gap": "$8:spacing-4",
+                  "children": [
+                    {
+                      "id": "gx4We",
+                      "type": "ref",
+                      "ref": "8:MIdc0",
+                      "name": "Count & Kind",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "descendants": {
+                        "8:Q4BysH": {
+                          "content": "Count & Kind"
+                        },
+                        "8:NfTRz": {
+                          "type": "frame",
+                          "id": "PpbwT",
+                          "name": "Content",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "id": "brgdv",
+                              "type": "ref",
+                              "ref": "8:F4D1A",
+                              "name": "Count",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:M2LOk": {
+                                  "content": "Count"
+                                },
+                                "8:tk1a3": {
+                                  "enabled": false
+                                },
+                                "8:t8SZE": {
+                                  "enabled": false
+                                },
+                                "8:AJREr": {
+                                  "id": "dwJb7",
+                                  "type": "ref",
+                                  "ref": "8:Vq1wz",
+                                  "name": "Select",
+                                  "variant": {
+                                    "variant": "subtle"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:b2mWg": {
+                                      "content": "14"
+                                    }
+                                  }
+                                },
+                                "8:J3lPQ": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "id": "UBlqg",
+                              "type": "ref",
+                              "ref": "8:F4D1A",
+                              "name": "Kind",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:M2LOk": {
+                                  "content": "Kind"
+                                },
+                                "8:tk1a3": {
+                                  "enabled": false
+                                },
+                                "8:t8SZE": {
+                                  "enabled": false
+                                },
+                                "8:AJREr": {
+                                  "id": "hh47x",
+                                  "type": "ref",
+                                  "ref": "8:Vq1wz",
+                                  "name": "Select",
+                                  "variant": {
+                                    "variant": "subtle"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:b2mWg": {
+                                      "content": "Aida"
+                                    }
+                                  }
+                                },
+                                "8:J3lPQ": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "id": "nNTHh",
+                      "type": "ref",
+                      "ref": "8:MIdc0",
+                      "name": "Size",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:Q4BysH": {
+                          "content": "Size"
+                        },
+                        "8:NfTRz": {
+                          "type": "frame",
+                          "id": "f3dir",
+                          "name": "Content",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": "$8:spacing-2",
+                          "children": [
+                            {
+                              "id": "FLsGF",
+                              "type": "ref",
+                              "ref": "8:zxwDn",
+                              "name": "Dimensions",
+                              "variant": {
+                                "orientation": "horizontal",
+                                "locked": "false"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:hi8fL/8:ZuQLT": {
+                                  "content": "69"
+                                },
+                                "8:yeKgZ/8:ZuQLT": {
+                                  "content": "73"
+                                }
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xCemc",
+                              "name": "Units",
+                              "gap": "$8:spacing-2",
+                              "children": [
+                                {
+                                  "id": "V1bGK3",
+                                  "type": "ref",
+                                  "ref": "8:Ar92z",
+                                  "name": "stitches",
+                                  "variant": {
+                                    "checked": "true"
+                                  },
+                                  "descendants": {
+                                    "8:s0Fri7": {
+                                      "content": "stitches"
+                                    },
+                                    "8:a5nav": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "toH2Y",
+                                  "type": "ref",
+                                  "ref": "8:Ar92z",
+                                  "name": "inches",
+                                  "variant": {
+                                    "checked": "false"
+                                  },
+                                  "descendants": {
+                                    "8:p7SVQ": {
+                                      "content": "inches"
+                                    },
+                                    "8:XDsnH": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "KRd0X",
+                                  "type": "ref",
+                                  "ref": "8:Ar92z",
+                                  "name": "mm",
+                                  "variant": {
+                                    "checked": "false"
+                                  },
+                                  "descendants": {
+                                    "8:p7SVQ": {
+                                      "content": "mm"
+                                    },
+                                    "8:XDsnH": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "XxXHz",
+                              "name": "Total Size",
+                              "width": "fill_container",
+                              "fill": "$8:text-color-default",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "normal",
+                              "lineHeight": "$8:leading-sm",
+                              "content": "Size (WxH): 69x73 stitches,\n4.93x5.21 inches (125x132 mm)",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "tuySi",
+                  "type": "ref",
+                  "ref": "8:MIdc0",
+                  "name": "Color",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:Q4BysH": {
+                      "content": "Color"
+                    },
+                    "8:NfTRz": {
+                      "type": "frame",
+                      "id": "R4zXD",
+                      "name": "Content",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-2",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KQaHx",
+                          "name": "Swatches",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": "$8:spacing-1",
+                          "padding": "$8:spacing-1",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "T76E3",
+                              "name": "Swatch Row 1",
+                              "width": "fill_container",
+                              "gap": "$8:spacing-1",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "height": 28,
+                                  "fill": "#FFFFFF",
+                                  "cornerRadius": "$8:radius-md",
+                                  "reusable": true
+                                },
+                                {
+                                  "id": "W3zFQw",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#FFFFF9"
+                                },
+                                {
+                                  "id": "owalm",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#F1E3D1"
+                                },
+                                {
+                                  "id": "ucYdX",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#E0D6CD"
+                                },
+                                {
+                                  "id": "OJuAL",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#E8D7C3"
+                                },
+                                {
+                                  "id": "BFkIu",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#EAD5C6"
+                                },
+                                {
+                                  "id": "E2h41",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#D3C1B3"
+                                },
+                                {
+                                  "id": "lcxgL",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#DAC9B6"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "M9kECJ",
+                              "name": "Swatch Row 2",
+                              "width": "fill_container",
+                              "gap": "$8:spacing-1",
+                              "children": [
+                                {
+                                  "id": "RNLiC",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#FDCBAE"
+                                },
+                                {
+                                  "id": "tthjE",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#E5B093"
+                                },
+                                {
+                                  "id": "h34f2",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#D7CAC1"
+                                },
+                                {
+                                  "id": "WC91g",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#D0BFB7"
+                                },
+                                {
+                                  "id": "oH5ZH",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#BFB2C9"
+                                },
+                                {
+                                  "id": "Rpc2F",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#FFA172"
+                                },
+                                {
+                                  "id": "sBTku",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#FF804D"
+                                },
+                                {
+                                  "id": "Cjusg",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#A86572"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qdMDx",
+                              "name": "Swatch Row 3",
+                              "width": "fill_container",
+                              "gap": "$8:spacing-1",
+                              "children": [
+                                {
+                                  "id": "kphSR",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#906586"
+                                },
+                                {
+                                  "id": "RJCis",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#DAD8D3"
+                                },
+                                {
+                                  "id": "XkX8T",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#9BC3AE"
+                                },
+                                {
+                                  "id": "c7e3A",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#659D90"
+                                },
+                                {
+                                  "id": "AeUmq",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#6F838E"
+                                },
+                                {
+                                  "id": "RkJJU",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#B4B4B9"
+                                },
+                                {
+                                  "id": "hAXfv",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#8397AE"
+                                },
+                                {
+                                  "id": "FkkqH",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#000065"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KX7E4",
+                              "name": "Swatch Row 4",
+                              "width": "fill_container",
+                              "gap": "$8:spacing-1",
+                              "children": [
+                                {
+                                  "id": "M9ylEj",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#000000"
+                                },
+                                {
+                                  "id": "ZXvCL",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#008D40"
+                                },
+                                {
+                                  "id": "X6DC6j",
+                                  "type": "ref",
+                                  "ref": "ASk5h",
+                                  "name": "Color Swatch",
+                                  "width": "fill_container",
+                                  "fill": "#FF1E68"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "qG0gt",
+                                  "name": "Empty Cell",
+                                  "width": "fill_container",
+                                  "height": 28
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ngrkS",
+                                  "name": "Empty Cell",
+                                  "width": "fill_container",
+                                  "height": 28
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "dRW5Y",
+                                  "name": "Empty Cell",
+                                  "width": "fill_container",
+                                  "height": 28
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "l94E1O",
+                                  "name": "Empty Cell",
+                                  "width": "fill_container",
+                                  "height": 28
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "r8LjS",
+                                  "name": "Empty Cell",
+                                  "width": "fill_container",
+                                  "height": 28
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lBS8C",
+                          "name": "Selected Row",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "oH6ex",
+                              "name": "Selected Color",
+                              "fill": "$8:text-color-default",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "normal",
+                              "lineHeight": "$8:leading-sm",
+                              "content": "Selected color: cloth"
+                            },
+                            {
+                              "type": "text",
+                              "id": "tO9hI",
+                              "name": "Fabric Colors Link",
+                              "fill": "$8:text-color-muted",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "normal",
+                              "lineHeight": "$8:leading-sm",
+                              "content": "Fabric Colors"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "8:Ukiq8/8:NSZse": {
+              "content": "Save"
+            }
+          }
+        },
+        {
+          "id": "Sc4QR",
+          "type": "ref",
+          "ref": "8:ihyoe",
+          "name": "Fabric Colors",
+          "x": 1340,
+          "y": 880,
+          "width": 576,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "8:TIump": {
+              "content": "Fabric Colors"
+            },
+            "8:ZYsDe": {
+              "enabled": false
+            },
+            "8:CptWt": {
+              "type": "frame",
+              "id": "G98lA",
+              "name": "Body",
+              "width": "fill_container",
+              "height": 868,
+              "layout": "vertical",
+              "gap": "$8:spacing-1",
+              "padding": "$8:spacing-4",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xBrPh",
+                  "name": "Fabric Color Row",
+                  "width": "fill_container",
+                  "reusable": true,
+                  "gap": "$8:spacing-2",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "alHzg",
+                      "type": "ref",
+                      "ref": "8:p1lrw",
+                      "name": "Drag Handle",
+                      "variant": {
+                        "name": "drag-handle"
+                      },
+                      "width": 16,
+                      "height": 16,
+                      "descendants": {
+                        "8:bXQRN": {
+                          "fill": "$8:text-color-muted"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ptNh3",
+                      "type": "ref",
+                      "ref": "8:wrpvN",
+                      "name": "Input Color",
+                      "width": 112,
+                      "descendants": {
+                        "8:uJzae": {
+                          "fill": "#FFFFFF"
+                        },
+                        "8:bYMH3": {
+                          "width": "fill_container"
+                        },
+                        "8:bYMH3/8:V8L2TI": {
+                          "content": "#FFFFFF"
+                        }
+                      }
+                    },
+                    {
+                      "id": "I9tvN",
+                      "type": "ref",
+                      "ref": "8:dlBtU",
+                      "name": "Name Input",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:V8L2TI": {
+                          "content": "White"
+                        }
+                      }
+                    },
+                    {
+                      "id": "sCknL",
+                      "type": "ref",
+                      "ref": "8:UWnL4",
+                      "name": "Delete",
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "8:BGEVz": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "trash"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "sNAld",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Antique White",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#FFFFF9"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#FFFFF9"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Antique White"
+                    }
+                  }
+                },
+                {
+                  "id": "sMl2W",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Cream",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#F1E3D1"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#F1E3D1"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Cream"
+                    }
+                  }
+                },
+                {
+                  "id": "C1BUOW",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Platinum",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#E0D6CD"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#E0D6CD"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Platinum"
+                    }
+                  }
+                },
+                {
+                  "id": "eBKoS",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Vintage",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#E8D7C3"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#E8D7C3"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Vintage"
+                    }
+                  }
+                },
+                {
+                  "id": "tP7it",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Bone",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#EAD5C6"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#EAD5C6"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Bone"
+                    }
+                  }
+                },
+                {
+                  "id": "ADSJf",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Mushroom",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#D3C1B3"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#D3C1B3"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Mushroom"
+                    }
+                  }
+                },
+                {
+                  "id": "zHA1p",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Light Mocha",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#DAC9B6"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#DAC9B6"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Light Mocha"
+                    }
+                  }
+                },
+                {
+                  "id": "FMn1n",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Sandstone",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#FDCBAE"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#FDCBAE"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Sandstone"
+                    }
+                  }
+                },
+                {
+                  "id": "JSATq",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Amber",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#E5B093"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#E5B093"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Amber"
+                    }
+                  }
+                },
+                {
+                  "id": "IJbZg",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Taupe",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#D7CAC1"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#D7CAC1"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Taupe"
+                    }
+                  }
+                },
+                {
+                  "id": "FnyYr",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Natural",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#D0BFB7"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#D0BFB7"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Natural"
+                    }
+                  }
+                },
+                {
+                  "id": "Ptj2a",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Dirty",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#BFB2C9"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#BFB2C9"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Dirty"
+                    }
+                  }
+                },
+                {
+                  "id": "uFOGL",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Tobasco",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#FFA172"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#FFA172"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Tobasco"
+                    }
+                  }
+                },
+                {
+                  "id": "tEIQt",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Cognac",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#FF804D"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#FF804D"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Cognac"
+                    }
+                  }
+                },
+                {
+                  "id": "ZN2Qm",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Raspberry",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#A86572"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#A86572"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Raspberry"
+                    }
+                  }
+                },
+                {
+                  "id": "vIlKL",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Lavender Mist",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#906586"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#906586"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Lavender Mist"
+                    }
+                  }
+                },
+                {
+                  "id": "j0oqa",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Rue",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#DAD8D3"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#DAD8D3"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Rue"
+                    }
+                  }
+                },
+                {
+                  "id": "gCpP5",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Antique Green",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#9BC3AE"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#9BC3AE"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Antique Green"
+                    }
+                  }
+                },
+                {
+                  "id": "gmoRE",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Teal",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#659D90"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#659D90"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Teal"
+                    }
+                  }
+                },
+                {
+                  "id": "PzYJD",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "French Blue",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#6F838E"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#6F838E"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "French Blue"
+                    }
+                  }
+                },
+                {
+                  "id": "UMyzT",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "New Blue",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#B4B4B9"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#B4B4B9"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "New Blue"
+                    }
+                  }
+                },
+                {
+                  "id": "jSC3a",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Blue",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#8397AE"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#8397AE"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Blue"
+                    }
+                  }
+                },
+                {
+                  "id": "E4hici",
+                  "type": "ref",
+                  "ref": "xBrPh",
+                  "name": "Navy Blue",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ptNh3/8:uJzae": {
+                      "fill": "#000065"
+                    },
+                    "ptNh3/8:bYMH3/8:V8L2TI": {
+                      "content": "#000065"
+                    },
+                    "I9tvN/8:V8L2TI": {
+                      "content": "Navy Blue"
+                    }
+                  }
+                }
+              ]
+            },
+            "8:pmiKP": {
+              "type": "frame",
+              "id": "ecgum",
+              "name": "Footer",
+              "width": "fill_container",
+              "stroke": "$8:border-color-default",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": "$8:spacing-1.5",
+              "padding": "$8:spacing-4",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "Fkf94",
+                  "type": "ref",
+                  "ref": "8:UWnL4",
+                  "name": "Add Color",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "outline",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "cornerRadius": "$8:radius-full",
+                  "descendants": {
+                    "8:KhuBM": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "plus"
+                      }
+                    },
+                    "8:D8vh6": {
+                      "content": "Add color"
+                    }
+                  }
+                },
+                {
+                  "id": "iE2Dz",
+                  "type": "ref",
+                  "ref": "8:UWnL4",
+                  "name": "Restore Defaults",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "link",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "descendants": {
+                    "8:cFczl": {
+                      "content": "Restore default set"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "o2TQG",
+                  "name": "Spacer",
+                  "width": "fill_container",
+                  "height": 1
+                },
+                {
+                  "id": "p7W8Hx",
+                  "type": "ref",
+                  "ref": "8:UWnL4",
+                  "name": "Cancel",
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "outline",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "descendants": {
+                    "8:D8vh6": {
+                      "content": "Cancel"
+                    }
+                  }
+                },
+                {
+                  "id": "I0uFo",
+                  "type": "ref",
+                  "ref": "8:UWnL4",
+                  "name": "Save",
+                  "variant": {
+                    "color": "primary",
+                    "variant": "solid",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "opacity": 0.75,
+                  "descendants": {
+                    "8:NSZse": {
+                      "content": "Save"
+                    }
+                  }
+                }
+              ]
+            }
+          }
         }
       ]
     }
