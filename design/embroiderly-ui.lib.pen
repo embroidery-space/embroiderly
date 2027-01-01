@@ -14823,6 +14823,66 @@
     },
     {
       "type": "page",
+      "id": "trCg4",
+      "name": "Form/InputFile",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Mf2TC",
+          "x": 0,
+          "y": 0,
+          "name": "InputFile",
+          "context": "To show no selected file, clear the `Input` text.",
+          "reusable": true,
+          "gap": -1,
+          "children": [
+            {
+              "id": "a4DKpI",
+              "type": "ref",
+              "ref": "UWnL4",
+              "name": "Button",
+              "variant": {
+                "color": "primary",
+                "variant": "solid",
+                "size": "md",
+                "shape": "default"
+              },
+              "cornerRadius": [
+                "$radius-md",
+                0,
+                0,
+                "$radius-md"
+              ],
+              "descendants": {
+                "NSZse": {
+                  "content": "Choose file"
+                }
+              }
+            },
+            {
+              "id": "nOxP8",
+              "type": "ref",
+              "ref": "dlBtU",
+              "name": "Input",
+              "height": "fill_container",
+              "cornerRadius": [
+                0,
+                "$radius-md",
+                "$radius-md",
+                0
+              ],
+              "descendants": {
+                "V8L2TI": {
+                  "content": "pattern.embproj"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "PkDal",
       "name": "Form/InputNumber",
       "children": [

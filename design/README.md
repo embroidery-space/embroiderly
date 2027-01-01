@@ -155,8 +155,8 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>InputFile</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
+      <td></td>
       <td></td>
     </tr>
     <tr>
