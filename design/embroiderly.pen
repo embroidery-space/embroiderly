@@ -5038,6 +5038,247 @@
               ]
             }
           }
+        },
+        {
+          "id": "Mi4Eu",
+          "type": "ref",
+          "ref": "8:ihyoe",
+          "name": "Grid Properties",
+          "x": 0,
+          "y": 1340,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "8:TIump": {
+              "content": "Grid Properties"
+            },
+            "8:ZYsDe": {
+              "enabled": false
+            },
+            "8:CptWt": {
+              "type": "frame",
+              "id": "uxpNa",
+              "name": "Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-4",
+              "padding": "$8:spacing-4",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "U5QPbC",
+                  "name": "General",
+                  "width": "fill_container",
+                  "gap": "$8:spacing-4",
+                  "children": [
+                    {
+                      "id": "lGKXj",
+                      "type": "ref",
+                      "ref": "8:F4D1A",
+                      "name": "Major Lines Interval",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:M2LOk": {
+                          "content": "Major Lines Interval"
+                        },
+                        "8:tk1a3": {
+                          "enabled": false
+                        },
+                        "8:t8SZE": {
+                          "enabled": false
+                        },
+                        "8:AJREr": {
+                          "id": "XjQGp",
+                          "type": "ref",
+                          "ref": "8:u5naup",
+                          "name": "Input Number",
+                          "variant": {
+                            "variant": "subtle",
+                            "orientation": "vertical"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:ZuQLT": {
+                              "content": "10"
+                            }
+                          }
+                        },
+                        "8:J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kWfZ4",
+                      "name": "Empty Column",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "id": "vJgtw",
+                  "type": "ref",
+                  "reusable": true,
+                  "ref": "8:MIdc0",
+                  "name": "Major Lines",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:Q4BysH": {
+                      "content": "Major Lines"
+                    },
+                    "8:NfTRz": {
+                      "type": "frame",
+                      "id": "rnxun",
+                      "name": "Content",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-4",
+                      "children": [
+                        {
+                          "id": "bwTpC",
+                          "type": "ref",
+                          "ref": "8:mgvxI",
+                          "name": "Pixel Line",
+                          "variant": {
+                            "checked": "false"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:fld8o": {
+                              "width": "fill_container"
+                            },
+                            "8:tyUwd": {
+                              "content": "Pixel Line",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container"
+                            },
+                            "8:ez6g4": {
+                              "content": "If enabled, the grid line will always be drawn as a 1px line regardless of the specified thickness or the canvas zoom.",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iJlv4",
+                          "name": "Line Style",
+                          "width": "fill_container",
+                          "gap": "$8:spacing-4",
+                          "children": [
+                            {
+                              "id": "eTajE",
+                              "type": "ref",
+                              "ref": "8:F4D1A",
+                              "name": "Thickness",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:M2LOk": {
+                                  "content": "Thickness"
+                                },
+                                "8:tk1a3": {
+                                  "enabled": false
+                                },
+                                "8:t8SZE": {
+                                  "enabled": false
+                                },
+                                "8:AJREr": {
+                                  "id": "e9RWS",
+                                  "type": "ref",
+                                  "ref": "8:u5naup",
+                                  "name": "Input Number",
+                                  "variant": {
+                                    "variant": "subtle",
+                                    "orientation": "vertical"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:v2omJc": {
+                                      "enabled": true,
+                                      "width": 24
+                                    },
+                                    "8:ZuQLT": {
+                                      "content": "100%"
+                                    }
+                                  }
+                                },
+                                "8:J3lPQ": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "id": "r30syt",
+                              "type": "ref",
+                              "ref": "8:F4D1A",
+                              "name": "Color",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:M2LOk": {
+                                  "content": "Color"
+                                },
+                                "8:tk1a3": {
+                                  "enabled": false
+                                },
+                                "8:t8SZE": {
+                                  "enabled": false
+                                },
+                                "8:AJREr": {
+                                  "id": "USrSY",
+                                  "type": "ref",
+                                  "ref": "8:wrpvN",
+                                  "name": "Input Color",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:uJzae": {
+                                      "fill": "#646464"
+                                    },
+                                    "8:bYMH3": {
+                                      "width": "fill_container"
+                                    },
+                                    "8:bYMH3/8:V8L2TI": {
+                                      "content": "#646464"
+                                    }
+                                  }
+                                },
+                                "8:J3lPQ": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "Ma4P5",
+                  "type": "ref",
+                  "ref": "vJgtw",
+                  "name": "Minor Lines",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:Q4BysH": {
+                      "content": "Minor Lines"
+                    },
+                    "USrSY/8:uJzae": {
+                      "fill": "#C8C8C8"
+                    },
+                    "USrSY/8:bYMH3/8:V8L2TI": {
+                      "content": "#C8C8C8"
+                    }
+                  }
+                }
+              ]
+            },
+            "8:Ukiq8/8:NSZse": {
+              "content": "Save"
+            }
+          }
         }
       ]
     }
