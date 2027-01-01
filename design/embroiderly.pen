@@ -11,7 +11,7 @@
           "id": "JAiC6",
           "x": 0,
           "y": 0,
-          "name": "Welcome Screen",
+          "name": "Welcome / Expanded",
           "theme": {
             "8:mode": "dark"
           },
@@ -31,6 +31,7 @@
                 "bottom": 1
               },
               "strokeAlignment": "outer",
+              "reusable": true,
               "alignItems": "center",
               "children": [
                 {
@@ -55,6 +56,24 @@
                       "descendants": {
                         "8:dpkaT": {
                           "content": "File"
+                        }
+                      }
+                    },
+                    {
+                      "id": "xmz1t",
+                      "type": "ref",
+                      "ref": "8:UWnL4",
+                      "name": "Pattern",
+                      "enabled": false,
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "default"
+                      },
+                      "descendants": {
+                        "8:dpkaT": {
+                          "content": "Pattern"
                         }
                       }
                     },
@@ -99,7 +118,15 @@
                   "id": "tzyQh",
                   "name": "Tabs",
                   "width": "fill_container",
-                  "height": 1
+                  "height": 40,
+                  "padding": [
+                    "$8:spacing-1",
+                    0,
+                    0,
+                    0
+                  ],
+                  "alignItems": "end",
+                  "clip": true
                 },
                 {
                   "type": "frame",
@@ -120,6 +147,7 @@
                         "size": "md",
                         "shape": "square"
                       },
+                      "enabled": false,
                       "descendants": {
                         "8:BGEVz": {
                           "enabled": true,
@@ -140,6 +168,7 @@
                         "size": "md",
                         "shape": "square"
                       },
+                      "enabled": false,
                       "descendants": {
                         "8:BGEVz": {
                           "enabled": true,
@@ -155,7 +184,8 @@
                       "ref": "8:WNz8F",
                       "name": "Separator",
                       "width": 1,
-                      "height": "fill_container"
+                      "height": "fill_container(28)",
+                      "enabled": false
                     },
                     {
                       "id": "C8jXb",
@@ -198,6 +228,2641 @@
                       }
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Kw6Re",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "u7WM0",
+                  "name": "Palette Panel",
+                  "width": 192,
+                  "height": "fill_container",
+                  "reusable": true,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CBr69",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "stroke": "$8:border-color-default",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "strokeAlignment": "outer",
+                      "padding": "$8:spacing-1",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pyTV7",
+                          "name": "Size",
+                          "width": "fill_container",
+                          "fill": "$8:text-color-default",
+                          "fontFamily": "$8:font-sans",
+                          "fontSize": "$8:text-sm",
+                          "fontWeight": "normal",
+                          "content": "Palette: empty",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "vFUuA",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Edit Palette",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "palette"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AoTP6",
+                      "name": "List",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "padding": [
+                        "$8:spacing-2.5",
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aBI9u",
+                          "name": "Empty Message",
+                          "width": "fill_container",
+                          "fill": "$8:text-color-muted",
+                          "fontFamily": "$8:font-sans",
+                          "fontSize": "$8:text-xs",
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "textAlign": "center",
+                          "content": "The palette is empty",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Z84wtO",
+                  "name": "Left Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "RYEEp",
+                  "name": "Workspace",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ino2y",
+                      "name": "Editor",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EFuzo",
+                          "name": "Toolbar",
+                          "opacity": 0.75,
+                          "width": 37,
+                          "height": "fill_container",
+                          "stroke": "$8:border-color-default",
+                          "strokeWidth": {
+                            "right": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "reusable": true,
+                          "layout": "vertical",
+                          "gap": "$8:spacing-1",
+                          "padding": "$8:spacing-1",
+                          "children": [
+                            {
+                              "id": "Zx7Uc",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Full Stitch",
+                              "variant": {
+                                "pressed": "true"
+                              },
+                              "descendants": {
+                                "8:BcsiG/8:z6hcRq": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-full"
+                                  }
+                                },
+                                "8:jfKRK": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "id": "LSGM2",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Petite Stitch",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-petite"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "HJknX",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Half Stitch",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-half"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "B0our",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Quarter Stitch",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-quarter"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "GfMON",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Line Stitch",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-back"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "Q5VCpO",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Node Stitch",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "stitch-french-knot"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "OAgh5",
+                              "type": "ref",
+                              "ref": "8:WNz8F",
+                              "name": "Separator",
+                              "width": 28,
+                              "height": 1
+                            },
+                            {
+                              "id": "h5xk2k",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Eraser",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "eraser"
+                                  }
+                                },
+                                "8:EkfQp": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "id": "m1GzA",
+                              "type": "ref",
+                              "ref": "8:HNu0V",
+                              "name": "Cursor",
+                              "variant": {
+                                "pressed": "false"
+                              },
+                              "descendants": {
+                                "8:t0OkS/8:BGEVz": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "cursor"
+                                  }
+                                },
+                                "8:EkfQp": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SCmE3",
+                          "name": "Welcome Area",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "reusable": true,
+                          "layout": "vertical",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "l5FiN",
+                              "name": "Main",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "E9nYB4",
+                                  "name": "Welcome Content",
+                                  "width": 746,
+                                  "layout": "vertical",
+                                  "gap": "$8:spacing-6",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "p1KKs",
+                                      "name": "Welcome Title",
+                                      "fill": "$8:text-color-default",
+                                      "fontFamily": "$8:font-sans",
+                                      "fontSize": "$8:text-4xl",
+                                      "fontWeight": "500",
+                                      "lineHeight": "$8:leading-4xl",
+                                      "content": "Welcome to Embroiderly!"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "bMOc8",
+                                      "name": "Get Started",
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "q5wFdE",
+                                          "name": "Get Started Line",
+                                          "gap": "$8:spacing-1",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "q4aADV",
+                                              "name": "Open Link",
+                                              "fill": "$8:color-primary",
+                                              "fontFamily": "$8:font-sans",
+                                              "fontSize": "$8:text-base",
+                                              "fontWeight": "normal",
+                                              "lineHeight": "$8:leading-base",
+                                              "content": "Open a pattern"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "W18bv",
+                                              "name": "Or",
+                                              "fill": "$8:text-color-default",
+                                              "fontFamily": "$8:font-sans",
+                                              "fontSize": "$8:text-base",
+                                              "fontWeight": "normal",
+                                              "lineHeight": "$8:leading-base",
+                                              "content": "or"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "SN9pl",
+                                              "name": "Create Link",
+                                              "fill": "$8:color-primary",
+                                              "fontFamily": "$8:font-sans",
+                                              "fontSize": "$8:text-base",
+                                              "fontWeight": "normal",
+                                              "lineHeight": "$8:leading-base",
+                                              "content": "create a new one"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "EETa4",
+                                              "name": "To Start",
+                                              "fill": "$8:text-color-default",
+                                              "fontFamily": "$8:font-sans",
+                                              "fontSize": "$8:text-base",
+                                              "fontWeight": "normal",
+                                              "lineHeight": "$8:leading-base",
+                                              "content": "to get started."
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "Cco0Y",
+                                          "name": "Drag And Drop",
+                                          "fill": "$8:text-color-default",
+                                          "fontFamily": "$8:font-sans",
+                                          "fontSize": "$8:text-base",
+                                          "fontWeight": "normal",
+                                          "lineHeight": "$8:leading-base",
+                                          "content": "Or drag and drop pattern files here."
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "GVPCo",
+                                      "name": "Sections",
+                                      "width": "fill_container",
+                                      "gap": "$8:spacing-4",
+                                      "justifyContent": "space_between",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "T27UPS",
+                                          "name": "Start Section",
+                                          "layout": "vertical",
+                                          "gap": "$8:spacing-1",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "oZoQp",
+                                              "name": "Start Heading",
+                                              "fill": "$8:text-color-default",
+                                              "fontFamily": "$8:font-sans",
+                                              "fontSize": "$8:text-lg",
+                                              "fontWeight": "normal",
+                                              "lineHeight": "$8:leading-lg",
+                                              "content": "Start"
+                                            },
+                                            {
+                                              "id": "vhWMZ",
+                                              "type": "ref",
+                                              "ref": "8:UWnL4",
+                                              "name": "Create Pattern",
+                                              "variant": {
+                                                "color": "primary",
+                                                "variant": "ghost",
+                                                "size": "md",
+                                                "shape": "default"
+                                              },
+                                              "descendants": {
+                                                "8:n5s4I1": {
+                                                  "enabled": true,
+                                                  "variant": {
+                                                    "name": "file-create"
+                                                  }
+                                                },
+                                                "8:HVqJd": {
+                                                  "content": "Create Pattern",
+                                                  "fontSize": "$8:text-base",
+                                                  "lineHeight": "$8:leading-base"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "id": "CtY4m",
+                                              "type": "ref",
+                                              "ref": "8:UWnL4",
+                                              "name": "Open Pattern",
+                                              "variant": {
+                                                "color": "primary",
+                                                "variant": "ghost",
+                                                "size": "md",
+                                                "shape": "default"
+                                              },
+                                              "descendants": {
+                                                "8:n5s4I1": {
+                                                  "enabled": true,
+                                                  "variant": {
+                                                    "name": "file-open"
+                                                  }
+                                                },
+                                                "8:HVqJd": {
+                                                  "content": "Open Pattern",
+                                                  "fontSize": "$8:text-base",
+                                                  "lineHeight": "$8:leading-base"
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "Jem3n",
+                                          "name": "Info",
+                                          "layout": "vertical",
+                                          "gap": "$8:spacing-5",
+                                          "children": [
+                                            {
+                                              "type": "frame",
+                                              "id": "J2loNN",
+                                              "name": "Customize Section",
+                                              "layout": "vertical",
+                                              "gap": "$8:spacing-1",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "v1QWa",
+                                                  "name": "Customize Heading",
+                                                  "fill": "$8:text-color-default",
+                                                  "fontFamily": "$8:font-sans",
+                                                  "fontSize": "$8:text-lg",
+                                                  "fontWeight": "normal",
+                                                  "lineHeight": "$8:leading-lg",
+                                                  "content": "Customize"
+                                                },
+                                                {
+                                                  "type": "frame",
+                                                  "id": "ygYEq",
+                                                  "name": "Settings",
+                                                  "cornerRadius": "$8:radius-md",
+                                                  "layout": "vertical",
+                                                  "padding": "$8:spacing-2",
+                                                  "children": [
+                                                    {
+                                                      "type": "frame",
+                                                      "id": "Ugxah",
+                                                      "name": "Settings Row",
+                                                      "gap": "$8:spacing-2",
+                                                      "alignItems": "center",
+                                                      "children": [
+                                                        {
+                                                          "type": "text",
+                                                          "id": "MYGuH",
+                                                          "name": "Settings Link",
+                                                          "fill": "$8:color-primary",
+                                                          "fontFamily": "$8:font-sans",
+                                                          "fontSize": "$8:text-base",
+                                                          "fontWeight": "500",
+                                                          "lineHeight": "$8:leading-base",
+                                                          "content": "Settings"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "type": "text",
+                                                      "id": "OatHV",
+                                                      "name": "Settings Text",
+                                                      "fill": "$8:text-color-default",
+                                                      "fontFamily": "$8:font-sans",
+                                                      "fontSize": "$8:text-base",
+                                                      "fontWeight": "normal",
+                                                      "lineHeight": "$8:leading-base",
+                                                      "content": "Customize Embroiderly according to your preferences."
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "frame",
+                                              "id": "d7ej8x",
+                                              "name": "Learn More Section",
+                                              "layout": "vertical",
+                                              "gap": "$8:spacing-1",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "fcHoh",
+                                                  "name": "Learn More Heading",
+                                                  "fill": "$8:text-color-default",
+                                                  "fontFamily": "$8:font-sans",
+                                                  "fontSize": "$8:text-lg",
+                                                  "fontWeight": "normal",
+                                                  "lineHeight": "$8:leading-lg",
+                                                  "content": "Learn More"
+                                                },
+                                                {
+                                                  "type": "frame",
+                                                  "id": "yvqcX",
+                                                  "name": "Documentation",
+                                                  "cornerRadius": "$8:radius-md",
+                                                  "layout": "vertical",
+                                                  "padding": "$8:spacing-2",
+                                                  "children": [
+                                                    {
+                                                      "type": "frame",
+                                                      "id": "PNqMB",
+                                                      "name": "Documentation Row",
+                                                      "gap": "$8:spacing-2",
+                                                      "alignItems": "center",
+                                                      "children": [
+                                                        {
+                                                          "type": "text",
+                                                          "id": "BlQMA",
+                                                          "name": "Documentation Link",
+                                                          "fill": "$8:color-primary",
+                                                          "fontFamily": "$8:font-sans",
+                                                          "fontSize": "$8:text-base",
+                                                          "fontWeight": "500",
+                                                          "lineHeight": "$8:leading-base",
+                                                          "content": "Documentation"
+                                                        },
+                                                        {
+                                                          "id": "DqFC8",
+                                                          "type": "ref",
+                                                          "ref": "8:p1lrw",
+                                                          "name": "External",
+                                                          "variant": {
+                                                            "name": "link-external"
+                                                          },
+                                                          "descendants": {
+                                                            "8:WePu2": {
+                                                              "fill": "$8:color-primary"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "type": "text",
+                                                      "id": "k4ZGs",
+                                                      "name": "Documentation Text",
+                                                      "fill": "$8:text-color-default",
+                                                      "fontFamily": "$8:font-sans",
+                                                      "fontSize": "$8:text-base",
+                                                      "fontWeight": "normal",
+                                                      "lineHeight": "$8:leading-base",
+                                                      "content": "Learn how to use Embroiderly by reading our guide."
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "frame",
+                                              "id": "tZkzP",
+                                              "name": "Get Help Section",
+                                              "layout": "vertical",
+                                              "gap": "$8:spacing-1",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "nFqNQ",
+                                                  "name": "Get Help Heading",
+                                                  "fill": "$8:text-color-default",
+                                                  "fontFamily": "$8:font-sans",
+                                                  "fontSize": "$8:text-lg",
+                                                  "fontWeight": "normal",
+                                                  "lineHeight": "$8:leading-lg",
+                                                  "content": "Get Help"
+                                                },
+                                                {
+                                                  "type": "frame",
+                                                  "id": "QU2Mb",
+                                                  "name": "Telegram Chat",
+                                                  "cornerRadius": "$8:radius-md",
+                                                  "layout": "vertical",
+                                                  "padding": "$8:spacing-2",
+                                                  "children": [
+                                                    {
+                                                      "type": "frame",
+                                                      "id": "gWrux",
+                                                      "name": "Telegram Chat Row",
+                                                      "gap": "$8:spacing-2",
+                                                      "alignItems": "center",
+                                                      "children": [
+                                                        {
+                                                          "type": "text",
+                                                          "id": "iG2ZN",
+                                                          "name": "Telegram Chat Link",
+                                                          "fill": "$8:color-primary",
+                                                          "fontFamily": "$8:font-sans",
+                                                          "fontSize": "$8:text-base",
+                                                          "fontWeight": "500",
+                                                          "lineHeight": "$8:leading-base",
+                                                          "content": "Telegram Chat"
+                                                        },
+                                                        {
+                                                          "id": "fm0oF",
+                                                          "type": "ref",
+                                                          "ref": "8:p1lrw",
+                                                          "name": "External",
+                                                          "variant": {
+                                                            "name": "link-external"
+                                                          },
+                                                          "descendants": {
+                                                            "8:WePu2": {
+                                                              "fill": "$8:color-primary"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "frame",
+                                                  "id": "aMw8j",
+                                                  "name": "Facebook Group",
+                                                  "cornerRadius": "$8:radius-md",
+                                                  "layout": "vertical",
+                                                  "padding": "$8:spacing-2",
+                                                  "children": [
+                                                    {
+                                                      "type": "frame",
+                                                      "id": "I3Qvh",
+                                                      "name": "Facebook Group Row",
+                                                      "gap": "$8:spacing-2",
+                                                      "alignItems": "center",
+                                                      "children": [
+                                                        {
+                                                          "type": "text",
+                                                          "id": "wLn9z",
+                                                          "name": "Facebook Group Link",
+                                                          "fill": "$8:color-primary",
+                                                          "fontFamily": "$8:font-sans",
+                                                          "fontSize": "$8:text-base",
+                                                          "fontWeight": "500",
+                                                          "lineHeight": "$8:leading-base",
+                                                          "content": "Facebook Group"
+                                                        },
+                                                        {
+                                                          "id": "kiyXj",
+                                                          "type": "ref",
+                                                          "ref": "8:p1lrw",
+                                                          "name": "External",
+                                                          "variant": {
+                                                            "name": "link-external"
+                                                          },
+                                                          "descendants": {
+                                                            "8:WePu2": {
+                                                              "fill": "$8:color-primary"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "OYWgQ",
+                              "name": "Credits",
+                              "gap": "$8:spacing-1",
+                              "padding": [
+                                "$8:spacing-2",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pZ7NS",
+                                  "name": "Credits Text",
+                                  "fill": "$8:text-color-default",
+                                  "fontFamily": "$8:font-sans",
+                                  "fontSize": "$8:text-xs",
+                                  "fontWeight": "normal",
+                                  "lineHeight": "$8:leading-xs",
+                                  "content": "Developed with love in Ukraine"
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "KEYF6",
+                                  "name": "Tryzub",
+                                  "width": 12,
+                                  "height": 18,
+                                  "stroke": "$8:text-color-default",
+                                  "strokeWidth": 1.2,
+                                  "geometry": "M1.5 2v10h3.5m5.5-10v10h-3.5m-5.5-10c2 1.5 3 3.5 3 6.5v3.5m6-10c-2 1.5-3 3.5-3 6.5v3.5m-1.5-11v11l-1.5 2.5 1.5 2 1.5-2-1.5-2.5",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    12,
+                                    18
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EzQOz",
+                      "name": "Workspace Footer",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "stroke": "$8:border-color-default",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "strokeAlignment": "inner",
+                      "reusable": true,
+                      "gap": "$8:spacing-2",
+                      "padding": [
+                        "$8:spacing-1",
+                        "$8:spacing-2"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "QXrmM",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Palette Panel Toggle",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "panel-left-close"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HJrIY",
+                          "name": "Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZOkfD",
+                          "name": "Zoom Controls",
+                          "width": 256,
+                          "gap": -1,
+                          "children": [
+                            {
+                              "id": "j8vhjn",
+                              "type": "ref",
+                              "ref": "8:u5naup",
+                              "name": "Zoom Input",
+                              "variant": {
+                                "variant": "outline",
+                                "orientation": "horizontal"
+                              },
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": [
+                                "$8:radius-md",
+                                0,
+                                0,
+                                "$8:radius-md"
+                              ],
+                              "descendants": {
+                                "8:uhy7j": {
+                                  "width": 28,
+                                  "height": 28
+                                },
+                                "8:ZFKhK": {
+                                  "content": "1",
+                                  "fontSize": "$8:text-xs"
+                                },
+                                "8:OmhYL": {
+                                  "width": 28,
+                                  "height": 28
+                                }
+                              }
+                            },
+                            {
+                              "id": "zHIKL",
+                              "type": "ref",
+                              "ref": "8:UWnL4",
+                              "name": "Zoom Presets",
+                              "variant": {
+                                "color": "neutral",
+                                "variant": "outline",
+                                "size": "sm",
+                                "shape": "square"
+                              },
+                              "width": 32,
+                              "height": 28,
+                              "cornerRadius": [
+                                0,
+                                "$8:radius-md",
+                                "$8:radius-md",
+                                0
+                              ],
+                              "descendants": {
+                                "8:yuJop": {
+                                  "enabled": true,
+                                  "variant": {
+                                    "name": "chevron-down"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "x1z77G",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Canvas Panel Toggle",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "panel-right-close"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "d09mUa",
+                  "name": "Right Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "pojIK",
+                  "name": "Canvas Panel",
+                  "width": 192,
+                  "height": "fill_container",
+                  "reusable": true,
+                  "layout": "vertical",
+                  "gap": "$8:spacing-1",
+                  "padding": "$8:spacing-1",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Q55Ch",
+                      "name": "Display Mode",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "children": [
+                        {
+                          "id": "AKeW4",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Mixed view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-mix"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Mixed view"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "TVVKJ",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Solid view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-square"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Solid view"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "k1HxR",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Stitches view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-full"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Stitches view"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "qBx8P",
+                      "type": "ref",
+                      "ref": "8:WNz8F",
+                      "name": "Separator",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GrbXl",
+                      "name": "View Options",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "children": [
+                        {
+                          "id": "c5pBQe",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Symbols",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "symbols"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Symbols"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "q0X0h",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Grid",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "grid"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Grid"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "l5V0J",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Rulers",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "expanded"
+                          },
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:xqQF6/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "rulers"
+                              }
+                            },
+                            "8:qLdFB": {
+                              "content": "Rulers"
+                            },
+                            "8:ZNewI": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "TV0rG",
+                      "type": "ref",
+                      "ref": "8:WNz8F",
+                      "name": "Separator",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XjLmP",
+                      "name": "Layers Header",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "gap": "$8:spacing-1",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "F2pja",
+                          "name": "Layers Icon",
+                          "width": 28,
+                          "height": 28,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "dK0I6",
+                              "type": "ref",
+                              "ref": "8:p1lrw",
+                              "name": "Icon",
+                              "variant": {
+                                "name": "layers"
+                              },
+                              "width": 16,
+                              "height": 16,
+                              "descendants": {
+                                "8:liO3h": {
+                                  "fill": "$8:text-color-default"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pRuMR",
+                          "name": "Layers Title",
+                          "width": "fill_container",
+                          "padding": [
+                            0,
+                            0,
+                            0,
+                            "$8:spacing-1"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tkTGW",
+                              "name": "Layers Label",
+                              "fill": "$8:text-color-default",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "500",
+                              "content": "Layers"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "USXLf",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Add Layer",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "plus"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "e93vo",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Remove Layer",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "trash"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EPhun",
+                      "name": "Layer List",
+                      "width": "fill_container",
+                      "height": "fit_content(1)",
+                      "layout": "vertical"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gZsXA",
+          "x": 2000,
+          "y": 0,
+          "name": "Welcome / Collapsed",
+          "theme": {
+            "8:mode": "dark"
+          },
+          "width": 1920,
+          "height": 1080,
+          "fill": "$8:background-color-default",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "nwmZu",
+              "type": "ref",
+              "ref": "QRHgC",
+              "name": "App Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "yKpqE",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lQuDr",
+                  "name": "Palette Panel Collapsed",
+                  "width": 44,
+                  "height": "fill_container",
+                  "reusable": true,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "v8fYz",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "stroke": "$8:border-color-default",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "strokeAlignment": "outer",
+                      "padding": "$8:spacing-1",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "sNDam",
+                          "type": "ref",
+                          "ref": "8:UWnL4",
+                          "name": "Edit Palette",
+                          "variant": {
+                            "color": "neutral",
+                            "variant": "ghost",
+                            "size": "md",
+                            "shape": "square"
+                          },
+                          "descendants": {
+                            "8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "palette"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M77QIE",
+                      "name": "List",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "padding": [
+                        "$8:spacing-2.5",
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vz39s",
+                          "name": "Empty Message",
+                          "width": "fill_container",
+                          "fill": "$8:text-color-muted",
+                          "fontFamily": "$8:font-sans",
+                          "fontSize": "$8:text-xs",
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "textAlign": "center",
+                          "content": "The palette is empty",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "CQReY",
+                  "name": "Left Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "xvVXl",
+                  "name": "Workspace",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Jtg4a",
+                      "name": "Editor",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "i07p4",
+                          "type": "ref",
+                          "ref": "EFuzo",
+                          "name": "Toolbar",
+                          "height": "fill_container",
+                          "opacity": 0.75
+                        },
+                        {
+                          "id": "kiFjW",
+                          "type": "ref",
+                          "ref": "SCmE3",
+                          "name": "Welcome Area",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "descendants": {
+                            "E9nYB4": {
+                              "width": 898
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "vylH5",
+                      "type": "ref",
+                      "ref": "EzQOz",
+                      "name": "Footer",
+                      "width": "fill_container",
+                      "opacity": 0.75,
+                      "descendants": {
+                        "QXrmM/8:BGEVz": {
+                          "variant": {
+                            "name": "panel-left-open"
+                          }
+                        },
+                        "j8vhjn/8:ZFKhK": {
+                          "content": "1"
+                        },
+                        "x1z77G/8:BGEVz": {
+                          "variant": {
+                            "name": "panel-right-open"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Sjiwd",
+                  "name": "Right Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "E7ghlr",
+                  "name": "Canvas Panel Collapsed",
+                  "width": 36,
+                  "height": "fill_container",
+                  "reusable": true,
+                  "layout": "vertical",
+                  "gap": "$8:spacing-1",
+                  "padding": "$8:spacing-1",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JjFrv",
+                      "name": "Display Mode",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "children": [
+                        {
+                          "id": "Mjrb7",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Mixed view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-mix"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "RserM",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Solid view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-square"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "N10Op2",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Stitches view",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "stitch-full"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "x0fT0y",
+                      "type": "ref",
+                      "ref": "8:WNz8F",
+                      "name": "Separator",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oYrOS",
+                      "name": "View Options",
+                      "opacity": 0.75,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "children": [
+                        {
+                          "id": "t3p7g",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Symbols",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "symbols"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "p4tDdw",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Grid",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "grid"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "iowP1",
+                          "type": "ref",
+                          "ref": "8:lTytZ",
+                          "name": "Rulers",
+                          "variant": {
+                            "pressed": "false",
+                            "layout": "compact"
+                          },
+                          "descendants": {
+                            "8:u7YTRK/8:BGEVz": {
+                              "enabled": true,
+                              "variant": {
+                                "name": "rulers"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "OTEib",
+                      "type": "ref",
+                      "ref": "8:WNz8F",
+                      "name": "Separator",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "id": "d9FEwX",
+                      "type": "ref",
+                      "ref": "8:UWnL4",
+                      "name": "Layers",
+                      "opacity": 0.75,
+                      "variant": {
+                        "color": "neutral",
+                        "variant": "ghost",
+                        "size": "md",
+                        "shape": "square"
+                      },
+                      "descendants": {
+                        "8:BGEVz": {
+                          "enabled": true,
+                          "variant": {
+                            "name": "layers"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gFIng",
+          "x": 0,
+          "y": 1160,
+          "name": "Pattern / Expanded",
+          "theme": {
+            "8:mode": "dark"
+          },
+          "width": 1920,
+          "height": 1080,
+          "fill": "$8:background-color-default",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "g0skA",
+              "type": "ref",
+              "reusable": true,
+              "ref": "QRHgC",
+              "name": "App Header / Pattern",
+              "width": "fill_container",
+              "descendants": {
+                "xmz1t": {
+                  "enabled": true
+                },
+                "tzyQh": {
+                  "children": [
+                    {
+                      "id": "O6o3Mg",
+                      "type": "ref",
+                      "ref": "8:sVV7K",
+                      "name": "Tabs",
+                      "variant": {
+                        "orientation": "horizontal"
+                      },
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#00000000",
+                      "padding": 0,
+                      "cornerRadius": [
+                        "$8:radius-lg",
+                        "$8:radius-lg",
+                        0,
+                        0
+                      ],
+                      "descendants": {
+                        "8:Qr0SB": {
+                          "cornerRadius": [
+                            "$8:radius-md",
+                            "$8:radius-md",
+                            0,
+                            0
+                          ],
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "width": 80,
+                          "effect": []
+                        },
+                        "8:Qr0SB/8:l8Z2rx": {
+                          "content": "Piggies"
+                        },
+                        "8:Qr0SB/8:OC2DR": {
+                          "enabled": true
+                        },
+                        "8:yyc7a": {
+                          "cornerRadius": [
+                            "$8:radius-md",
+                            "$8:radius-md",
+                            0,
+                            0
+                          ],
+                          "height": "fill_container",
+                          "justifyContent": "center"
+                        },
+                        "8:yyc7a/8:gc1e9": {
+                          "content": "Festive Capy"
+                        },
+                        "8:yyc7a/8:vsbUK": {
+                          "enabled": true
+                        },
+                        "8:yyc7a/8:vsbUK/8:vZc1x": {
+                          "fill": "$8:text-color-default"
+                        },
+                        "8:iYIfF": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "XGouB": {
+                  "enabled": true
+                },
+                "q7kJC": {
+                  "enabled": true
+                },
+                "FbH6U": {
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "tnOSH",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "clip": true,
+              "children": [
+                {
+                  "id": "dVCLb",
+                  "type": "ref",
+                  "ref": "u7WM0",
+                  "name": "Palette Panel",
+                  "height": "fill_container",
+                  "descendants": {
+                    "pyTV7": {
+                      "content": "Palette: 7 colors"
+                    },
+                    "AoTP6": {
+                      "type": "frame",
+                      "id": "xnvtV",
+                      "name": "List",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "padding": "$8:spacing-1",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KLUad",
+                          "name": "Palette Item",
+                          "width": "fill_container",
+                          "height": 28,
+                          "fill": "#23725C",
+                          "cornerRadius": "$8:radius-md",
+                          "reusable": true,
+                          "gap": "$8:spacing-2",
+                          "padding": [
+                            0,
+                            "$8:spacing-1.5"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ek5Cw",
+                              "name": "Symbol",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "#FFFFFF",
+                              "cornerRadius": "$8:radius-sm",
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "ecsDf",
+                                  "x": 2,
+                                  "y": 2,
+                                  "name": "Glyph",
+                                  "width": 12,
+                                  "height": 12,
+                                  "fill": "#000000",
+                                  "fillRule": "evenodd",
+                                  "geometry": "M1.5 2.5h3v3h3v3h3v2h-5v-3h-3v-3h-1z",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    12,
+                                    12
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "e2AdB",
+                              "name": "Title",
+                              "width": "fill_container",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "normal",
+                              "content": "DMC 943, Turquoise …",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sbUkY",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 322",
+                          "fill": "#405977",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ek5Cw": {
+                              "fill": "#00000000"
+                            },
+                            "ecsDf": {
+                              "enabled": false
+                            },
+                            "e2AdB": {
+                              "content": "DMC 322, Navy Blue …",
+                              "fill": "#FFFFFF"
+                            }
+                          }
+                        },
+                        {
+                          "id": "y7h01",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 310",
+                          "fill": "#000000",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M2 3.5l1.5-1.5 2.5 2.5 2.5-2.5 1.5 1.5-2.5 2.5 2.5 2.5-1.5 1.5-2.5-2.5-2.5 2.5-1.5-1.5 2.5-2.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 310, Black",
+                              "fill": "#FFFFFF"
+                            }
+                          }
+                        },
+                        {
+                          "id": "sCRru",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 3708",
+                          "fill": "#FF889F",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M5.2 1.5h1.6v3l2.6-1.5 0.8 1.4-2.6 1.6 2.6 1.6-0.8 1.4-2.6-1.5v3h-1.6v-3l-2.6 1.5-0.8-1.4 2.6-1.6-2.6-1.6 0.8-1.4 2.6 1.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 3708, Melon LT",
+                              "fill": "#000000"
+                            }
+                          }
+                        },
+                        {
+                          "id": "D3rev",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 3773",
+                          "fill": "#B17460",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M3.5 4h5l2.5 4.5h-10z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 3773, Flesh Med",
+                              "fill": "#000000"
+                            }
+                          }
+                        },
+                        {
+                          "id": "r1oFb",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 326",
+                          "fill": "#A61238",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M4 10.5v-5l3.5-4h1.5v2.5l-3 3v3.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 326, Rose very …",
+                              "fill": "#FFFFFF"
+                            }
+                          }
+                        },
+                        {
+                          "id": "QsBOb",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 367",
+                          "fill": "#406647",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M2 2c1.2 0 2 1 4 1s2.8-1 4-1v5a4 4 0 0 1-8 0z m1.5 2.5v2.5a2.5 2.5 0 0 0 5 0v-2.5c-1 0.6-1.5 0.8-2.5 0.8s-1.5-0.2-2.5-0.8z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 367, Pistachio …",
+                              "fill": "#FFFFFF"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "rectangle",
+                  "id": "thjkI",
+                  "name": "Left Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "cf3MX",
+                  "name": "Workspace",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ry3ba",
+                      "name": "Editor",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "bwCJu",
+                          "type": "ref",
+                          "ref": "EFuzo",
+                          "name": "Toolbar",
+                          "height": "fill_container",
+                          "opacity": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "l6k4q",
+                          "name": "Pattern Canvas",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$8:background-color-default",
+                          "reusable": true,
+                          "justifyContent": "center",
+                          "clip": true,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "YOqst",
+                              "name": "Chart",
+                              "width": 951,
+                              "height": "fill_container",
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "images/piggies.png",
+                                "mode": "contain"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Ewtlu",
+                      "type": "ref",
+                      "ref": "EzQOz",
+                      "name": "Footer",
+                      "width": "fill_container",
+                      "opacity": 1,
+                      "descendants": {
+                        "j8vhjn/8:ZFKhK": {
+                          "content": "16"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "v5SBKT",
+                  "name": "Right Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "id": "iypBb",
+                  "type": "ref",
+                  "ref": "pojIK",
+                  "name": "Canvas Panel",
+                  "width": 208,
+                  "height": "fill_container",
+                  "descendants": {
+                    "Q55Ch": {
+                      "opacity": 1
+                    },
+                    "TVVKJ": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "expanded"
+                      }
+                    },
+                    "TVVKJ/8:MsAwF/8:z6hcRq": {
+                      "variant": {
+                        "name": "stitch-square"
+                      },
+                      "enabled": true
+                    },
+                    "TVVKJ/8:gLLBz": {
+                      "content": "Solid view"
+                    },
+                    "TVVKJ/8:IyByM": {
+                      "enabled": false
+                    },
+                    "GrbXl": {
+                      "opacity": 1
+                    },
+                    "q0X0h": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "expanded"
+                      }
+                    },
+                    "q0X0h/8:MsAwF/8:z6hcRq": {
+                      "enabled": true
+                    },
+                    "q0X0h/8:gLLBz": {
+                      "content": "Grid"
+                    },
+                    "q0X0h/8:IyByM": {
+                      "enabled": false
+                    },
+                    "l5V0J": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "expanded"
+                      }
+                    },
+                    "l5V0J/8:MsAwF/8:z6hcRq": {
+                      "variant": {
+                        "name": "rulers"
+                      },
+                      "enabled": true
+                    },
+                    "l5V0J/8:gLLBz": {
+                      "content": "Rulers"
+                    },
+                    "l5V0J/8:IyByM": {
+                      "enabled": false
+                    },
+                    "XjLmP": {
+                      "opacity": 1
+                    },
+                    "EPhun": {
+                      "children": [
+                        {
+                          "id": "AQhq2",
+                          "type": "ref",
+                          "ref": "8:sxzBZ",
+                          "name": "Layer Tree",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:KME8E": {
+                              "variant": {
+                                "selected": "true"
+                              }
+                            },
+                            "8:KME8E/8:POQNU": {
+                              "content": "Layer 1"
+                            },
+                            "8:KME8E/8:Zdszh": {
+                              "enabled": true
+                            },
+                            "8:KME8E/8:DxaRv": {
+                              "variant": {
+                                "name": "chevron-up"
+                              }
+                            },
+                            "8:KME8E/8:WaKTV": {
+                              "enabled": true
+                            },
+                            "8:sdAZ8": {
+                              "type": "frame",
+                              "id": "k3Df7",
+                              "name": "Items",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": "$8:spacing-0.5",
+                              "children": [
+                                {
+                                  "id": "BRzO3",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Full Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-full"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Full Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "I35GNX",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Petite Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-petite"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Petite Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "RZmWI",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Half Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-half"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Half Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "GXU6x",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Quarter Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-quarter"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Quarter Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "hXYts",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Back Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-back"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Back Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "C7NUV",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Straight Stitches",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-straight"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Straight Stitches"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "RvNou",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "French Knots",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-french-knot"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "French Knots"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Ono4r",
+                                  "type": "ref",
+                                  "ref": "8:s8997G",
+                                  "name": "Beads",
+                                  "variant": {
+                                    "selected": "false"
+                                  },
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "8:S26N5": {
+                                      "enabled": true,
+                                      "variant": {
+                                        "name": "stitch-bead"
+                                      }
+                                    },
+                                    "8:FRvIM": {
+                                      "content": "Beads"
+                                    },
+                                    "8:OkfTt": {
+                                      "enabled": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "8:mLurB": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CCtaz",
+          "x": 2000,
+          "y": 1160,
+          "name": "Pattern / Collapsed",
+          "theme": {
+            "8:mode": "dark"
+          },
+          "width": 1920,
+          "height": 1080,
+          "fill": "$8:background-color-default",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "xJ2ex",
+              "type": "ref",
+              "ref": "g0skA",
+              "name": "App Header",
+              "width": "fill_container",
+              "descendants": {
+                "O6o3Mg/8:Qr0SB": {
+                  "width": 80
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "Ke6eu",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "clip": true,
+              "children": [
+                {
+                  "id": "QmFgW",
+                  "type": "ref",
+                  "ref": "lQuDr",
+                  "name": "Palette Panel Collapsed",
+                  "height": "fill_container",
+                  "descendants": {
+                    "M77QIE": {
+                      "type": "frame",
+                      "id": "p6GIk4",
+                      "name": "List",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-1",
+                      "padding": "$8:spacing-1",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "xggLI",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 943",
+                          "fill": "#23725C",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M1.5 2.5h3v3h3v3h3v2h-5v-3h-3v-3h-1z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 943, Turquoise …",
+                              "fill": "#FFFFFF",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "jmNP0",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 322",
+                          "fill": "#405977",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ek5Cw": {
+                              "fill": "#00000000"
+                            },
+                            "ecsDf": {
+                              "enabled": false
+                            },
+                            "e2AdB": {
+                              "content": "DMC 322, Navy Blue …",
+                              "fill": "#FFFFFF",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "hfkXE",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 310",
+                          "fill": "#000000",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M2 3.5l1.5-1.5 2.5 2.5 2.5-2.5 1.5 1.5-2.5 2.5 2.5 2.5-1.5 1.5-2.5-2.5-2.5 2.5-1.5-1.5 2.5-2.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 310, Black",
+                              "fill": "#FFFFFF",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "A6LFd",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 3708",
+                          "fill": "#FF889F",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M5.2 1.5h1.6v3l2.6-1.5 0.8 1.4-2.6 1.6 2.6 1.6-0.8 1.4-2.6-1.5v3h-1.6v-3l-2.6 1.5-0.8-1.4 2.6-1.6-2.6-1.6 0.8-1.4 2.6 1.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 3708, Melon LT",
+                              "fill": "#000000",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "rLw6W",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 3773",
+                          "fill": "#B17460",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M3.5 4h5l2.5 4.5h-10z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 3773, Flesh Med",
+                              "fill": "#000000",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "yu4EK",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 326",
+                          "fill": "#A61238",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M4 10.5v-5l3.5-4h1.5v2.5l-3 3v3.5z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 326, Rose very …",
+                              "fill": "#FFFFFF",
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "Y0wq52",
+                          "type": "ref",
+                          "ref": "KLUad",
+                          "name": "DMC 367",
+                          "fill": "#406647",
+                          "width": 36,
+                          "justifyContent": "center",
+                          "descendants": {
+                            "ecsDf": {
+                              "geometry": "M2 2c1.2 0 2 1 4 1s2.8-1 4-1v5a4 4 0 0 1-8 0z m1.5 2.5v2.5a2.5 2.5 0 0 0 5 0v-2.5c-1 0.6-1.5 0.8-2.5 0.8s-1.5-0.2-2.5-0.8z"
+                            },
+                            "e2AdB": {
+                              "content": "DMC 367, Pistachio …",
+                              "fill": "#FFFFFF",
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "rectangle",
+                  "id": "O7DFwA",
+                  "name": "Left Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "dbAlC",
+                  "name": "Workspace",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C1c6Jg",
+                      "name": "Editor",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "eunSl",
+                          "type": "ref",
+                          "ref": "EFuzo",
+                          "name": "Toolbar",
+                          "height": "fill_container",
+                          "opacity": 1
+                        },
+                        {
+                          "id": "upeyk",
+                          "type": "ref",
+                          "ref": "l6k4q",
+                          "name": "Pattern Canvas",
+                          "width": "fill_container",
+                          "height": "fill_container"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "kryzD",
+                      "type": "ref",
+                      "ref": "EzQOz",
+                      "name": "Footer",
+                      "width": "fill_container",
+                      "opacity": 1,
+                      "descendants": {
+                        "QXrmM/8:BGEVz": {
+                          "variant": {
+                            "name": "panel-left-open"
+                          }
+                        },
+                        "j8vhjn/8:ZFKhK": {
+                          "content": "16"
+                        },
+                        "x1z77G/8:BGEVz": {
+                          "variant": {
+                            "name": "panel-right-open"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "USBrZ",
+                  "name": "Right Handle",
+                  "width": 4,
+                  "height": "fill_container",
+                  "fill": "$8:border-color-default"
+                },
+                {
+                  "id": "Fx1nQ",
+                  "type": "ref",
+                  "ref": "E7ghlr",
+                  "name": "Canvas Panel Collapsed",
+                  "height": "fill_container",
+                  "descendants": {
+                    "JjFrv": {
+                      "opacity": 1
+                    },
+                    "RserM": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "compact"
+                      }
+                    },
+                    "RserM/8:By5gf/8:z6hcRq": {
+                      "variant": {
+                        "name": "stitch-square"
+                      },
+                      "enabled": true
+                    },
+                    "oYrOS": {
+                      "opacity": 1
+                    },
+                    "p4tDdw": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "compact"
+                      }
+                    },
+                    "p4tDdw/8:By5gf/8:z6hcRq": {
+                      "enabled": true
+                    },
+                    "iowP1": {
+                      "variant": {
+                        "pressed": "true",
+                        "layout": "compact"
+                      }
+                    },
+                    "iowP1/8:By5gf/8:z6hcRq": {
+                      "variant": {
+                        "name": "rulers"
+                      },
+                      "enabled": true
+                    },
+                    "d9FEwX": {
+                      "opacity": 1
+                    }
+                  }
                 }
               ]
             }
