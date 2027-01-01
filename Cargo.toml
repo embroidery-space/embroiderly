@@ -94,7 +94,7 @@ futures = "0.3.32"
 byteorder = "1.5.0"
 encoding_rs = "0.8.35"
 hex = "0.4.3"
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 
 # Fonts handling
 ttf-parser = "0.25.1"
@@ -143,7 +143,7 @@ js-sys = "0.3.95"
 web-sys = "0.3.95"
 
 # Iterator utilities
-itertools = "0.15.0"
+itertools = "0.16.0"
 
 # Time utilities
 time = "0.3.55"

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
+    "build:pdf": "typst compile .typst/main.typ ../app/src-tauri/help/embroiderly.en.pdf --root . --input lang=en --font-path .typst/fonts/ && typst compile .typst/main.typ ../app/src-tauri/help/embroiderly.uk.pdf --root . --input lang=uk --font-path .typst/fonts/",
     "preview": "vitepress preview",
     "screenshots": "wdio run .screenshots/wdio.conf.ts",
     "check-types": "tsc -p .screenshots/tsconfig.json"
@@ -28,6 +29,7 @@
     "@wdio/mocha-framework": "catalog:",
     "@wdio/spec-reporter": "catalog:",
     "@wdio/visual-service": "catalog:",
+    "magicast": "catalog:",
     "sharp": "catalog:",
     "typescript": "catalog:",
     "vitepress": "catalog:",

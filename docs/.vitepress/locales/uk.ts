@@ -1,6 +1,6 @@
 import { LocaleConfig } from "vitepress";
 
-import { html, licenses, socials } from "../shared/";
+import { html, licenses, socials } from "../shared/index.ts";
 
 const download = {
   text: "Завантажити",

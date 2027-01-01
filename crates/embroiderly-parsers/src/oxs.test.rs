@@ -12,7 +12,7 @@ fn create_reader(xml: &str) -> Reader<&[u8]> {
 }
 
 fn create_writer() -> Writer<std::io::Cursor<Vec<u8>>> {
-  Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2)
+  Writer::new_with_indent(std::io::Cursor::new(Vec::new()), ' ', 2)
 }
 
 #[test]
