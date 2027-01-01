@@ -7,147 +7,148 @@ packages:
 
 saveExact: true
 
-catalogMode: strict
-cleanupUnusedCatalogs: true
 catalog:
-  # Tauri
-  "@tauri-apps/api": next
-  "@tauri-apps/cli": next
-  ## Official Tauri plugins
-  "@tauri-apps/plugin-fs": next
-  "@tauri-apps/plugin-opener": next
-  "@tauri-apps/plugin-process": next
-  "@tauri-apps/plugin-updater": next
+  mode: strict
+  unused: prune
+  entries:
+    # Tauri
+    "@tauri-apps/api": next
+    "@tauri-apps/cli": next
+    ## Official Tauri plugins
+    "@tauri-apps/plugin-fs": next
+    "@tauri-apps/plugin-opener": next
+    "@tauri-apps/plugin-process": next
+    "@tauri-apps/plugin-updater": next
 
-  # Vue
-  "@tanstack/vue-hotkeys": 0.13.0
-  "@vueuse/core": 15.1.0
-  "@vueuse/integrations": 15.1.0
-  "vue": 3.5.48
-  "vue-component-type-helpers": 3.4.5
-  "pinia": 4.1.1
-  "pinia-plugin-persistedstate": 4.7.1
+    # Vue
+    "@tanstack/vue-hotkeys": 0.13.0
+    "@vueuse/core": 15.1.0
+    "@vueuse/integrations": 15.1.0
+    "vue": 3.5.48
+    "vue-component-type-helpers": 3.4.5
+    "pinia": 4.1.1
+    "pinia-plugin-persistedstate": 4.7.1
 
-  # Form validation
-  "@standard-schema/spec": 1.1.0
-  "@standard-schema/utils": 0.3.0
-  "zod": 4.6.7
+    # Form validation
+    "@standard-schema/spec": 1.1.0
+    "@standard-schema/utils": 0.3.0
+    "zod": 4.6.7
 
-  # CodeMirror
-  "@codemirror/autocomplete": 6.20.4
-  "@codemirror/commands": 6.11.2
-  "@codemirror/language": 6.13.1
-  "@codemirror/lint": 6.9.8
-  "@codemirror/search": 6.7.3
-  "@codemirror/state": 6.7.6
-  "@codemirror/view": 6.44.5
-  "@lezer/highlight": 1.2.5
-  "@uiw/codemirror-themes": 4.25.16
-  "codemirror-lang-typst": 0.6.0
+    # CodeMirror
+    "@codemirror/autocomplete": 6.20.4
+    "@codemirror/commands": 6.11.2
+    "@codemirror/language": 6.13.1
+    "@codemirror/lint": 6.9.8
+    "@codemirror/search": 6.7.3
+    "@codemirror/state": 6.7.6
+    "@codemirror/view": 6.44.5
+    "@lezer/highlight": 1.2.5
+    "@uiw/codemirror-themes": 4.25.16
+    "codemirror-lang-typst": 0.6.0
 
-  # Localization
-  "@fluent/bundle": 0.19.1
-  "fluent-vue": 3.8.3
+    # Localization
+    "@fluent/bundle": 0.19.1
+    "fluent-vue": 3.8.3
 
-  # Canvas rendering
-  "pixi.js": 8.24.0
-  "@pixi/devtools": 2.0.1
+    # Canvas rendering
+    "pixi.js": 8.24.0
+    "@pixi/devtools": 2.0.1
 
-  # De/serialization
-  "@zorsh/zorsh": 0.5.2
+    # De/serialization
+    "@zorsh/zorsh": 0.5.2
 
-  # Telemetry
-  "@sentry/core": 11.29.0
-  "@sentry/vue": 11.29.0
-  "posthog-js": 1.467.14
+    # Telemetry
+    "@sentry/core": 11.29.0
+    "@sentry/vue": 11.29.0
+    "posthog-js": 1.467.14
 
-  # Onboarding
-  "driver.js": 1.14.0
+    # Onboarding
+    "driver.js": 1.14.0
 
-  # Utilities
-  "color-convert": 3.1.3
-  "comlink": 4.4.2
-  "es-toolkit": 1.54.0
-  "eventemitter3": 5.0.4
-  "fuse.js": 7.5.0
-  "sharp": 0.35.6
-  "show-open-file-picker": 0.4.0
-  "sortablejs": 1.15.7
-  "stacktracey": 2.2.0
-  "ua-parser-js": 2.0.11
-  "uuid": 14.0.3
+    # Utilities
+    "color-convert": 3.1.3
+    "comlink": 4.4.2
+    "es-toolkit": 1.54.0
+    "eventemitter3": 5.0.4
+    "fuse.js": 7.5.0
+    "sharp": 0.35.6
+    "show-open-file-picker": 0.4.0
+    "sortablejs": 1.15.7
+    "stacktracey": 2.2.0
+    "ua-parser-js": 2.0.11
+    "uuid": 14.0.3
 
-  # Documentation
-  "@cssnr/vitepress-swiper": 0.3.1
-  "@vite-pwa/vitepress": 2.0.7
-  "magicast": 0.5.5
-  "swiper": 14.5.0
-  "vitepress": 2.0.0-alpha.21
-  "vitepress-plugin-llms": 1.16.0
+    # Documentation
+    "@cssnr/vitepress-swiper": 0.3.1
+    "@vite-pwa/vitepress": 2.0.7
+    "magicast": 0.5.5
+    "swiper": 14.5.0
+    "vitepress": 2.0.0-alpha.21
+    "vitepress-plugin-llms": 1.16.0
 
-  # Code Quality
-  "eslint": 10.7.0
-  "@vitest/eslint-plugin": 1.6.29
-  "@vue/eslint-config-prettier": 10.2.0
-  "@vue/eslint-config-typescript": 14.9.0
-  "eslint-plugin-no-only-tests": 3.4.0
-  "eslint-plugin-oxlint": 1.100.0
-  "eslint-plugin-vue": 10.14.0
-  "eslint-plugin-wdio": 9.31.3
-  "eslint-plugin-yml": 3.10.1
-  "markdownlint-cli2": 0.25.0
-  "oxfmt": 0.85.0
-  "oxlint": 1.100.0
-  "stylelint": 18.3.0
-  "stylelint-config-standard": 41.1.0
-  "stylelint-config-recommended-vue": 2.0.0
-  "stylelint-config-clean-order": 10.0.0
+    # Code Quality
+    "eslint": 10.7.0
+    "@vitest/eslint-plugin": 1.6.29
+    "@vue/eslint-config-prettier": 10.2.0
+    "@vue/eslint-config-typescript": 14.9.0
+    "eslint-plugin-no-only-tests": 3.4.0
+    "eslint-plugin-oxlint": 1.100.0
+    "eslint-plugin-vue": 10.14.0
+    "eslint-plugin-wdio": 9.31.3
+    "eslint-plugin-yml": 3.10.1
+    "markdownlint-cli2": 0.25.0
+    "oxfmt": 0.85.0
+    "oxlint": 1.100.0
+    "stylelint": 18.3.0
+    "stylelint-config-standard": 41.1.0
+    "stylelint-config-recommended-vue": 2.0.0
+    "stylelint-config-clean-order": 10.0.0
 
-  # Build tools
-  "concurrently": 10.1.0
-  "vite": 8.4.6
-  "vite-plugin-pwa": 2.0.0
-  "vite-plugin-vue-devtools": 8.2.1
-  "@vite-pwa/assets-generator": 2.0.0
-  "@vitejs/plugin-vue": 6.1.2
-  "wrangler": 4.177.0
+    # Build tools
+    "concurrently": 10.1.0
+    "vite": 8.4.6
+    "vite-plugin-pwa": 2.0.0
+    "vite-plugin-vue-devtools": 8.2.1
+    "@vite-pwa/assets-generator": 2.0.0
+    "@vitejs/plugin-vue": 6.1.2
+    "wrangler": 4.177.0
 
-  # PWA
-  "workbox-precaching": 7.4.1
-  "workbox-window": 7.4.1
+    # PWA
+    "workbox-precaching": 7.4.1
+    "workbox-window": 7.4.1
 
-  # Storybook
-  "storybook": 10.6.9
-  "@storybook/vue3-vite": 10.6.9
-  "@storybook/addon-docs": 10.6.9
-  "@storybook/addon-vitest": 10.6.9
-  "storybook-addon-vis": 4.8.0
+    # Storybook
+    "storybook": 10.6.9
+    "@storybook/vue3-vite": 10.6.9
+    "@storybook/addon-docs": 10.6.9
+    "@storybook/addon-vitest": 10.6.9
+    "storybook-addon-vis": 4.8.0
 
-  # TypeScript
-  "typescript": 6.0.3
-  "vue-tsc": 3.4.5
-  "@tsconfig/node24": 24.0.6
-  "@tsconfig/strictest": 2.0.9
-  "@vue/tsconfig": 0.9.1
+    # TypeScript
+    "typescript": 6.0.3
+    "vue-tsc": 3.4.5
+    "@tsconfig/node24": 24.0.6
+    "@tsconfig/strictest": 2.0.9
+    "@vue/tsconfig": 0.9.1
 
-  # Testing
-  "@pinia/testing": 2.0.3
-  "@vitest/browser-webdriverio": 5.0.0
-  "vitest": 5.1.2
-  "vitest-browser-vue": 3.1.0
+    # Testing
+    "@pinia/testing": 2.0.3
+    "@vitest/browser-webdriverio": 5.0.0
+    "vitest": 5.1.2
+    "vitest-browser-vue": 3.1.0
 
-  # WebdriverIO
-  "@wdio/cli": 9.32.0
-  "@wdio/globals": 9.31.3
-  "@wdio/local-runner": 9.32.0
-  "@wdio/mocha-framework": 9.32.0
-  "@wdio/spec-reporter": 9.32.0
-  "@wdio/visual-service": 10.2.1
+    # WebdriverIO
+    "@wdio/cli": 9.32.0
+    "@wdio/globals": 9.31.3
+    "@wdio/local-runner": 9.32.0
+    "@wdio/mocha-framework": 9.32.0
+    "@wdio/spec-reporter": 9.32.0
+    "@wdio/visual-service": 10.2.1
 
-  # Types
-  "@types/mocha": 10.0.10
-  "@types/node": 24.19.5
-  "@types/sortablejs": 1.15.9
+    # Types
+    "@types/mocha": 10.0.10
+    "@types/node": 24.19.5
+    "@types/sortablejs": 1.15.9
 
 strictDepBuilds: true
 allowBuilds:
