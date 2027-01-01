@@ -14224,6 +14224,7 @@
               "fontFamily": "$font-sans",
               "fontSize": "$text-sm",
               "fontWeight": "normal",
+              "lineHeight": "$leading-sm",
               "content": "Lorem ipsum"
             }
           ]
@@ -16323,6 +16324,7 @@
               "fontFamily": "$font-sans",
               "fontSize": "$text-sm",
               "fontWeight": "normal",
+              "lineHeight": "$leading-sm",
               "content": "Lorem ipsum",
               "textGrowth": "fixed-width"
             }

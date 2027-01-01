@@ -2909,7 +2909,7 @@
                   "variant": {
                     "orientation": "vertical"
                   },
-                  "width": 110,
+                  "width": 114,
                   "fill": "#00000000",
                   "cornerRadius": 0,
                   "children": [
@@ -3076,7 +3076,7 @@
                           "width": "fill_container",
                           "descendants": {
                             "8:b2mWg": {
-                              "content": "Large"
+                              "content": "Medium"
                             }
                           }
                         },
@@ -3158,6 +3158,9 @@
             "8:mode": "dark"
           },
           "descendants": {
+            "uvWnQ": {
+              "width": 114
+            },
             "F7kak": {
               "variant": {
                 "selected": "false"
@@ -3264,6 +3267,9 @@
             "8:mode": "dark"
           },
           "descendants": {
+            "uvWnQ": {
+              "width": 114
+            },
             "F7kak": {
               "variant": {
                 "selected": "false"
@@ -3394,6 +3400,9 @@
             "8:mode": "dark"
           },
           "descendants": {
+            "uvWnQ": {
+              "width": 114
+            },
             "F7kak": {
               "variant": {
                 "selected": "false"
@@ -3470,6 +3479,9 @@
             "8:mode": "dark"
           },
           "descendants": {
+            "uvWnQ": {
+              "width": 114
+            },
             "F7kak": {
               "variant": {
                 "selected": "false"
@@ -3553,6 +3565,9 @@
             "8:mode": "dark"
           },
           "descendants": {
+            "uvWnQ": {
+              "width": 114
+            },
             "F7kak": {
               "variant": {
                 "selected": "false"
@@ -3655,6 +3670,145 @@
                   }
                 }
               ]
+            }
+          }
+        },
+        {
+          "id": "LhHTn",
+          "type": "ref",
+          "ref": "8:ihyoe",
+          "name": "Pattern Information",
+          "x": 0,
+          "y": 880,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "8:TIump": {
+              "content": "Pattern Information"
+            },
+            "8:ZYsDe": {
+              "enabled": false
+            },
+            "8:CptWt": {
+              "type": "frame",
+              "id": "fzGDH",
+              "name": "Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "padding": "$8:spacing-4",
+              "children": [
+                {
+                  "id": "ZFr5s",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Title"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr/8:V8L2TI": {
+                      "content": "Piggies"
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "hgHOj",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Author",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Author"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr/8:V8L2TI": {
+                      "content": ""
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "DHkvT",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Copyright",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Copyright"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr/8:V8L2TI": {
+                      "content": "by Ursa Software"
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "bEFaJ",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Description",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Description"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr": {
+                      "id": "xabt3",
+                      "type": "ref",
+                      "ref": "8:NkXUr",
+                      "name": "Textarea",
+                      "width": "fill_container",
+                      "height": 32,
+                      "descendants": {
+                        "8:pnP0g": {
+                          "content": ""
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            "8:Ukiq8/8:NSZse": {
+              "content": "Save"
             }
           }
         }
