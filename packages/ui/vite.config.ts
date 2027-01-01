@@ -63,13 +63,29 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: webdriverio({
-              capabilities: {
-                "ms:edgeOptions": { args: ["--force-device-scale-factor=1"] },
-                "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
+            provider: webdriverio(),
+            // The visual baselines depend on the browser version, so local runs and CI must use the same one.
+            // Update the baselines when you change a version.
+            instances: [
+              {
+                browser: "firefox",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "stable_162.0.1",
+                    "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
+                  },
+                }),
               },
-            }),
-            instances: [{ browser: "firefox" }, { browser: "edge" }],
+              {
+                browser: "chrome",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "159.0.8154.112",
+                    "goog:chromeOptions": { args: ["--force-device-scale-factor=1"] },
+                  },
+                }),
+              },
+            ],
           },
         },
       },
