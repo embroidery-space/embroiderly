@@ -266,7 +266,6 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly init: () => void;
     readonly __wbg_filemanager_free: (a: number, b: number) => void;
     readonly __wbg_get_groupedfileslist_custom: (a: number) => [number, number];
     readonly __wbg_get_groupedfileslist_system: (a: number) => [number, number];
@@ -289,6 +288,7 @@ export interface InitOutput {
     readonly filemanager_loadPatternTemplate: (a: number, b: number, c: number) => any;
     readonly filemanager_saveFabricColors: (a: number, b: number, c: number) => any;
     readonly filemanager_savePatternTemplate: (a: number, b: number, c: number, d: number, e: number) => any;
+    readonly init: () => void;
     readonly __wbg_editorwrapper_free: (a: number, b: number) => void;
     readonly __wbg_get_openpatternresult_id: (a: number) => [number, number];
     readonly __wbg_get_openpatternresult_snapshot: (a: number) => [number, number];
@@ -335,11 +335,11 @@ export interface InitOutput {
     readonly editorwrapper_updatePatternPdf: (a: number, b: number, c: number, d: number, e: number) => any;
     readonly editorwrapper_updateReferenceImageSettings: (a: number, b: number, c: number, d: number, e: number) => any;
     readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___wasm_bindgen_778a630657bcc6d7___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_778a630657bcc6d7___JsError___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_a30601e563a6f03b___features__gen_Event__Event__core_6a51abefd5362b2___result__Result_____web_sys_a30601e563a6f03b___features__gen_Event__Event___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___js_sys_462ce64612d36907___IteratorNext__core_6a51abefd5362b2___result__Result_____wasm_bindgen_778a630657bcc6d7___JsError___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___js_sys_462ce64612d36907___Function_fn_wasm_bindgen_778a630657bcc6d7___JsValue_____wasm_bindgen_778a630657bcc6d7___sys__Undefined___js_sys_462ce64612d36907___Function_fn_wasm_bindgen_778a630657bcc6d7___JsValue_____wasm_bindgen_778a630657bcc6d7___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
-    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_a30601e563a6f03b___features__gen_Event__Event______true_: (a: number, b: number, c: any) => void;
-    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_a30601e563a6f03b___features__gen_IdbVersionChangeEvent__IdbVersionChangeEvent______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_43e8c8df4436d019___features__gen_Event__Event__core_6a51abefd5362b2___result__Result_____web_sys_43e8c8df4436d019___features__gen_Event__Event___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___js_sys_a280f624638e21c9___IteratorNext__core_6a51abefd5362b2___result__Result_____wasm_bindgen_778a630657bcc6d7___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___js_sys_a280f624638e21c9___Function_fn_wasm_bindgen_778a630657bcc6d7___JsValue_____wasm_bindgen_778a630657bcc6d7___sys__Undefined___js_sys_a280f624638e21c9___Function_fn_wasm_bindgen_778a630657bcc6d7___JsValue_____wasm_bindgen_778a630657bcc6d7___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_43e8c8df4436d019___features__gen_Event__Event______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___web_sys_43e8c8df4436d019___features__gen_IdbVersionChangeEvent__IdbVersionChangeEvent______true_: (a: number, b: number, c: any) => void;
     readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke___bool__true_: (a: number, b: number) => number;
     readonly wasm_bindgen_778a630657bcc6d7___convert__closures_____invoke_______true_: (a: number, b: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
