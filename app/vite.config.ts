@@ -108,7 +108,23 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: webdriverio(),
-            instances: [{ browser: "firefox" }, { browser: "edge" }],
+            // Use the same versions as `packages/ui`, so that both packages share the downloads.
+            instances: [
+              {
+                browser: "chrome",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "159.0.8154.112",
+                    // AppArmor on Ubuntu 23.10+ blocks the sandbox of a downloaded Chrome, so Chrome can't start on CI.
+                    "goog:chromeOptions": { args: isCI ? ["--no-sandbox"] : [] },
+                  },
+                }),
+              },
+              {
+                browser: "firefox",
+                provider: webdriverio({ capabilities: { browserVersion: "stable_162.0.1" } }),
+              },
+            ],
             locators: { exact: false },
             commands,
           },

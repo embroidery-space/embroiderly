@@ -68,15 +68,6 @@ export default defineConfig({
             // Update the baselines when you change a version.
             instances: [
               {
-                browser: "firefox",
-                provider: webdriverio({
-                  capabilities: {
-                    browserVersion: "stable_162.0.1",
-                    "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
-                  },
-                }),
-              },
-              {
                 browser: "chrome",
                 provider: webdriverio({
                   capabilities: {
@@ -85,6 +76,15 @@ export default defineConfig({
                       // AppArmor on Ubuntu 23.10+ blocks the sandbox of a downloaded Chrome, so Chrome can't start on CI.
                       args: ["--force-device-scale-factor=1", ...(isCI ? ["--no-sandbox"] : [])],
                     },
+                  },
+                }),
+              },
+              {
+                browser: "firefox",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "stable_162.0.1",
+                    "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
                   },
                 }),
               },
