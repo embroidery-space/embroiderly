@@ -143,6 +143,9 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
   }
 
   > [data-slot="listbox-empty"] {
+    /* Cancels the padding of the listbox, because the message needs the full width of the collapsed panel. */
+    margin-inline: calc(var(--spacing) * -1);
+
     font-size: var(--text-xs);
   }
 }

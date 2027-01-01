@@ -340,7 +340,7 @@ async function updatePaletteDisplaySettings() {
     collapsible
     min-size="12rem"
     :default-size="editorStateStore.palettePanelSize"
-    collapsed-size="2.25rem"
+    collapsed-size="2.75rem"
     tabindex="-1"
     :class="[$style.panel, { [$style.editing]: editorStateStore.paletteMode === PaletteMode.Editing }]"
     :style="{ overflow: collapsed ? 'hidden' : 'visible clip' }"
