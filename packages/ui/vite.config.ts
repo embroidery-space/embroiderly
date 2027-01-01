@@ -81,7 +81,10 @@ export default defineConfig({
                 provider: webdriverio({
                   capabilities: {
                     browserVersion: "159.0.8154.112",
-                    "goog:chromeOptions": { args: ["--force-device-scale-factor=1"] },
+                    "goog:chromeOptions": {
+                      // AppArmor on Ubuntu 23.10+ blocks the sandbox of a downloaded Chrome, so Chrome can't start on CI.
+                      args: ["--force-device-scale-factor=1", ...(isCI ? ["--no-sandbox"] : [])],
+                    },
                   },
                 }),
               },
