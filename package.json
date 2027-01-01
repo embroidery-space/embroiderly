@@ -17,8 +17,6 @@
     "ui:dev": "pnpm -F @embroiderly/ui dev",
     "ui:build": "pnpm -F @embroiderly/ui build",
     "ui:preview": "pnpm -F @embroiderly/ui preview",
-    "|----- PRODUCTION -----|": "",
-    "embroiderly:help": "pnpm -F @embroiderly/docs build:pdf",
     "|----- UTILS -----|": "",
     "check-types": "pnpm -r check-types",
     "fmt": "oxfmt --check",
