@@ -16746,6 +16746,359 @@
     },
     {
       "type": "page",
+      "id": "U6ctql",
+      "name": "Data/Tree",
+      "children": [
+        {
+          "type": "variants",
+          "id": "s8997G",
+          "x": 0,
+          "y": 0,
+          "name": "Tree Item",
+          "context": "`Leading Icon`, `Chevron` and `Trailing Button` are hidden by default. Enable `Chevron` on an item with children, and set `Chevron Icon` to `chevron-up` while it is expanded.",
+          "width": 520,
+          "height": 32,
+          "gap": 40,
+          "reusable": {
+            "selected": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "V69adH",
+              "name": "selected false",
+              "width": 240,
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "selected": "false"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "S26N5",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Leading Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "plus"
+                  },
+                  "descendants": {
+                    "G1XVV": {
+                      "fill": "$text-color-muted"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "FRvIM",
+                  "name": "Label",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Label",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "MTUYo",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Chevron",
+                  "enabled": false,
+                  "width": 16,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "paHBk",
+                      "type": "ref",
+                      "ref": "p1lrw",
+                      "name": "Chevron Icon",
+                      "variant": {
+                        "name": "chevron-down"
+                      },
+                      "width": 12,
+                      "height": 12,
+                      "descendants": {
+                        "QGgdL": {
+                          "width": 12,
+                          "height": 12
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "OkfTt",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Trailing Button",
+                  "enabled": false,
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "obKGr": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "visibility"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r8mkA",
+              "name": "selected true",
+              "width": 240,
+              "fill": "$background-color-elevated",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "selected": "true"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "Tf5bT",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Leading Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "plus"
+                  },
+                  "descendants": {
+                    "G1XVV": {
+                      "fill": "$text-color-muted"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "POQNU",
+                  "name": "Label",
+                  "width": "fill_container",
+                  "fill": "$text-color-default",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
+                  "content": "Label",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "Zdszh",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Chevron",
+                  "enabled": false,
+                  "width": 16,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "DxaRv",
+                      "type": "ref",
+                      "ref": "p1lrw",
+                      "name": "Chevron Icon",
+                      "variant": {
+                        "name": "chevron-down"
+                      },
+                      "width": 12,
+                      "height": 12,
+                      "descendants": {
+                        "QGgdL": {
+                          "width": 12,
+                          "height": 12
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "WaKTV",
+                  "type": "ref",
+                  "ref": "UWnL4",
+                  "name": "Trailing Button",
+                  "enabled": false,
+                  "variant": {
+                    "color": "neutral",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "shape": "square"
+                  },
+                  "descendants": {
+                    "obKGr": {
+                      "enabled": true,
+                      "variant": {
+                        "name": "visibility"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sxzBZ",
+          "x": 0,
+          "y": 72,
+          "name": "Tree",
+          "context": "Replace `Items` to show the nested items. Nest another `Children` frame for a deeper level.",
+          "width": 240,
+          "reusable": true,
+          "layout": "vertical",
+          "gap": "$spacing-0.5",
+          "children": [
+            {
+              "id": "KME8E",
+              "type": "ref",
+              "ref": "s8997G",
+              "name": "Parent Item",
+              "variant": {
+                "selected": "false"
+              },
+              "width": "fill_container",
+              "descendants": {
+                "FRvIM": {
+                  "content": "My Layers"
+                },
+                "MTUYo": {
+                  "enabled": true
+                },
+                "paHBk": {
+                  "variant": {
+                    "name": "chevron-up"
+                  }
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "Qq9l9",
+              "name": "Children",
+              "width": "fill_container",
+              "gap": "$spacing-1",
+              "padding": [
+                0,
+                0,
+                0,
+                15
+              ],
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "w9vQww",
+                  "name": "Guide",
+                  "width": 1,
+                  "height": "fill_container",
+                  "fill": "$border-color-default"
+                },
+                {
+                  "type": "frame",
+                  "id": "sdAZ8",
+                  "name": "Items",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$spacing-0.5",
+                  "children": [
+                    {
+                      "id": "XNlZT",
+                      "type": "ref",
+                      "ref": "s8997G",
+                      "name": "Full Stitches",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "FRvIM": {
+                          "content": "Full Stitches"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Mmo8K",
+                      "type": "ref",
+                      "ref": "s8997G",
+                      "name": "Petite Stitches",
+                      "variant": {
+                        "selected": "true"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "POQNU": {
+                          "content": "Petite Stitches"
+                        }
+                      }
+                    },
+                    {
+                      "id": "k2RUEE",
+                      "type": "ref",
+                      "ref": "s8997G",
+                      "name": "Half Stitches",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "FRvIM": {
+                          "content": "Half Stitches"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mLurB",
+              "type": "ref",
+              "ref": "s8997G",
+              "name": "Next Item",
+              "variant": {
+                "selected": "false"
+              },
+              "width": "fill_container",
+              "descendants": {
+                "FRvIM": {
+                  "content": "Reference Image"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "ITTZG",
       "name": "Navigation/Pagination",
       "children": [

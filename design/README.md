@@ -226,8 +226,8 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Tree</td>
-      <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td align="center">✅</td>
+      <td></td>
       <td></td>
     </tr>
   </tbody>
