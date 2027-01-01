@@ -47,5 +47,18 @@
     "stylelint-config-recommended-vue": "catalog:",
     "stylelint-config-standard": "catalog:"
   },
-  "packageManager": "pnpm@11.29.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    },
+    "runtime": [
+      {
+        "name": "node",
+        "version": "24.22.3",
+        "onFail": "download"
+      }
+    ]
+  }
 }
