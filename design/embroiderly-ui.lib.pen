@@ -17338,6 +17338,302 @@
     },
     {
       "type": "page",
+      "id": "nW2rA",
+      "name": "Navigation/Tabs",
+      "children": [
+        {
+          "type": "variants",
+          "id": "HJdnY",
+          "x": 0,
+          "y": 0,
+          "name": "Tab",
+          "context": "`Leading Icon` and `Trailing Icon` are hidden by default.",
+          "width": 200,
+          "height": 32,
+          "gap": 40,
+          "reusable": {
+            "selected": [
+              "false",
+              "true"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "tGVKi",
+              "name": "selected false",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "selected": "false"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "GcrPn",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Leading Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "plus"
+                  },
+                  "descendants": {
+                    "G1XVV": {
+                      "fill": "$text-color-muted"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "gc1e9",
+                  "name": "Label",
+                  "fill": "$text-color-muted",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "500",
+                  "lineHeight": "$leading-sm",
+                  "content": "Tab"
+                },
+                {
+                  "id": "vsbUK",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Trailing Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "close"
+                  },
+                  "width": 12,
+                  "height": 12,
+                  "descendants": {
+                    "vZc1x": {
+                      "width": 12,
+                      "height": 12,
+                      "fill": "$text-color-muted"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UxaoJ",
+              "name": "selected true",
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000000D",
+                "offset": {
+                  "x": 0,
+                  "y": 1
+                },
+                "blur": 2
+              },
+              "fill": "$background-color-inverted",
+              "cornerRadius": "$radius-md",
+              "reusable": {
+                "selected": "true"
+              },
+              "gap": "$spacing-1.5",
+              "padding": [
+                "$spacing-1.5",
+                "$spacing-2.5"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "OpjFo",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Leading Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "plus"
+                  },
+                  "descendants": {
+                    "G1XVV": {
+                      "fill": "$text-color-inverted"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "l8Z2rx",
+                  "name": "Label",
+                  "fill": "$text-color-inverted",
+                  "fontFamily": "$font-sans",
+                  "fontSize": "$text-sm",
+                  "fontWeight": "500",
+                  "lineHeight": "$leading-sm",
+                  "content": "Tab"
+                },
+                {
+                  "id": "OC2DR",
+                  "type": "ref",
+                  "ref": "p1lrw",
+                  "name": "Trailing Icon",
+                  "enabled": false,
+                  "variant": {
+                    "name": "close"
+                  },
+                  "width": 12,
+                  "height": 12,
+                  "descendants": {
+                    "vZc1x": {
+                      "width": 12,
+                      "height": 12,
+                      "fill": "$text-color-inverted"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "variants",
+          "id": "sVV7K",
+          "x": 0,
+          "y": 72,
+          "name": "Tabs",
+          "width": 520,
+          "height": 104,
+          "gap": 40,
+          "reusable": {
+            "orientation": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "qyAHL",
+              "name": "horizontal",
+              "width": 320,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-lg",
+              "reusable": {
+                "orientation": "horizontal"
+              },
+              "padding": "$spacing-1",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "Qr0SB",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 1",
+                  "variant": {
+                    "selected": "true"
+                  },
+                  "descendants": {
+                    "l8Z2rx": {
+                      "content": "General"
+                    }
+                  }
+                },
+                {
+                  "id": "yyc7a",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 2",
+                  "variant": {
+                    "selected": "false"
+                  },
+                  "descendants": {
+                    "gc1e9": {
+                      "content": "Appearance"
+                    }
+                  }
+                },
+                {
+                  "id": "iYIfF",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 3",
+                  "variant": {
+                    "selected": "false"
+                  },
+                  "descendants": {
+                    "gc1e9": {
+                      "content": "Advanced"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "d0CWKb",
+              "name": "vertical",
+              "width": 160,
+              "fill": "$background-color-accented",
+              "cornerRadius": "$radius-lg",
+              "reusable": {
+                "orientation": "vertical"
+              },
+              "layout": "vertical",
+              "padding": "$spacing-1",
+              "children": [
+                {
+                  "id": "QuJkD",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 1",
+                  "variant": {
+                    "selected": "true"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "l8Z2rx": {
+                      "content": "General"
+                    }
+                  }
+                },
+                {
+                  "id": "bGN96",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 2",
+                  "variant": {
+                    "selected": "false"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "gc1e9": {
+                      "content": "Appearance"
+                    }
+                  }
+                },
+                {
+                  "id": "ylOMe",
+                  "type": "ref",
+                  "ref": "HJdnY",
+                  "name": "Tab 3",
+                  "variant": {
+                    "selected": "false"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "gc1e9": {
+                      "content": "Advanced"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "YbkkR",
       "name": "Overlay/Dialog",
       "children": [
