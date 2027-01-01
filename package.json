@@ -17,8 +17,6 @@
     "ui:dev": "pnpm -F @embroiderly/ui dev",
     "ui:build": "pnpm -F @embroiderly/ui build",
     "ui:preview": "pnpm -F @embroiderly/ui preview",
-    "|----- PRODUCTION -----|": "",
-    "embroiderly:help": "pnpm docs:build && cp docs/.vitepress/dist/embroiderly.*.pdf app/src-tauri/help/",
     "|----- UTILS -----|": "",
     "check-types": "pnpm -r check-types",
     "fmt": "oxfmt --check",
@@ -47,5 +45,18 @@
     "stylelint-config-recommended-vue": "catalog:",
     "stylelint-config-standard": "catalog:"
   },
-  "packageManager": "pnpm@11.29.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    },
+    "runtime": [
+      {
+        "name": "node",
+        "version": "24.24.0",
+        "onFail": "download"
+      }
+    ]
+  }
 }

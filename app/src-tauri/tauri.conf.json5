@@ -6,7 +6,7 @@
   build: {
     beforeDevCommand: "pnpm app:dev",
     beforeBuildCommand: "pnpm app:build",
-    beforeBundleCommand: "pnpm embroiderly:help",
+    beforeBundleCommand: "pnpm -F @embroiderly/docs build:pdf",
     frontendDist: "../dist",
     devUrl: "http://localhost:1420",
     removeUnusedCommands: true,

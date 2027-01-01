@@ -153,7 +153,7 @@ fn save_pattern_inner<W: io::Write>(writer: &mut W, embproj: &EmbroiderlyProject
 
   // In the development mode, we want to have a pretty-printed XML file for easy debugging.
   #[cfg(debug_assertions)]
-  let mut writer = Writer::new_with_indent(writer, b' ', 2);
+  let mut writer = Writer::new_with_indent(writer, ' ', 2);
   #[cfg(not(debug_assertions))]
   let mut writer = Writer::new(writer);
 
