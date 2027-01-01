@@ -143,7 +143,7 @@ js-sys = "0.3.95"
 web-sys = "0.3.95"
 
 # Iterator utilities
-itertools = "0.15.0"
+itertools = "0.16.0"
 
 # Time utilities
 time = "0.3.55"
