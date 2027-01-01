@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { injectFieldRootContext } from "reka-ui";
-import { Field } from "reka-ui/namespaced";
 import { computed } from "vue";
 
 import { useComponentIcons } from "../../composables/useComponentIcons.ts";
 import type { UseComponentIconsProps } from "../../composables/useComponentIcons.ts";
+import { useFormField } from "../../composables/useFormField.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface InputProps extends UseComponentIconsProps {
-  /** Whether the input is disabled. */
+  defaultValue?: string;
   disabled?: boolean;
 }
 
@@ -19,10 +18,11 @@ export interface InputSlots {
 
 defineOptions({ inheritAttrs: false });
 
-const modelValue = defineModel<string>();
+const modelValue = defineModel<string>({ default: (props) => props.defaultValue ?? "" });
 const props = defineProps<InputProps>();
 const slots = defineSlots<InputSlots>();
-const fieldContext = injectFieldRootContext(null);
+
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(
   computed(() => ({ ...props, loading: props.loading })),
@@ -49,24 +49,16 @@ const isTrailingSpinning = computed(() => props.loading && !hasLeading.value && 
       </slot>
     </span>
 
-    <Field.Control
-      v-if="fieldContext"
-      v-model="modelValue"
-      v-bind="$attrs"
-      as="input"
-      type="text"
-      :disabled="disabled"
-      data-slot="base"
-      :class="$style.base"
-    />
     <input
-      v-else
+      :id="id"
       v-model="modelValue"
-      v-bind="$attrs"
+      v-bind="{ ...$attrs, ...ariaAttrs }"
       type="text"
       :disabled="disabled"
       data-slot="base"
       :class="$style.base"
+      @blur="validateField('blur')"
+      @change="validateField('change')"
     />
 
     <span v-if="hasTrailing" data-slot="trailing" :class="$style.trailing">
@@ -149,6 +141,10 @@ const isTrailingSpinning = computed(() => props.loading && !hasLeading.value && 
     cursor: not-allowed;
 
     opacity: 75%;
+  }
+
+  &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--color-error);
   }
 
   .has-leading > & {

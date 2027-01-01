@@ -3,7 +3,7 @@ import { computed, inject } from "vue";
 import type { InjectionKey, Ref } from "vue";
 
 import { locales } from "../locales/index.ts";
-import type { Locale } from "../types/locale.ts";
+import type { Locale } from "../locales/types.ts";
 
 export const localeInjectionKey: InjectionKey<Ref<Locale>> = Symbol.for("embroiderly-ui.locale");
 

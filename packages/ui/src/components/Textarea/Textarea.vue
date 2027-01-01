@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { injectFieldRootContext } from "reka-ui";
-import { Field } from "reka-ui/namespaced";
+import { useFormField } from "../../composables/useFormField.ts";
 
 export interface TextareaProps {
   /** Whether the textarea should automatically resize based on content. */
@@ -12,30 +11,22 @@ export interface TextareaProps {
 defineOptions({ inheritAttrs: false });
 
 const modelValue = defineModel<string>();
-defineProps<TextareaProps>();
+const props = defineProps<TextareaProps>();
 
-const fieldContext = injectFieldRootContext(null);
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
 </script>
 
 <template>
-  <Field.Control
-    v-if="fieldContext"
-    ref="textarea"
-    v-model="modelValue"
-    v-bind="$attrs"
-    as="textarea"
-    :disabled="disabled"
-    data-slot="base"
-    :class="[$style.base, autoresize && $style.autoresize]"
-  />
   <textarea
-    v-else
+    :id="id"
     ref="textarea"
     v-model="modelValue"
-    v-bind="$attrs"
+    v-bind="{ ...$attrs, ...ariaAttrs }"
     :disabled="disabled"
     data-slot="base"
     :class="[$style.base, autoresize && $style.autoresize]"
+    @blur="validateField('blur')"
+    @change="validateField('change')"
   />
 </template>
 
@@ -73,6 +64,10 @@ const fieldContext = injectFieldRootContext(null);
     cursor: not-allowed;
 
     opacity: 75%;
+  }
+
+  &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 2px var(--color-error);
   }
 
   &.autoresize {

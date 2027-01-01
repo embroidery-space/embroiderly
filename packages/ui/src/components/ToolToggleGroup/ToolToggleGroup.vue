@@ -1,6 +1,8 @@
 <script setup lang="ts" generic="T extends ToolToggleItem">
 import type { AcceptableValue } from "reka-ui";
-import { Field, ToggleGroup } from "reka-ui/namespaced";
+import { Label } from "reka-ui";
+import { ToggleGroup } from "reka-ui/namespaced";
+import { useId } from "vue";
 
 import { useShortcuts } from "../../composables/useShortcuts.ts";
 import Icon from "../Icon/Icon.vue";
@@ -50,6 +52,8 @@ const props = withDefaults(defineProps<ToolToggleGroupProps<T>>(), {
   orientation: "horizontal",
 });
 
+const baseId = useId();
+
 useShortcuts(() => {
   return Object.fromEntries(
     props.items
@@ -74,7 +78,7 @@ useShortcuts(() => {
     data-slot="root"
     :class="[$style.root, $style[`orientation-${orientation}`], disabled && $style.disabled]"
   >
-    <Field.Root
+    <div
       v-for="(item, index) in items"
       :key="index"
       data-slot="item"
@@ -88,6 +92,7 @@ useShortcuts(() => {
         :delay-duration="delayDuration"
       >
         <ToggleGroup.Item
+          :id="`${baseId}-${index}`"
           :value="item.value"
           v-bind="$attrs"
           :disabled="disabled"
@@ -100,14 +105,14 @@ useShortcuts(() => {
       </Tooltip>
 
       <div v-if="item.label || item.description" data-slot="wrapper" :class="$style.wrapper">
-        <Field.Label v-if="item.label" data-slot="label" :class="$style.label">
+        <Label v-if="item.label" :for="`${baseId}-${index}`" data-slot="label" :class="$style.label">
           {{ item.label }}
-        </Field.Label>
-        <Field.Description v-if="item.description" data-slot="description" :class="$style.description">
+        </Label>
+        <p v-if="item.description" data-slot="description" :class="$style.description">
           {{ item.description }}
-        </Field.Description>
+        </p>
       </div>
-    </Field.Root>
+    </div>
   </ToggleGroup.Root>
 </template>
 

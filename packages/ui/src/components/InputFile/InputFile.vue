@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="M extends boolean = false">
 import { computed, ref } from "vue";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
 import FormFieldGroup from "../FormFieldGroup/FormFieldGroup.vue";
@@ -28,6 +29,9 @@ const props = defineProps<InputFileProps>();
 
 const locale = useLocale();
 
+// The inner `Input` doesn't talk to the form: this component does it instead.
+const { id, disabled, ariaAttrs, validateField } = useFormField(props);
+
 const input = ref<HTMLInputElement | null>(null);
 
 function openPicker() {
@@ -40,11 +44,13 @@ function onChange(event: Event) {
 
   if (!files || files.length === 0) {
     modelValue.value = undefined;
-    return;
+  } else if (props.multiple) {
+    modelValue.value = Array.from(files) as any;
+  } else {
+    modelValue.value = files[0] as any;
   }
 
-  if (props.multiple) modelValue.value = Array.from(files) as any;
-  else modelValue.value = files[0] as any;
+  validateField("change");
 }
 
 const displayValue = computed(() => {
@@ -70,7 +76,14 @@ const displayValue = computed(() => {
       @change="onChange"
     />
 
-    <Input readonly :model-value="label ?? displayValue" :disabled="disabled" />
+    <Input
+      :id="id"
+      v-bind="ariaAttrs"
+      readonly
+      :model-value="label ?? displayValue"
+      :disabled="disabled"
+      @blur="validateField('blur')"
+    />
   </FormFieldGroup>
 </template>
 

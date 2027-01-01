@@ -1,4 +1,4 @@
-import type { Locale } from "../types/locale.ts";
+import type { Locale } from "./types.ts";
 
 export default Object.freeze<Locale>({
   name: "Українська",
@@ -38,6 +38,9 @@ export default Object.freeze<Locale>({
     inputDimensions: {
       lockAspectRatio: "Зафіксувати співвідношення сторін",
       unlockAspectRatio: "Зняти фіксацію співвідношення сторін",
+    },
+    inputTags: {
+      deleteItem: "Видалити елемент",
     },
     listbox: {
       search: "Пошук…",

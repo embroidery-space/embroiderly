@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { Checkbox, Field } from "reka-ui/namespaced";
+import { Label } from "reka-ui";
+import { Checkbox } from "reka-ui/namespaced";
 
+import { useFormField } from "../../composables/useFormField.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface CheckboxProps {
@@ -16,13 +18,24 @@ export interface CheckboxProps {
 defineOptions({ inheritAttrs: false });
 
 const modelValue = defineModel<boolean>();
-defineProps<CheckboxProps>();
+const props = defineProps<CheckboxProps>();
+
+const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(props);
 </script>
 
 <template>
-  <Field.Root data-slot="root" :class="[$style.root, { [$style.disabled]: disabled }]">
+  <div data-slot="root" :class="[$style.root, { [$style.disabled]: disabled }]">
     <div data-slot="container" :class="$style.container">
-      <Checkbox.Root v-model="modelValue" v-bind="$attrs" :disabled="disabled" data-slot="base" :class="$style.base">
+      <Checkbox.Root
+        :id="id"
+        v-model="modelValue"
+        v-bind="{ ...$attrs, ...ariaAttrs }"
+        :disabled="disabled"
+        data-slot="base"
+        :class="$style.base"
+        @update:model-value="validateField('change')"
+        @blur="validateField('blur')"
+      >
         <Checkbox.Indicator data-slot="indicator" :class="$style.indicator">
           <Icon name="check" data-slot="icon" :class="$style.icon" />
         </Checkbox.Indicator>
@@ -30,12 +43,12 @@ defineProps<CheckboxProps>();
     </div>
 
     <div v-if="label || description" data-slot="wrapper" :class="$style.wrapper">
-      <Field.Label v-if="label" data-slot="label" :class="$style.label">{{ label }}</Field.Label>
-      <Field.Description v-if="description" data-slot="description" :class="$style.description">
+      <Label v-if="label" :for="id" data-slot="label" :class="$style.label">{{ label }}</Label>
+      <p v-if="description" :id="descriptionId" data-slot="description" :class="$style.description">
         {{ description }}
-      </Field.Description>
+      </p>
     </div>
-  </Field.Root>
+  </div>
 </template>
 
 <style module>

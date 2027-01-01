@@ -1,7 +1,10 @@
 <script setup lang="ts" generic="T extends RadioGroupItem">
 import type { AcceptableValue } from "reka-ui";
-import { Field, RadioGroup } from "reka-ui/namespaced";
-import { computed } from "vue";
+import { Label } from "reka-ui";
+import { RadioGroup } from "reka-ui/namespaced";
+import { computed, useId } from "vue";
+
+import { useFormField } from "../../composables/useFormField.ts";
 
 export type RadioGroupValue = AcceptableValue;
 
@@ -32,6 +35,10 @@ const props = withDefaults(defineProps<RadioGroupProps<T>>(), {
   orientation: "vertical",
 });
 
+const baseId = useId();
+// The label of `FormField` can't point to a single radio, so it labels the whole group instead.
+const { disabled, labelId, ariaAttrs, validateField } = useFormField(props, { bind: false });
+
 const items = computed(() => {
   if (!props.items) return [];
   return (props.items as RadioGroupItem[]).map((item) => {
@@ -61,26 +68,31 @@ const items = computed(() => {
 <template>
   <RadioGroup.Root
     v-model="modelValue"
-    v-bind="$attrs"
+    v-bind="{ ...$attrs, ...ariaAttrs }"
+    :aria-labelledby="labelId"
     :disabled="disabled"
     :orientation="orientation"
     data-slot="root"
     :class="[$style.root, $style[`orientation-${orientation}`], { [$style.disabled]: disabled }]"
+    @update:model-value="validateField('change')"
+    @focusout="validateField('blur')"
   >
-    <Field.Root v-for="(item, index) in items" :key="index" data-slot="item" :class="$style.item">
+    <div v-for="(item, index) in items" :key="index" data-slot="item" :class="$style.item">
       <div data-slot="container" :class="$style.container">
-        <RadioGroup.Item :value="item.value" data-slot="base" :class="$style.base">
+        <RadioGroup.Item :id="`${baseId}-${index}`" :value="item.value" data-slot="base" :class="$style.base">
           <RadioGroup.Indicator data-slot="indicator" :class="$style.indicator" />
         </RadioGroup.Item>
       </div>
 
       <div v-if="item.label || item.description" data-slot="wrapper" :class="$style.wrapper">
-        <Field.Label v-if="item.label" data-slot="label" :class="$style.label">{{ item.label }}</Field.Label>
-        <Field.Description v-if="item.description" data-slot="description" :class="$style.description">
+        <Label v-if="item.label" :for="`${baseId}-${index}`" data-slot="label" :class="$style.label">
+          {{ item.label }}
+        </Label>
+        <p v-if="item.description" data-slot="description" :class="$style.description">
           {{ item.description }}
-        </Field.Description>
+        </p>
       </div>
-    </Field.Root>
+    </div>
   </RadioGroup.Root>
 </template>
 

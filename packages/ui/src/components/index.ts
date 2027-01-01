@@ -19,7 +19,8 @@ export { default as Separator, type SeparatorProps } from "./Separator/Separator
 export { default as Editable, type EditableProps, type EditableEmits } from "./Editable/Editable.vue";
 export { default as Checkbox, type CheckboxProps } from "./Checkbox/Checkbox.vue";
 export { default as ColorPicker, type ColorPickerProps } from "./ColorPicker/ColorPicker.vue";
-export { default as FormField, type FormFieldProps } from "./FormField/FormField.vue";
+export { default as Form, type FormProps, type FormSlots, type FormSubmitEvent } from "./Form/Form.vue";
+export { default as FormField, type FormFieldProps, type FormFieldSlots } from "./FormField/FormField.vue";
 export { default as FormFieldGroup } from "./FormFieldGroup/FormFieldGroup.vue";
 export { default as FormFieldSet, type FormFieldSetProps } from "./FormFieldSet/FormFieldSet.vue";
 export { default as Input, type InputProps } from "./Input/Input.vue";
@@ -28,6 +29,7 @@ export { default as InputDimensions, type InputDimensionsProps } from "./InputDi
 export { default as InputFile, type InputFileProps } from "./InputFile/InputFile.vue";
 export { default as InputNumber, type InputNumberProps } from "./InputNumber/InputNumber.vue";
 export { default as InputNumberSlider, type InputNumberSliderProps } from "./InputNumberSlider/InputNumberSlider.vue";
+export { default as InputTags, type InputTagsProps } from "./InputTags/InputTags.vue";
 export {
   default as Listbox,
   type ListboxProps,
