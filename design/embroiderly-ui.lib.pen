@@ -13824,6 +13824,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "500",
+                      "lineHeight": "$leading-sm",
                       "content": "Label"
                     },
                     {
@@ -13834,6 +13835,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
                       "content": "Description"
                     }
                   ]
@@ -13902,6 +13904,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "500",
+                      "lineHeight": "$leading-sm",
                       "content": "Label"
                     },
                     {
@@ -13912,6 +13915,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
                       "content": "Description"
                     }
                   ]
@@ -13961,6 +13965,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "500",
+                      "lineHeight": "$leading-sm",
                       "content": "Label"
                     },
                     {
@@ -13971,6 +13976,7 @@
                       "fontFamily": "$font-sans",
                       "fontSize": "$text-sm",
                       "fontWeight": "normal",
+                      "lineHeight": "$leading-sm",
                       "content": "Required"
                     }
                   ]
@@ -13983,6 +13989,7 @@
                   "fontFamily": "$font-sans",
                   "fontSize": "$text-sm",
                   "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
                   "content": "Description"
                 }
               ]
@@ -14036,6 +14043,7 @@
                   "fontFamily": "$font-sans",
                   "fontSize": "$text-sm",
                   "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
                   "content": "Help text"
                 },
                 {
@@ -14049,6 +14057,7 @@
                   "fontFamily": "$font-sans",
                   "fontSize": "$text-sm",
                   "fontWeight": "normal",
+                  "lineHeight": "$leading-sm",
                   "content": "Error message"
                 }
               ]
