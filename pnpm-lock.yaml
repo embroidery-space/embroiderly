@@ -316,8 +316,8 @@ catalogs:
       specifier: 9.32.0
       version: 9.32.0
     '@wdio/globals':
-      specifier: 9.31.3
-      version: 9.31.3
+      specifier: 10.2.0
+      version: 10.2.0
     '@wdio/local-runner':
       specifier: 9.32.0
       version: 9.32.0
@@ -713,13 +713,13 @@ importers:
         version: 0.9.1(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       '@wdio/cli':
         specifier: 'catalog:'
-        version: 9.32.0(@types/node@24.19.5)(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
+        version: 9.32.0(@types/node@24.19.5)(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/globals':
         specifier: 'catalog:'
-        version: 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+        version: 10.2.0(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/local-runner':
         specifier: 'catalog:'
-        version: 9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
+        version: 9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/mocha-framework':
         specifier: 'catalog:'
         version: 9.32.0(supports-color@8.1.1)
@@ -728,7 +728,7 @@ importers:
         version: 9.32.0
       '@wdio/visual-service':
         specifier: 'catalog:'
-        version: 10.2.1(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+        version: 10.2.1(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       concurrently:
         specifier: 'catalog:'
         version: 10.1.0
@@ -801,13 +801,13 @@ importers:
         version: 2.0.0(@types/node@24.19.5)
       '@wdio/cli':
         specifier: 'catalog:'
-        version: 9.32.0(@types/node@24.19.5)(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))
+        version: 9.32.0(@types/node@24.19.5)(supports-color@10.2.2)
       '@wdio/globals':
         specifier: 'catalog:'
-        version: 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+        version: 10.2.0(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/local-runner':
         specifier: 'catalog:'
-        version: 9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))
+        version: 9.32.0(@wdio/globals@10.2.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/mocha-framework':
         specifier: 'catalog:'
         version: 9.32.0(supports-color@10.2.2)
@@ -816,7 +816,7 @@ importers:
         version: 9.32.0
       '@wdio/visual-service':
         specifier: 'catalog:'
-        version: 10.2.1(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+        version: 10.2.1(webdriverio@9.32.0(supports-color@10.2.2))
       magicast:
         specifier: 'catalog:'
         version: 0.5.5
@@ -4270,6 +4270,13 @@ packages:
   '@wdio/dot-reporter@9.32.0':
     resolution: {integrity: sha512-Pp+1yqen+G2CnGErvkUdUoRpSKyrm/utKRcY/CpNSLOtMag8+B3mfEq/1VvrT6D0+nl8IVESNl5HQLVtycozbQ==}
     engines: {node: '>=18.20.0'}
+
+  '@wdio/globals@10.2.0':
+    resolution: {integrity: sha512-HYjfWeR4ANwDMIzYzW5nYvhq/TP9mIqH/D+vvddN9Ax2fzfBG1LJ686CFXbH9Kh/Crz9zTXL+JGkA+tJOYC0/Q==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+    peerDependencies:
+      expect-webdriverio: ^8.0.0
+      webdriverio: ^10.0.0
 
   '@wdio/globals@9.31.3':
     resolution: {integrity: sha512-ZzmRKUlwUBahNoNxHbAzst+9dNInEjLQc7Z3c86OhDRxAf3Ivw8k2rc56UCbyYiZnkd1dOpuA91zFiTrUNNORw==}
@@ -11654,46 +11661,11 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 
-  '@wdio/cli@9.32.0(@types/node@24.19.5)(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))':
-    dependencies:
-      '@vitest/snapshot': 3.2.7
-      '@wdio/config': 9.32.0(supports-color@10.2.2)
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
-      '@wdio/logger': 9.29.1
-      '@wdio/protocols': 9.31.5
-      '@wdio/types': 9.32.0
-      '@wdio/utils': 9.32.0(supports-color@10.2.2)
-      async-exit-hook: 2.0.1
-      chalk: 5.6.2
-      chokidar: 4.0.3
-      create-wdio: 9.32.0(@types/node@24.19.5)
-      dotenv: 17.4.2
-      import-meta-resolve: 4.2.0
-      lodash.flattendeep: 4.4.0
-      lodash.pickby: 4.6.0
-      lodash.union: 4.6.0
-      read-pkg-up: 10.1.0
-      tsx: 4.23.15
-      webdriverio: 9.32.0(supports-color@10.2.2)
-      yargs: 17.7.3
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@wdio/globals'
-      - bare-abort-controller
-      - bare-buffer
-      - bufferutil
-      - expect-webdriverio
-      - puppeteer-core
-      - react-native-b4a
-      - supports-color
-      - utf-8-validate
-      - webdriverio
-
-  '@wdio/cli@9.32.0(@types/node@24.19.5)(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
+  '@wdio/cli@9.32.0(@types/node@24.19.5)(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
     dependencies:
       '@vitest/snapshot': 3.2.7
       '@wdio/config': 9.32.0(supports-color@8.1.1)
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+      '@wdio/globals': 9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/logger': 9.29.1
       '@wdio/protocols': 9.31.5
       '@wdio/types': 9.32.0
@@ -11723,6 +11695,39 @@ snapshots:
       - supports-color
       - utf-8-validate
       - webdriverio
+
+  '@wdio/cli@9.32.0(@types/node@24.19.5)(supports-color@10.2.2)':
+    dependencies:
+      '@vitest/snapshot': 3.2.7
+      '@wdio/config': 9.32.0(supports-color@10.2.2)
+      '@wdio/globals': 9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+      '@wdio/logger': 9.29.1
+      '@wdio/protocols': 9.31.5
+      '@wdio/types': 9.32.0
+      '@wdio/utils': 9.32.0(supports-color@10.2.2)
+      async-exit-hook: 2.0.1
+      chalk: 5.6.2
+      chokidar: 4.0.3
+      create-wdio: 9.32.0(@types/node@24.19.5)
+      dotenv: 17.4.2
+      import-meta-resolve: 4.2.0
+      lodash.flattendeep: 4.4.0
+      lodash.pickby: 4.6.0
+      lodash.union: 4.6.0
+      read-pkg-up: 10.1.0
+      tsx: 4.23.15
+      webdriverio: 9.32.0(supports-color@10.2.2)
+      yargs: 17.7.3
+    transitivePeerDependencies:
+      - '@types/node'
+      - bare-abort-controller
+      - bare-buffer
+      - bufferutil
+      - expect-webdriverio
+      - puppeteer-core
+      - react-native-b4a
+      - supports-color
+      - utf-8-validate
 
   '@wdio/config@9.32.0(supports-color@10.2.2)':
     dependencies:
@@ -11760,15 +11765,28 @@ snapshots:
       '@wdio/types': 9.32.0
       chalk: 5.6.2
 
-  '@wdio/globals@9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))':
+  '@wdio/globals@10.2.0(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))':
     dependencies:
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
+      webdriverio: 9.32.0(supports-color@8.1.1)
+
+  '@wdio/globals@10.2.0(webdriverio@9.32.0(supports-color@10.2.2))':
+    dependencies:
       webdriverio: 9.32.0(supports-color@10.2.2)
 
-  '@wdio/globals@9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))':
+  '@wdio/globals@9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))':
     dependencies:
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
+      webdriverio: 9.32.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@wdio/globals'
+
+  '@wdio/globals@9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))':
+    dependencies:
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
       webdriverio: 9.32.0(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - '@wdio/globals'
 
   '@wdio/image-comparison-core@2.1.2':
     dependencies:
@@ -11777,16 +11795,16 @@ snapshots:
       fast-png: 8.0.0
       pixelmatch: 7.2.0
 
-  '@wdio/local-runner@9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))':
+  '@wdio/local-runner@9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
     dependencies:
       '@types/node': 20.19.43
       '@wdio/logger': 9.29.1
       '@wdio/repl': 9.16.2
-      '@wdio/runner': 9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))
+      '@wdio/runner': 9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/types': 9.32.0
       '@wdio/xvfb': 9.32.0
       exit-hook: 4.0.0
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
       split2: 4.2.0
       stream-buffers: 3.0.3
     transitivePeerDependencies:
@@ -11800,16 +11818,16 @@ snapshots:
       - utf-8-validate
       - webdriverio
 
-  '@wdio/local-runner@9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
+  '@wdio/local-runner@9.32.0(@wdio/globals@10.2.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))':
     dependencies:
       '@types/node': 20.19.43
       '@wdio/logger': 9.29.1
       '@wdio/repl': 9.16.2
-      '@wdio/runner': 9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))
+      '@wdio/runner': 9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/types': 9.32.0
       '@wdio/xvfb': 9.32.0
       exit-hook: 4.0.0
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
       split2: 4.2.0
       stream-buffers: 3.0.3
     transitivePeerDependencies:
@@ -11817,7 +11835,6 @@ snapshots:
       - bare-abort-controller
       - bare-buffer
       - bufferutil
-      - expect-webdriverio
       - react-native-b4a
       - supports-color
       - utf-8-validate
@@ -11881,17 +11898,17 @@ snapshots:
       diff: 8.0.4
       object-inspect: 1.13.4
 
-  '@wdio/runner@9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))':
+  '@wdio/runner@9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@10.2.2)(webdriverio@9.32.0(supports-color@10.2.2))':
     dependencies:
       '@types/node': 20.19.43
       '@wdio/config': 9.32.0(supports-color@10.2.2)
       '@wdio/dot-reporter': 9.32.0
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+      '@wdio/globals': 9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/logger': 9.29.1
       '@wdio/types': 9.32.0
       '@wdio/utils': 9.32.0(supports-color@10.2.2)
       deepmerge-ts: 8.0.2
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2))
       webdriver: 9.32.0(supports-color@10.2.2)
       webdriverio: 9.32.0(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -11903,17 +11920,17 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wdio/runner@9.32.0(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
+  '@wdio/runner@9.32.0(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(supports-color@8.1.1)(webdriverio@9.32.0(supports-color@8.1.1))':
     dependencies:
       '@types/node': 20.19.43
       '@wdio/config': 9.32.0(supports-color@8.1.1)
       '@wdio/dot-reporter': 9.32.0
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+      '@wdio/globals': 9.31.3(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/logger': 9.29.1
       '@wdio/types': 9.32.0
       '@wdio/utils': 9.32.0(supports-color@8.1.1)
       deepmerge-ts: 8.0.2
-      expect-webdriverio: 6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
+      expect-webdriverio: 6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1))
       webdriver: 9.32.0(supports-color@8.1.1)
       webdriverio: 9.32.0(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -11985,9 +12002,9 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@wdio/visual-service@10.2.1(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))':
+  '@wdio/visual-service@10.2.1(@wdio/globals@10.2.0)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))':
     dependencies:
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+      '@wdio/globals': 10.2.0(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/image-comparison-core': 2.1.2
       '@wdio/logger': 10.2.0
       '@wdio/types': 10.2.0
@@ -11996,14 +12013,13 @@ snapshots:
       - expect-webdriverio
       - webdriverio
 
-  '@wdio/visual-service@10.2.1(@wdio/globals@9.31.3)(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))':
+  '@wdio/visual-service@10.2.1(webdriverio@9.32.0(supports-color@10.2.2))':
     dependencies:
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+      '@wdio/globals': 10.2.0(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/image-comparison-core': 2.1.2
       '@wdio/logger': 10.2.0
       '@wdio/types': 10.2.0
     transitivePeerDependencies:
-      - '@wdio/globals'
       - expect-webdriverio
       - webdriverio
 
@@ -13077,20 +13093,20 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  expect-webdriverio@6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2)):
+  expect-webdriverio@6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@10.2.2)):
     dependencies:
       '@vitest/snapshot': 4.1.12
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@10.2.2))
+      '@wdio/globals': 10.2.0(webdriverio@9.32.0(supports-color@10.2.2))
       '@wdio/logger': 9.29.1
       deep-eql: 5.0.2
       expect: 30.5.2
       jest-matcher-utils: 30.5.2
       webdriverio: 9.32.0(supports-color@10.2.2)
 
-  expect-webdriverio@6.1.0(@wdio/globals@9.31.3)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1)):
+  expect-webdriverio@6.1.0(@wdio/globals@10.2.0)(@wdio/logger@9.29.1)(webdriverio@9.32.0(supports-color@8.1.1)):
     dependencies:
       '@vitest/snapshot': 4.1.12
-      '@wdio/globals': 9.31.3(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
+      '@wdio/globals': 10.2.0(expect-webdriverio@6.1.0)(webdriverio@9.32.0(supports-color@8.1.1))
       '@wdio/logger': 9.29.1
       deep-eql: 5.0.2
       expect: 30.5.2
