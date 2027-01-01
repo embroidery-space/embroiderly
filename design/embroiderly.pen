@@ -5281,6 +5281,458 @@
           }
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "Qpxz1",
+      "name": "Image Import",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Ih7IX",
+          "x": 0,
+          "y": 0,
+          "name": "Image Import / Screen",
+          "theme": {
+            "8:mode": "dark"
+          },
+          "width": 1920,
+          "height": 1080,
+          "fill": "$8:background-color-default",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "I7ewWT",
+              "type": "ref",
+              "ref": "8:ihyoe",
+              "name": "Dialog",
+              "width": 1920,
+              "height": 1080,
+              "cornerRadius": 0,
+              "descendants": {
+                "8:TIump": {
+                  "content": "Image Import"
+                },
+                "8:ZYsDe": {
+                  "enabled": false
+                },
+                "8:CptWt": {
+                  "type": "frame",
+                  "id": "v8aDJy",
+                  "name": "Body",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sbVQt",
+                      "name": "Options",
+                      "width": 320,
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$8:spacing-2",
+                      "padding": "$8:spacing-6",
+                      "children": [
+                        {
+                          "id": "erlBv",
+                          "type": "ref",
+                          "ref": "8:Mf2TC",
+                          "name": "Input File",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:nOxP8": {
+                              "width": "fill_container"
+                            },
+                            "8:nOxP8/8:V8L2TI": {
+                              "content": "fruits.jpg"
+                            }
+                          }
+                        },
+                        {
+                          "id": "l4G2d",
+                          "type": "ref",
+                          "ref": "8:zxwDn",
+                          "name": "Dimensions",
+                          "variant": {
+                            "orientation": "horizontal",
+                            "locked": "true"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:BCVfM/8:v2omJc": {
+                              "enabled": true,
+                              "width": 11
+                            },
+                            "8:BCVfM/8:ZuQLT": {
+                              "content": "240"
+                            },
+                            "8:BCVfM/8:xxzgv": {
+                              "enabled": false
+                            },
+                            "8:La69f/8:v2omJc": {
+                              "enabled": true,
+                              "width": 11
+                            },
+                            "8:La69f/8:ZuQLT": {
+                              "content": "360"
+                            },
+                            "8:La69f/8:xxzgv": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "f25hU",
+                          "type": "ref",
+                          "ref": "8:F4D1A",
+                          "name": "Palette",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:M2LOk": {
+                              "content": "Palette"
+                            },
+                            "8:tk1a3": {
+                              "enabled": false
+                            },
+                            "8:t8SZE": {
+                              "enabled": false
+                            },
+                            "8:AJREr": {
+                              "id": "TPCgb",
+                              "type": "ref",
+                              "ref": "8:Vq1wz",
+                              "name": "Palette Select",
+                              "variant": {
+                                "variant": "subtle"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:b2mWg": {
+                                  "content": "DMC"
+                                }
+                              }
+                            },
+                            "8:J3lPQ": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "dgi6Q",
+                          "type": "ref",
+                          "ref": "8:F4D1A",
+                          "name": "Max. Palette Size",
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:M2LOk": {
+                              "content": "Max. Palette Size"
+                            },
+                            "8:tk1a3": {
+                              "enabled": false
+                            },
+                            "8:t8SZE": {
+                              "enabled": false
+                            },
+                            "8:AJREr": {
+                              "id": "g2r1g",
+                              "type": "ref",
+                              "ref": "8:u5naup",
+                              "name": "Input Number",
+                              "variant": {
+                                "variant": "subtle",
+                                "orientation": "vertical"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:v2omJc": {
+                                  "enabled": true,
+                                  "width": 34
+                                },
+                                "8:ZuQLT": {
+                                  "content": "32"
+                                },
+                                "8:xxzgv": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            "8:J3lPQ": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dcxqt",
+                          "name": "Colors Reduction Area",
+                          "width": "fill_container",
+                          "padding": [
+                            "$8:spacing-2.5",
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "id": "Dfs2i",
+                              "type": "ref",
+                              "ref": "8:MIdc0",
+                              "name": "Colors Reduction",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:Q4BysH": {
+                                  "content": "Colors Reduction"
+                                },
+                                "8:NfTRz": {
+                                  "type": "frame",
+                                  "id": "meS7n",
+                                  "name": "Content",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": "$8:spacing-2",
+                                  "children": [
+                                    {
+                                      "id": "aas4q",
+                                      "type": "ref",
+                                      "ref": "8:F4D1A",
+                                      "name": "Sampling Precision",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "8:M2LOk": {
+                                          "content": "Sampling Precision"
+                                        },
+                                        "8:tk1a3": {
+                                          "enabled": false
+                                        },
+                                        "8:t8SZE": {
+                                          "enabled": false
+                                        },
+                                        "8:AJREr": {
+                                          "id": "xS9vR",
+                                          "type": "ref",
+                                          "ref": "8:u5naup",
+                                          "name": "Input Number",
+                                          "variant": {
+                                            "variant": "subtle",
+                                            "orientation": "vertical"
+                                          },
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "8:v2omJc": {
+                                              "enabled": true,
+                                              "width": 240
+                                            },
+                                            "8:ZuQLT": {
+                                              "content": "100%"
+                                            },
+                                            "8:xxzgv": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        "8:J3lPQ": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yKB4R",
+                          "name": "Dithering Area",
+                          "width": "fill_container",
+                          "padding": [
+                            "$8:spacing-2.5",
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "id": "KrQND",
+                              "type": "ref",
+                              "ref": "8:MIdc0",
+                              "name": "Dithering",
+                              "width": "fill_container",
+                              "descendants": {
+                                "8:Q4BysH": {
+                                  "content": "Dithering"
+                                },
+                                "8:NfTRz": {
+                                  "type": "frame",
+                                  "id": "q60pq",
+                                  "name": "Content",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": "$8:spacing-2",
+                                  "children": [
+                                    {
+                                      "id": "sKI0t",
+                                      "type": "ref",
+                                      "ref": "8:mgvxI",
+                                      "name": "Apply Dithering",
+                                      "variant": {
+                                        "checked": "true"
+                                      },
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "8:UlFsB": {
+                                          "content": "Apply dithering"
+                                        },
+                                        "8:VieLg": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "R5k8z",
+                                      "type": "ref",
+                                      "ref": "8:F4D1A",
+                                      "name": "Dithering Strength",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "8:M2LOk": {
+                                          "content": "Dithering Strength"
+                                        },
+                                        "8:tk1a3": {
+                                          "enabled": false
+                                        },
+                                        "8:t8SZE": {
+                                          "enabled": false
+                                        },
+                                        "8:AJREr": {
+                                          "id": "urtG6",
+                                          "type": "ref",
+                                          "ref": "8:u5naup",
+                                          "name": "Input Number",
+                                          "variant": {
+                                            "variant": "subtle",
+                                            "orientation": "vertical"
+                                          },
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "8:v2omJc": {
+                                              "enabled": true,
+                                              "width": 210
+                                            },
+                                            "8:ZuQLT": {
+                                              "content": "87.5%"
+                                            },
+                                            "8:xxzgv": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        "8:J3lPQ": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ikjy1",
+                      "type": "ref",
+                      "ref": "8:WNz8F",
+                      "name": "Separator",
+                      "width": 1,
+                      "height": "fill_container"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tX0rK",
+                      "name": "Preview",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DcAgx",
+                          "name": "Canvas",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "clip": true,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "GmdwF",
+                              "name": "Pattern Preview",
+                              "width": 640,
+                              "height": "fill_container",
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "images/fruits.png",
+                                "mode": "contain",
+                                "transform": [
+                                  1.01202,
+                                  0,
+                                  0,
+                                  1.01426,
+                                  -0.00328,
+                                  -0.00601
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ykQ7l",
+                          "name": "Pattern Properties",
+                          "width": "fill_container",
+                          "stroke": "$8:border-color-default",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            "$8:spacing-1",
+                            "$8:spacing-2"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "O7vBl",
+                              "name": "Properties Text",
+                              "fill": "$8:text-color-default",
+                              "fontFamily": "$8:font-sans",
+                              "fontSize": "$8:text-sm",
+                              "fontWeight": "normal",
+                              "lineHeight": "$8:leading-sm",
+                              "content": "Palette size: 30. Total stitches: 86,400."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "8:TM03Q/8:D8vh6": {
+                  "content": "Cancel"
+                },
+                "8:Ukiq8/8:NSZse": {
+                  "content": "Import Image"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "imports": {
