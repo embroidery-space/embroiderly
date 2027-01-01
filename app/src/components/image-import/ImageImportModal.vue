@@ -309,7 +309,7 @@ onUnmounted(() => service.destroy());
   }
 }
 
-.file[data-slot="form-field-group"] {
+.file[data-slot="input-file"] {
   width: 100%;
 }
 

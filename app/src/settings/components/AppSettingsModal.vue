@@ -117,7 +117,7 @@ async function reset() {
             <FormField :label="$t('settings-startup-template-path')">
               <InputFile
                 accept=".embproj, .oxs, .xsd"
-                :label="settingsStore.startup.patternTemplate"
+                :file-name="settingsStore.startup.patternTemplate"
                 :disabled="settingsStore.startup.action !== StartupAction.CustomTemplate"
                 @update:model-value="savePatternTemplate"
               />
