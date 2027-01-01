@@ -174,7 +174,7 @@ To see the components in action, including hover, focus and other interactive st
     <tr>
       <td>Listbox</td>
       <td align="center">❌</td>
-      <td>Not designed yet</td>
+      <td>Never used on its own</td>
       <td></td>
     </tr>
     <tr>
