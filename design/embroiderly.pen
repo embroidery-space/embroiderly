@@ -2869,6 +2869,796 @@
           ]
         }
       ]
+    },
+    {
+      "type": "page",
+      "id": "s1YKI",
+      "name": "Modals",
+      "children": [
+        {
+          "id": "fv2eU",
+          "type": "ref",
+          "reusable": true,
+          "ref": "8:ihyoe",
+          "name": "Settings / Interface",
+          "x": 0,
+          "y": 0,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "8:TIump": {
+              "content": "Settings"
+            },
+            "8:ZYsDe": {
+              "enabled": false
+            },
+            "8:CptWt": {
+              "type": "frame",
+              "id": "qNC7L",
+              "name": "Body",
+              "width": "fill_container",
+              "gap": "$8:spacing-2",
+              "padding": "$8:spacing-4",
+              "children": [
+                {
+                  "id": "uvWnQ",
+                  "type": "ref",
+                  "ref": "8:sVV7K",
+                  "name": "Tabs",
+                  "variant": {
+                    "orientation": "vertical"
+                  },
+                  "width": 110,
+                  "fill": "#00000000",
+                  "cornerRadius": 0,
+                  "children": [
+                    {
+                      "id": "F7kak",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Interface",
+                      "variant": {
+                        "selected": "true"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:l8Z2rx": {
+                          "content": "Interface"
+                        }
+                      }
+                    },
+                    {
+                      "id": "EMFuh",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Startup",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:gc1e9": {
+                          "content": "Startup"
+                        }
+                      }
+                    },
+                    {
+                      "id": "WDAFY",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Working Area",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:gc1e9": {
+                          "content": "Working Area"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Dzm2D",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Updater",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:gc1e9": {
+                          "content": "Updater"
+                        }
+                      }
+                    },
+                    {
+                      "id": "lU7d4",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Telemetry",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:gc1e9": {
+                          "content": "Telemetry"
+                        }
+                      }
+                    },
+                    {
+                      "id": "dvx8v",
+                      "type": "ref",
+                      "ref": "8:HJdnY",
+                      "name": "Other",
+                      "variant": {
+                        "selected": "false"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:gc1e9": {
+                          "content": "Other"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lpF5S",
+                  "name": "Panel",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$8:spacing-2",
+                  "children": [
+                    {
+                      "id": "K9Z5pb",
+                      "type": "ref",
+                      "ref": "8:F4D1A",
+                      "name": "Theme",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:M2LOk": {
+                          "content": "Theme"
+                        },
+                        "8:tk1a3": {
+                          "enabled": false
+                        },
+                        "8:t8SZE": {
+                          "enabled": false
+                        },
+                        "8:AJREr": {
+                          "id": "TYVF0",
+                          "type": "ref",
+                          "ref": "8:Vq1wz",
+                          "name": "Select",
+                          "variant": {
+                            "variant": "subtle"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:b2mWg": {
+                              "content": "System"
+                            }
+                          }
+                        },
+                        "8:J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "P4O4Nc",
+                      "type": "ref",
+                      "ref": "8:F4D1A",
+                      "name": "Scale",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:M2LOk": {
+                          "content": "Scale"
+                        },
+                        "8:tk1a3": {
+                          "enabled": false
+                        },
+                        "8:t8SZE": {
+                          "enabled": false
+                        },
+                        "8:AJREr": {
+                          "id": "Y7cKU",
+                          "type": "ref",
+                          "ref": "8:Vq1wz",
+                          "name": "Select",
+                          "variant": {
+                            "variant": "subtle"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:b2mWg": {
+                              "content": "Large"
+                            }
+                          }
+                        },
+                        "8:J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "n2c5ln",
+                      "type": "ref",
+                      "ref": "8:F4D1A",
+                      "name": "Language",
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:M2LOk": {
+                          "content": "Language"
+                        },
+                        "8:tk1a3": {
+                          "enabled": false
+                        },
+                        "8:t8SZE": {
+                          "enabled": false
+                        },
+                        "8:AJREr": {
+                          "id": "QChQ0",
+                          "type": "ref",
+                          "ref": "8:Vq1wz",
+                          "name": "Select",
+                          "variant": {
+                            "variant": "subtle"
+                          },
+                          "width": "fill_container",
+                          "descendants": {
+                            "8:b2mWg": {
+                              "content": "English"
+                            }
+                          }
+                        },
+                        "8:J3lPQ": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "8:TM03Q": {
+              "id": "WfQgb",
+              "type": "ref",
+              "ref": "8:UWnL4",
+              "name": "Reset",
+              "variant": {
+                "color": "neutral",
+                "variant": "link",
+                "size": "md",
+                "shape": "default"
+              },
+              "descendants": {
+                "8:cFczl": {
+                  "content": "Reset to defaults"
+                }
+              }
+            },
+            "8:Ukiq8": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "id": "q9Cri",
+          "type": "ref",
+          "ref": "fv2eU",
+          "name": "Settings / Startup",
+          "x": 592,
+          "y": 0,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "F7kak": {
+              "variant": {
+                "selected": "false"
+              }
+            },
+            "EMFuh": {
+              "variant": {
+                "selected": "true"
+              }
+            },
+            "lpF5S": {
+              "type": "frame",
+              "id": "DE2EW",
+              "name": "Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "children": [
+                {
+                  "id": "v1AdkE",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Open on Startup",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Open on Startup"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr": {
+                      "id": "NwMBO",
+                      "type": "ref",
+                      "ref": "8:Vq1wz",
+                      "name": "Select",
+                      "variant": {
+                        "variant": "subtle"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:b2mWg": {
+                          "content": "Nothing"
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "sgW1g",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Template File",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Template File"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr": {
+                      "id": "q78Y7k",
+                      "type": "ref",
+                      "ref": "8:Mf2TC",
+                      "name": "Input File",
+                      "width": "fill_container",
+                      "opacity": 0.75,
+                      "descendants": {
+                        "8:nOxP8": {
+                          "width": "fill_container"
+                        },
+                        "8:nOxP8/8:V8L2TI": {
+                          "content": ""
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "A2178",
+          "type": "ref",
+          "ref": "fv2eU",
+          "name": "Settings / Working Area",
+          "x": 1184,
+          "y": 0,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "F7kak": {
+              "variant": {
+                "selected": "false"
+              }
+            },
+            "WDAFY": {
+              "variant": {
+                "selected": "true"
+              }
+            },
+            "lpF5S": {
+              "type": "frame",
+              "id": "t82xy",
+              "name": "Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "children": [
+                {
+                  "id": "Wd40j",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Antialiasing",
+                  "variant": {
+                    "checked": "true"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:B9zRgJ": {
+                      "width": "fill_container"
+                    },
+                    "8:UlFsB": {
+                      "content": "Antialiasing",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:VieLg": {
+                      "content": "This setting requires a restart.",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    }
+                  }
+                },
+                {
+                  "id": "UhiPK",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Mouse Wheel Action",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Mouse Wheel Action"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr": {
+                      "id": "T0dLRE",
+                      "type": "ref",
+                      "ref": "8:Vq1wz",
+                      "name": "Select",
+                      "variant": {
+                        "variant": "subtle"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:b2mWg": {
+                          "content": "Zoom"
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "l0M0R3",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Layer Layout",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Layer Layout"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "enabled": false
+                    },
+                    "8:AJREr": {
+                      "id": "HUtMv",
+                      "type": "ref",
+                      "ref": "8:Vq1wz",
+                      "name": "Select",
+                      "variant": {
+                        "variant": "subtle"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:b2mWg": {
+                          "content": "By Layer Order"
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "OW5DR",
+          "type": "ref",
+          "ref": "fv2eU",
+          "name": "Settings / Updater",
+          "x": 0,
+          "y": 440,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "F7kak": {
+              "variant": {
+                "selected": "false"
+              }
+            },
+            "Dzm2D": {
+              "variant": {
+                "selected": "true"
+              }
+            },
+            "lpF5S": {
+              "type": "frame",
+              "id": "Bzx4M",
+              "name": "Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "children": [
+                {
+                  "id": "S0BnnZ",
+                  "type": "ref",
+                  "ref": "8:UWnL4",
+                  "name": "Check for Updates",
+                  "variant": {
+                    "color": "primary",
+                    "variant": "solid",
+                    "size": "md",
+                    "shape": "default"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:NSZse": {
+                      "content": "Check for Updates"
+                    }
+                  }
+                },
+                {
+                  "id": "Q3s1hj",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Automatically check for updates",
+                  "variant": {
+                    "checked": "false"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:fld8o": {
+                      "width": "fill_container"
+                    },
+                    "8:tyUwd": {
+                      "content": "Automatically check for updates",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:ez6g4": {
+                      "content": "If enabled, Embroiderly will automatically check for updates on startup. Requires a restart.",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1mT43",
+          "type": "ref",
+          "ref": "fv2eU",
+          "name": "Settings / Telemetry",
+          "x": 592,
+          "y": 440,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "F7kak": {
+              "variant": {
+                "selected": "false"
+              }
+            },
+            "lU7d4": {
+              "variant": {
+                "selected": "true"
+              }
+            },
+            "lpF5S": {
+              "type": "frame",
+              "id": "zp91g",
+              "name": "Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "children": [
+                {
+                  "id": "S0Odz1",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Allow collecting diagnostics reports",
+                  "variant": {
+                    "checked": "false"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:fld8o": {
+                      "width": "fill_container"
+                    },
+                    "8:tyUwd": {
+                      "content": "Allow collecting diagnostics reports",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:ez6g4": {
+                      "content": "Help improve the stability of Embroiderly by automatically sending diagnostic reports when errors occur or the application is crashed.",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    }
+                  }
+                },
+                {
+                  "id": "s0NUV5",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Allow collecting metrics",
+                  "variant": {
+                    "checked": "false"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:fld8o": {
+                      "width": "fill_container"
+                    },
+                    "8:tyUwd": {
+                      "content": "Allow collecting metrics",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:ez6g4": {
+                      "content": "Help improve Embroiderly by sending anonymized application usage data.",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "yyUVt",
+          "type": "ref",
+          "ref": "fv2eU",
+          "name": "Settings / Other",
+          "x": 1184,
+          "y": 440,
+          "theme": {
+            "8:mode": "dark"
+          },
+          "descendants": {
+            "F7kak": {
+              "variant": {
+                "selected": "false"
+              }
+            },
+            "dvx8v": {
+              "variant": {
+                "selected": "true"
+              }
+            },
+            "lpF5S": {
+              "type": "frame",
+              "id": "ARjRB",
+              "name": "Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$8:spacing-2",
+              "children": [
+                {
+                  "id": "jK2Wa",
+                  "type": "ref",
+                  "ref": "8:F4D1A",
+                  "name": "Autosave Interval",
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:M2LOk": {
+                      "content": "Autosave Interval"
+                    },
+                    "8:tk1a3": {
+                      "enabled": false
+                    },
+                    "8:t8SZE": {
+                      "content": "If set to 0, autosave is disabled."
+                    },
+                    "8:AJREr": {
+                      "id": "RiEqB",
+                      "type": "ref",
+                      "ref": "8:u5naup",
+                      "name": "Input Number",
+                      "variant": {
+                        "variant": "subtle",
+                        "orientation": "vertical"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "8:ZuQLT": {
+                          "content": "0"
+                        }
+                      }
+                    },
+                    "8:J3lPQ": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "mlJeK",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Show \"Open demo pattern\" option in the \"File\" menu",
+                  "variant": {
+                    "checked": "true"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:B9zRgJ": {
+                      "width": "fill_container"
+                    },
+                    "8:UlFsB": {
+                      "content": "Show \"Open demo pattern\" option in the \"File\" menu",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:VieLg": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "NuiDV",
+                  "type": "ref",
+                  "ref": "8:mgvxI",
+                  "name": "Use palette item color for stitch tools",
+                  "variant": {
+                    "checked": "true"
+                  },
+                  "width": "fill_container",
+                  "descendants": {
+                    "8:B9zRgJ": {
+                      "width": "fill_container"
+                    },
+                    "8:UlFsB": {
+                      "content": "Use palette item color for stitch tools",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container"
+                    },
+                    "8:VieLg": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ],
   "imports": {
