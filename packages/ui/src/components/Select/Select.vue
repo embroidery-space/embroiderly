@@ -1,11 +1,10 @@
 <script setup lang="ts" generic="T extends SelectItem">
-import { computed, ref, useId, useTemplateRef, watch } from "vue";
+import { computed, ref, useId, useTemplateRef } from "vue";
 import type { ComponentExposed } from "vue-component-type-helpers";
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import { useFormField } from "../../composables/useFormField.ts";
 import { useTypeahead } from "../../composables/useTypeahead.ts";
-import { waitForAnimations } from "../../utils/animation.ts";
 import Icon from "../Icon/Icon.vue";
 import Listbox, { isGroupList } from "../Listbox/Listbox.vue";
 import type { ListboxGroup } from "../Listbox/Listbox.vue";
@@ -75,7 +74,7 @@ function normalizeItem(item: SelectItem): SelectItemObject {
   return item;
 }
 
-const { contentAttrs } = useAnchoredPopover({
+const { contentAttrs, rendered } = useAnchoredPopover({
   anchor: trigger,
   content,
   open,
@@ -105,24 +104,6 @@ function onShow() {
 function onUpdateModelValue(value: unknown) {
   modelValue.value = value as string | number;
   validateField("change");
-}
-
-// The content of a closed popup isn't rendered. It stays rendered until the exit transition ends.
-const rendered = ref(false);
-watch(open, (isOpen) => {
-  if (isOpen) rendered.value = true;
-});
-
-// The content is rendered before the popup shows, so that the popup is positioned with its final size.
-function onBeforeToggle(event: Event) {
-  if ((event as ToggleEvent).newState === "open") rendered.value = true;
-}
-
-async function onToggle(event: Event) {
-  if ((event as ToggleEvent).newState !== "closed") return;
-
-  await waitForAnimations(content.value);
-  if (!open.value) rendered.value = false;
 }
 
 function onClosedKeydown(event: KeyboardEvent) {
@@ -203,8 +184,6 @@ function onKeydown(event: KeyboardEvent) {
       v-bind="contentAttrs"
       data-slot="select-content"
       :class="$style.selectContent"
-      @beforetoggle="onBeforeToggle"
-      @toggle="onToggle"
       @mousedown.prevent
     >
       <Listbox

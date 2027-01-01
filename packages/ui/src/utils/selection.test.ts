@@ -73,13 +73,5 @@ describe("getNextSelection", () => {
       expect(getNextSelection(["a"], "b", options)).toEqual(["a", "b"]);
       expect(getNextSelection(["a", "b"], "a", options)).toEqual(["b"]);
     });
-
-    it("selects the range with Shift in replace mode", () => {
-      expect(getNextSelection(["a"], "c", { multiple: true, behavior: "replace", range: ["a", "b", "c"] })).toEqual([
-        "a",
-        "b",
-        "c",
-      ]);
-    });
   });
 });

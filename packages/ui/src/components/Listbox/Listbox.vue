@@ -113,7 +113,12 @@ const props = withDefaults(defineProps<ListboxProps<T>>(), {
 const emit = defineEmits<ListboxEmits<T>>();
 defineSlots<ListboxSlots>();
 
-const [DefineOption, ReuseOption] = createReusableTemplate<{ entry: ListboxEntry }>({ inheritAttrs: false });
+// The state of an option is passed as props, so that only the options whose state changes render again.
+const [DefineOption, ReuseOption] = createReusableTemplate<{
+  entry: ListboxEntry;
+  selected: boolean;
+  highlighted: boolean;
+}>({ inheritAttrs: false });
 
 const locale = useLocale();
 const typeahead = useTypeahead();
@@ -148,9 +153,9 @@ function getOptionElement(option: ListboxEntry) {
   return root.value?.querySelector<HTMLElement>(`#${CSS.escape(option.id)}`);
 }
 
-function isOptionSelected(option: ListboxEntry) {
-  return isValueSelected(modelValue.value, option.item.value);
-}
+const selectedOptions = computed(
+  () => new Set(options.value.filter(({ item }) => isValueSelected(modelValue.value, item.value))),
+);
 
 // The highlight and the range anchor are tracked by value, because the entries are recreated whenever `items` changes.
 const highlightedValue = shallowRef<{ value: unknown } | null>(null);
@@ -224,7 +229,7 @@ function onListboxPointer(event: PointerEvent) {
 }
 
 function highlightSelected() {
-  const target = options.value.find((option) => isOptionSelected(option)) ?? options.value[0];
+  const target = options.value.find((option) => selectedOptions.value.has(option)) ?? options.value[0];
   if (target) highlight(target);
 }
 
@@ -340,12 +345,12 @@ defineExpose({
     @focusout="onFocusout"
     @keydown="onListboxKeydown"
   >
-    <DefineOption v-slot="{ entry }">
+    <DefineOption v-slot="{ entry, selected, highlighted: isHighlighted }">
       <li
         :id="entry.id"
         role="option"
-        :aria-selected="isOptionSelected(entry)"
-        :data-highlighted="highlighted === entry ? '' : undefined"
+        :aria-selected="selected"
+        :data-highlighted="isHighlighted ? '' : undefined"
         data-slot="listbox-option"
         :class="$style.listboxOption"
         @pointermove="onOptionPointermove(entry)"
@@ -353,7 +358,7 @@ defineExpose({
         @dblclick="!disabled && emit('option-dblclick', { originalEvent: $event, item: entry.item.value as T })"
         @contextmenu="onOptionContextmenu(entry, $event)"
       >
-        <slot name="option" :item="entry.item" :selected="isOptionSelected(entry)">
+        <slot name="option" :item="entry.item" :selected="selected">
           <Icon
             v-if="entry.item.icon"
             :name="entry.item.icon"
@@ -365,7 +370,7 @@ defineExpose({
             {{ entry.item.label ?? String(entry.item.value) }}
           </span>
           <Icon
-            v-if="isOptionSelected(entry)"
+            v-if="selected"
             name="check"
             aria-hidden="true"
             data-slot="listbox-option-indicator"
@@ -397,12 +402,24 @@ defineExpose({
           {{ group.label }}
         </div>
         <ul role="presentation" data-slot="listbox-group-content" :class="$style.listboxGroupContent">
-          <ReuseOption v-for="entry in group.entries" :key="entry.id" :entry="entry" />
+          <ReuseOption
+            v-for="entry in group.entries"
+            :key="entry.id"
+            :entry="entry"
+            :selected="selectedOptions.has(entry)"
+            :highlighted="highlighted === entry"
+          />
         </ul>
       </li>
 
       <template v-else>
-        <ReuseOption v-for="entry in group.entries" :key="entry.id" :entry="entry" />
+        <ReuseOption
+          v-for="entry in group.entries"
+          :key="entry.id"
+          :entry="entry"
+          :selected="selectedOptions.has(entry)"
+          :highlighted="highlighted === entry"
+        />
       </template>
     </template>
   </ul>

@@ -8,7 +8,6 @@ export interface RovingFocusOptions {
   /** The focusable items, in DOM order. */
   items: MaybeRefOrGetter<HTMLElement[]>;
   orientation?: MaybeRefOrGetter<ListOrientation | undefined>;
-  loop?: boolean;
 }
 
 /**
@@ -28,39 +27,30 @@ export function useRovingFocus(options: RovingFocusOptions) {
     if (index !== -1) current.value = index;
   }
 
-  /** Moves focus for a navigation key on an item, and returns the newly focused item. */
+  /** Moves focus for a navigation key on an item. */
   function onKeydown(event: KeyboardEvent) {
     // Modified keys belong to the browser and to app shortcuts.
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return undefined;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
     const orientation = toValue(options.orientation) ?? "horizontal";
-    if (!isListNavigationKey(event.key, orientation)) return undefined;
+    if (!isListNavigationKey(event.key, orientation)) return;
 
     const items = toValue(options.items);
-    if (!items.includes(event.target as HTMLElement)) return undefined;
+    if (!items.includes(event.target as HTMLElement)) return;
 
     const target = getListNavigationTarget(
       event.key,
       items.filter((item) => !item.matches(":disabled, [aria-disabled='true']")),
       event.target as HTMLElement,
-      { orientation, loop: options.loop ?? true },
+      { orientation },
     );
-    if (!target) return undefined;
+    if (!target) return;
 
     event.preventDefault();
-    focus(target);
 
-    return target;
+    current.value = items.indexOf(target);
+    target.focus();
   }
 
-  function focus(item: HTMLElement) {
-    const index = toValue(options.items).indexOf(item);
-    if (index === -1) return;
-
-    current.value = index;
-
-    item.focus();
-  }
-
-  return { current, getTabindex, focus, onFocusin, onKeydown };
+  return { current, getTabindex, onFocusin, onKeydown };
 }

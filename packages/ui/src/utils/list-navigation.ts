@@ -1,3 +1,5 @@
+import { clamp } from "es-toolkit";
+
 export type ListOrientation = "vertical" | "horizontal";
 
 export interface ListNavigationOptions {
@@ -42,7 +44,7 @@ export function getListNavigationTarget<T>(
   const step = key === next ? 1 : -1;
   const target = index + step;
   if (loop) return items[(target + items.length) % items.length];
-  return items[Math.min(Math.max(target, 0), items.length - 1)];
+  return items[clamp(target, 0, items.length - 1)];
 }
 
 export interface GridNavigationOptions {

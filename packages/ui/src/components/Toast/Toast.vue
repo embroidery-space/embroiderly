@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRafFn } from "@vueuse/core";
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
@@ -52,6 +52,10 @@ const emit = defineEmits<ToastEmits>();
 const locale = useLocale();
 
 const remaining = ref(props.duration);
+const progress = computed(() => {
+  // Rounded, so that the toast renders only when the bar changes and not on every frame.
+  return Math.round((remaining.value / props.duration) * 100);
+});
 
 const countdown = useRafFn(
   ({ delta }) => {
@@ -100,7 +104,7 @@ watch(
     <!-- The countdown is hidden from assistive technology, because a screen reader could announce every change of its value. -->
     <Progress
       v-if="Number.isFinite(duration)"
-      :value="(remaining / duration) * 100"
+      :value="progress"
       :color="color"
       aria-hidden="true"
       data-slot="toast-progress"

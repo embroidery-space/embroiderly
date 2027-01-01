@@ -69,14 +69,6 @@ watchEffect(() => {
   setSortableOption("disabled", !props.draggable || props.disabled);
 });
 
-function optionIsSelected(option: T) {
-  const transformed = props.optionValue?.(option) ?? option;
-  if (props.multiple && Array.isArray(value.value)) {
-    return value.value.some((v) => isEqual(v, transformed));
-  }
-  return isEqual(value.value, transformed);
-}
-
 function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: MouseEvent; item: PalitemObject["value"] }) {
   const palitem = items.value.find((i) => isEqual(i.value, item))?.palitem;
   if (!palitem) return;
@@ -106,20 +98,9 @@ function handleOptionDoubleClick({ originalEvent, item }: { originalEvent: Mouse
       :class="$style.listbox"
       @option-dblclick="handleOptionDoubleClick"
     >
-      <template #option="{ item }">
-        <slot
-          name="option"
-          v-bind="{
-            option: item.palitem,
-            selected: optionIsSelected(item.palitem),
-            displaySettings,
-          }"
-        >
-          <PaletteListItem
-            :palette-item="item.palitem"
-            :selected="optionIsSelected(item.palitem)"
-            :display-settings="displaySettings"
-          />
+      <template #option="{ item, selected }">
+        <slot name="option" v-bind="{ option: item.palitem, selected, displaySettings }">
+          <PaletteListItem :palette-item="item.palitem" :selected="selected" :display-settings="displaySettings" />
         </slot>
       </template>
     </Listbox>

@@ -3,9 +3,10 @@ import { App, Splitter, SplitterPanel } from "@embroiderly/ui";
 import { NIL as NIL_UUID, v4 as uuidV4 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { defineComponent } from "vue";
+import { defineComponent, toRaw, triggerRef } from "vue";
+import type { ShallowRef } from "vue";
 
-import { BrandPaletteItem, Pattern, SortPaletteBy, serializeBrandPalette } from "~/lib/pattern/";
+import { BrandPaletteItem, PaletteItem, Pattern, SortPaletteBy, serializeBrandPalette } from "~/lib/pattern/";
 import { PaletteMode, useEditorStateStore, usePatternStore } from "~/stores/";
 import { createMockEditorContext as originalCreateMockEditorContext } from "~test-utils/mock-editor-context.ts";
 import { renderComponent } from "~test-utils/render-component.ts";
@@ -369,6 +370,23 @@ describe("WorkspacePalettePanel", () => {
       expect(usePatternStore().addPaletteItem).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ brand: "DMC", number: "321" }),
       );
+    });
+
+    test("selects a catalog item once it is in the palette", async () => {
+      const screen = await renderPanel({ palette: [PALETTE[0]!] });
+
+      await userEvent.click(screen.getByRole("button", { name: "Edit Palette" }));
+
+      const option = screen.getByRole("option", { name: /321/u });
+      await expect.element(option).toHaveAttribute("aria-selected", "false");
+
+      // The store mutates the palette in place.
+      const { pattern } = toRaw(usePatternStore()) as unknown as { pattern: ShallowRef<Pattern> };
+      pattern.value.palette.insert(1, new PaletteItem(1, PALETTE[1]!));
+      triggerRef(pattern);
+
+      // The palette itself shows the item too, before the catalog.
+      await expect.element(option.last()).toHaveAttribute("aria-selected", "true");
     });
 
     test("preserves the existing selection when adding a palette item", async () => {

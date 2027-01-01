@@ -1,5 +1,7 @@
-import { computed, onScopeDispose, toValue, useId, watch } from "vue";
+import { computed, onScopeDispose, ref, toValue, useId, watch } from "vue";
 import type { MaybeRefOrGetter, Ref, StyleValue } from "vue";
+
+import { waitForAnimations } from "../utils/animation.ts";
 
 export type PopoverSide = "top" | "right" | "bottom" | "left";
 export type PopoverAlign = "start" | "center" | "end";
@@ -11,8 +13,8 @@ export interface PopoverPlacement {
   align?: PopoverAlign;
   /** The distance in pixels from the anchor. */
   sideOffset?: number;
-  /** The offset in pixels from the `start` or `end` alignment. */
-  alignOffset?: number;
+  /** The offset from the `start` or `end` alignment, in pixels or rem. */
+  alignOffset?: number | `${number}rem`;
 }
 
 export interface AnchoredPopoverOptions {
@@ -64,6 +66,8 @@ const ALIGN_MARGINS: Record<PopoverSide, Record<"start" | "end", string>> = {
 /**
  * Shows an element with the `popover` attribute in the top layer and positions it next to an anchor with CSS anchor positioning.
  *
+ * Render the content only while `rendered` is `true`, so that a closed popover adds nothing to the page.
+ *
  * The offsets are margins, so the `flip-block` and `flip-inline` fallbacks mirror them together with the position.
  */
 export function useAnchoredPopover(options: AnchoredPopoverOptions) {
@@ -80,7 +84,8 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
       margin: "0",
       [SIDE_MARGINS[side]]: `${sideOffset}px`,
     };
-    if (align !== "center") style[ALIGN_MARGINS[side][align]] = `${alignOffset}px`;
+    if (align !== "center")
+      style[ALIGN_MARGINS[side][align]] = typeof alignOffset === "number" ? `${alignOffset}px` : alignOffset;
 
     return { popover: options.mode ?? "auto", style: style as StyleValue };
   });
@@ -105,6 +110,12 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
     },
     { immediate: true, flush: "post" },
   );
+
+  // The content stays rendered until the exit transition ends.
+  const rendered = ref(options.open.value);
+  watch(options.open, (isOpen) => {
+    if (isOpen) rendered.value = true;
+  });
 
   let focusedBeforeShow: HTMLElement | null = null;
   // Vue can flush between the listeners of a real click, so the watcher below can run while the browser is still hiding the popover.
@@ -135,8 +146,13 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
   function handleBeforeToggle(event: Event) {
     isHiding = (event as ToggleEvent).newState === "closed";
 
-    // The anchor may re-render with a new inline style, which drops `anchor-name`.
-    if (!isHiding) return setAnchorName(toValue(options.anchor), true);
+    if (!isHiding) {
+      // The content is rendered before the popover shows, so that the popover is positioned with its final size.
+      rendered.value = true;
+      // The anchor may re-render with a new inline style, which drops `anchor-name`.
+      setAnchorName(toValue(options.anchor), true);
+      return;
+    }
     options.open.value = false;
 
     const content = options.content.value;
@@ -149,9 +165,16 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
   }
 
   // `open` becomes `true` only after the popover is shown, because a flush during `beforetoggle` would call `showPopover()` again.
-  function handleToggle(event: Event) {
+  async function handleToggle(event: Event) {
     isHiding = false;
-    if ((event as ToggleEvent).newState === "open") options.open.value = true;
+
+    if ((event as ToggleEvent).newState === "open") {
+      options.open.value = true;
+      return;
+    }
+
+    await waitForAnimations(options.content.value);
+    if (!options.open.value) rendered.value = false;
   }
 
   watch(
@@ -170,5 +193,5 @@ export function useAnchoredPopover(options: AnchoredPopoverOptions) {
 
   onScopeDispose(() => setAnchorName(toValue(options.anchor), false));
 
-  return { anchorName, contentAttrs };
+  return { contentAttrs, rendered };
 }

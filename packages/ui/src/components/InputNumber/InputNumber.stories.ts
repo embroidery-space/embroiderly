@@ -1,4 +1,5 @@
 import { expect, fn, waitFor } from "storybook/test";
+import { nextTick, ref } from "vue";
 
 import preview from "~storybook/preview.ts";
 import { renderWithLocalModel } from "~storybook/utils/render-with-local-model";
@@ -363,6 +364,28 @@ export const Click = meta.story({
       { keys: "[/MouseLeft]" },
     ]);
     await expect(onUpdate).not.toHaveBeenCalled();
+  },
+});
+
+export const ParentRender = meta.story({
+  tags: ["!autodocs", "!snapshot"],
+  render: () => ({
+    components: { InputNumber },
+    setup: () => ({ value: ref(5), digits: ref([2]) }),
+    template: `
+      <InputNumber v-model="value" :format-options="{ maximumFractionDigits: digits[0] }" />
+      <button type="button" @click="digits = [2]">Render</button>
+    `,
+  }),
+  async play({ canvas, userEvent }) {
+    const input = canvas.getByRole("spinbutton");
+    await userEvent.clear(input);
+    await userEvent.type(input, "12");
+
+    // The parent passes a new but equal `formatOptions` object, which keeps the text that isn't committed yet.
+    canvas.getByRole("button", { name: "Render" }).click();
+    await nextTick();
+    await expect(input).toHaveValue("12");
   },
 });
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getPageRange } from "./pagination.ts";
 
 function render(currentPage: number, pageCount: number) {
-  return getPageRange(currentPage, pageCount).map((item) => (item.type === "page" ? item.value : "…"));
+  return getPageRange(currentPage, pageCount).map((item) => (item === "ellipsis" ? "…" : item));
 }
 
 describe("getPageRange", () => {

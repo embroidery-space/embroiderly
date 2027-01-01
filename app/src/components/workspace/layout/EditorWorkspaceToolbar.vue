@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Separator, SplitToggle, Toolbar, useRemToPx, useShortcuts } from "@embroiderly/ui";
+import { Separator, SplitToggle, Toolbar, useShortcuts } from "@embroiderly/ui";
 import type { SplitToggleProps } from "@embroiderly/ui";
 
 import { computed } from "vue";
@@ -20,8 +20,6 @@ const editorStateStore = useEditorStateStore();
 const patternStore = usePatternStore();
 const settingsStore = useSettingsStore();
 
-const { remToPx } = useRemToPx();
-
 const selectionColor = computed(() => {
   if (!settingsStore.other.usePaletteItemColorForStitchTools) return undefined;
 
@@ -35,7 +33,7 @@ const splitToggleProps = computed<Partial<SplitToggleProps>>(() => ({
   disabled,
   delayDuration: 200,
   tooltipOptions: { side: "right" },
-  dropdownOptions: { side: "right", align: "start", alignOffset: remToPx(-0.25) },
+  dropdownOptions: { side: "right", align: "start", alignOffset: "-0.25rem" },
 }));
 
 const { fullstitches, petitestitches, halfstitches, quarterstitches, linestitches, nodestitches, eraser, cursor } =

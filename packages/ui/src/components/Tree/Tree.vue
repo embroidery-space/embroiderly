@@ -2,8 +2,8 @@
 import { createReusableTemplate } from "@vueuse/core";
 import { computed, ref, useId, useTemplateRef } from "vue";
 
-import { useRovingFocus } from "../../composables/useRovingFocus.ts";
 import { useTypeahead } from "../../composables/useTypeahead.ts";
+import { getListNavigationTarget, isListNavigationKey } from "../../utils/list-navigation.ts";
 import Icon from "../Icon/Icon.vue";
 
 export interface TreeItem {
@@ -81,11 +81,6 @@ const baseId = useId();
 const root = useTemplateRef<HTMLElement>("root");
 
 const typeahead = useTypeahead();
-const rovingFocus = useRovingFocus({
-  items: () => Array.from(root.value?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []),
-  orientation: "vertical",
-  loop: false,
-});
 
 function createEntries(items: T[], parent?: TreeEntry): TreeEntry[] {
   return items.map((item, index) => {
@@ -113,6 +108,8 @@ function getVisibleEntries(entries: TreeEntry[]): TreeEntry[] {
 
 const rootEntries = computed(() => createEntries(props.items ?? []));
 const visibleEntries = computed(() => getVisibleEntries(rootEntries.value));
+/** The items that can get focus. */
+const enabledEntries = computed(() => visibleEntries.value.filter(({ disabled }) => !disabled));
 
 /** The items that the user expanded or collapsed. The others follow their `defaultExpanded`. */
 const toggledKeys = ref(new Map<string | number, boolean>());
@@ -143,14 +140,12 @@ function select(entry: TreeEntry) {
 const activeKey = ref<string | number>();
 
 /** The item that `Tab` moves to: the active one, the selected one, or the first one. */
-const tabStop = computed(() => {
-  const candidates = visibleEntries.value.filter(({ disabled }) => !disabled);
-  return (
-    candidates.find(({ key }) => key === activeKey.value) ??
-    candidates.find(({ key }) => key === modelValue.value) ??
-    candidates[0]
-  );
-});
+const tabStop = computed(
+  () =>
+    enabledEntries.value.find(({ key }) => key === activeKey.value) ??
+    enabledEntries.value.find(({ key }) => key === modelValue.value) ??
+    enabledEntries.value[0],
+);
 
 function getElement(id: string) {
   return root.value?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
@@ -199,24 +194,24 @@ function onKeydown(event: KeyboardEvent) {
   const entry = visibleEntries.value.find(({ id }) => id === (event.target as HTMLElement).id);
   if (!entry) return;
 
-  const navigated = rovingFocus.onKeydown(event);
-  if (navigated) {
-    scrollToRow(navigated);
-    return;
-  }
-
   if (typeahead.isTypeaheadKey(event)) {
     event.preventDefault();
 
-    const candidates = visibleEntries.value.filter(({ disabled }) => !disabled);
     focusEntry(
-      typeahead.search(event.key, candidates, entry, (item) => getElement(getLabelId(item))?.textContent ?? ""),
+      typeahead.search(
+        event.key,
+        enabledEntries.value,
+        entry,
+        (item) => getElement(getLabelId(item))?.textContent ?? "",
+      ),
     );
     return;
   }
 
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key === "ArrowRight") {
+  if (isListNavigationKey(event.key)) {
+    focusEntry(getListNavigationTarget(event.key, enabledEntries.value, entry, { loop: false }));
+  } else if (event.key === "ArrowRight") {
     if (isExpanded(entry)) focusEntry(entry.children.find(({ disabled }) => !disabled));
     else toggle(entry);
   } else if (event.key === "ArrowLeft") {

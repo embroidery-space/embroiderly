@@ -7,10 +7,9 @@ const SUBMENU_SWITCH_DELAY = 300;
 import { computed, ref, useId, useTemplateRef, watch } from "vue";
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
-import type { PopoverAlign, PopoverPlacement, PopoverSide } from "../../composables/useAnchoredPopover.ts";
+import type { PopoverPlacement } from "../../composables/useAnchoredPopover.ts";
 import { useHoverIntent } from "../../composables/useHoverIntent.ts";
 import { useTypeahead } from "../../composables/useTypeahead.ts";
-import { waitForAnimations } from "../../utils/animation.ts";
 import { getLinkRel, isExternalHref } from "../../utils/link.ts";
 import type { LinkTarget } from "../../utils/link.ts";
 import { getListNavigationTarget, isListNavigationKey } from "../../utils/list-navigation.ts";
@@ -41,11 +40,7 @@ export interface MenuItem {
 
 export type MenuItems<T extends MenuItem = MenuItem> = T[] | T[][];
 
-export interface MenuContentOptions {
-  side?: PopoverSide;
-  align?: PopoverAlign;
-  alignOffset?: number;
-}
+export type MenuContentOptions = Pick<PopoverPlacement, "side" | "align" | "alignOffset">;
 
 /** What gets focus when a menu opens. Keyboard users get the first or last item; pointer users get the menu itself. */
 export type MenuInitialFocus = "first" | "last" | "content" | "none";
@@ -83,26 +78,17 @@ const open = defineModel<boolean>("open", { default: false });
 const props = withDefaults(defineProps<MenuContentProps>(), {
   id: () => useId(),
   initialFocus: "content",
-  side: "bottom",
-  align: "center",
-  sideOffset: 0,
-  alignOffset: 0,
 });
 const emit = defineEmits<MenuContentEmits>();
 
 const content = useTemplateRef<HTMLElement>("content");
-const { contentAttrs } = useAnchoredPopover({
+const { contentAttrs, rendered } = useAnchoredPopover({
   anchor: () => props.anchor(),
-  invoker: () => props.invoker?.() ?? props.anchor(),
+  invoker: () => props.invoker?.(),
   returnFocus: () => props.returnFocus?.(),
   content,
   open,
-  placement: () => ({
-    side: props.side,
-    align: props.align,
-    sideOffset: props.sideOffset,
-    alignOffset: props.alignOffset,
-  }),
+  placement: () => props,
   onShow: () => applyInitialFocus(props.initialFocus),
 });
 
@@ -113,13 +99,6 @@ function setItemElement(id: string, element: unknown) {
   if (element instanceof HTMLElement) itemElements.set(id, element);
   else itemElements.delete(id);
 }
-
-// A closed menu renders no items, so that its hidden items don't add to the page's text and DOM size.
-// The items stay rendered until the exit transition ends.
-const rendered = ref(open.value);
-watch(open, (isOpen) => {
-  if (isOpen) rendered.value = true;
-});
 
 const groups = computed<MenuEntry[][]>(() =>
   props.items.map((group, groupIndex) =>
@@ -136,7 +115,9 @@ const submenuInitialFocus = ref<MenuInitialFocus>("none");
 const typeahead = useTypeahead();
 const hoverIntent = useHoverIntent();
 
-let pendingSubmenuId: string | null | undefined;
+/** The submenu that opens, or `null` if the open one closes, while `hoverIntent` is pending. */
+let pendingSubmenuId: string | null = null;
+
 watch(open, (isOpen) => {
   if (isOpen) return;
 
@@ -144,9 +125,6 @@ watch(open, (isOpen) => {
   openSubmenuId.value = null;
 
   hoverIntent.cancel();
-
-  pendingSubmenuId = undefined;
-
   typeahead.reset();
 });
 
@@ -173,7 +151,6 @@ function applyInitialFocus(focus: MenuInitialFocus) {
 
 function setSubmenu(id: string | null, focus: MenuInitialFocus) {
   hoverIntent.cancel();
-  pendingSubmenuId = undefined;
   submenuInitialFocus.value = focus;
 
   if (id && openSubmenuId.value === id) {
@@ -192,18 +169,12 @@ function setSubmenu(id: string | null, focus: MenuInitialFocus) {
 function scheduleSubmenu(id: string | null) {
   if (openSubmenuId.value === id) {
     hoverIntent.cancel();
-    pendingSubmenuId = undefined;
     return;
   }
   if (hoverIntent.isPending.value && pendingSubmenuId === id) return;
 
   pendingSubmenuId = id;
   hoverIntent.schedule(() => setSubmenu(id, "none"), openSubmenuId.value ? SUBMENU_SWITCH_DELAY : SUBMENU_OPEN_DELAY);
-}
-
-function onSubmenuPointerMove() {
-  hoverIntent.cancel();
-  pendingSubmenuId = undefined;
 }
 
 function onSubmenuUpdateOpen(id: string, isOpen: boolean) {
@@ -316,13 +287,6 @@ function handleKey(event: KeyboardEvent, entry: MenuEntry | undefined) {
 
   return false;
 }
-
-async function onToggle(event: Event) {
-  if ((event as ToggleEvent).newState !== "closed") return;
-
-  await waitForAnimations(content.value);
-  if (!open.value) rendered.value = false;
-}
 </script>
 
 <template>
@@ -338,7 +302,6 @@ async function onToggle(event: Event) {
     @keydown="onKeydown"
     @focusin="onFocusin"
     @focusout="onFocusout"
-    @toggle="onToggle"
   >
     <template v-if="rendered">
       <div
@@ -375,7 +338,7 @@ async function onToggle(event: Event) {
               :aria-controls="hasSubmenu(entry.item) && openSubmenuId === entry.id ? entry.id : undefined"
               :href="entry.item.type === 'link' ? entry.item.href : undefined"
               :target="entry.item.type === 'link' ? entry.item.target : undefined"
-              :rel="entry.item.type === 'link' ? getLinkRel(entry.item) : undefined"
+              :rel="entry.item.type === 'link' ? getLinkRel(entry.item.href) : undefined"
               :data-highlighted="highlightedId === entry.id ? '' : undefined"
               data-slot="menu-item"
               :class="$style.item"
@@ -446,7 +409,7 @@ async function onToggle(event: Event) {
               @update:open="onSubmenuUpdateOpen(entry.id, $event)"
               @close="emit('close')"
               @navigate-out="onSubmenuNavigateOut(entry, $event)"
-              @pointermove="onSubmenuPointerMove"
+              @pointermove="hoverIntent.cancel"
             />
           </template>
         </template>

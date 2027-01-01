@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUpdated, ref, shallowRef, useId, useTemplateRef, watchEffect } from "vue";
+import { computed, ref, useId, useTemplateRef } from "vue";
 
+import { usePopupTrigger } from "../../composables/usePopupTrigger.ts";
 import { useShortcuts, extractShortcuts } from "../../composables/useShortcuts.ts";
 import { normalizeMenuItems } from "../../utils/menu.ts";
 import MenuContent from "../Menu/MenuContent.vue";
@@ -33,25 +34,7 @@ defineSlots<DropdownMenuSlots>();
 const contentId = useId();
 const root = useTemplateRef<HTMLElement>("root");
 
-// The trigger is the slot's root element. The wrapper has `display: contents`, so the trigger keeps its place in the parent's layout.
-const trigger = shallowRef<HTMLElement | null>(null);
-function updateTrigger() {
-  const element = root.value?.firstElementChild;
-  trigger.value = element instanceof HTMLElement && element.id !== contentId ? element : null;
-}
-watchEffect(
-  () => {
-    const element = trigger.value;
-    if (!element) return;
-
-    element.setAttribute("aria-haspopup", "menu");
-    element.setAttribute("aria-expanded", String(open.value));
-
-    if (open.value) element.setAttribute("aria-controls", contentId);
-    else element.removeAttribute("aria-controls");
-  },
-  { flush: "post" },
-);
+const trigger = usePopupTrigger(root, { contentId, open, role: "menu" });
 
 const normalizedItems = computed(() => normalizeMenuItems(props.items));
 useShortcuts(extractShortcuts(normalizedItems), () => ({ enabled: !props.disabled }));
@@ -90,9 +73,6 @@ function onKeydown(event: KeyboardEvent) {
   event.preventDefault();
   show("first");
 }
-
-onMounted(updateTrigger);
-onUpdated(updateTrigger);
 </script>
 
 <template>
@@ -114,10 +94,8 @@ onUpdated(updateTrigger);
       :invoker="() => trigger"
       :return-focus="() => reference ?? trigger"
       :initial-focus="initialFocus"
-      :side="content?.side ?? 'bottom'"
-      :align="content?.align ?? 'center'"
+      v-bind="content"
       :side-offset="8"
-      :align-offset="content?.alignOffset ?? 0"
       @close="open = false"
     />
   </span>

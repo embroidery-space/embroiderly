@@ -1,4 +1,4 @@
-import { clamp } from "es-toolkit";
+import { clamp, isEqual } from "es-toolkit";
 import { computed, ref, toValue, watch } from "vue";
 import type { MaybeRefOrGetter, Ref } from "vue";
 
@@ -29,7 +29,12 @@ export function useNumberField(
 ) {
   const locale = useLocale();
 
-  const numberFormat = computed(() => createNumberFormat(locale.value.code, toValue(options).formatOptions));
+  // A parent that passes the options inline creates a new object on every render, and an equal one must not reset the text.
+  const formatOptions = computed<Intl.NumberFormatOptions | undefined>((previous) => {
+    const next = toValue(options).formatOptions;
+    return isEqual(previous, next) ? previous : next;
+  });
+  const numberFormat = computed(() => createNumberFormat(locale.value.code, formatOptions.value));
 
   const text = ref("");
 

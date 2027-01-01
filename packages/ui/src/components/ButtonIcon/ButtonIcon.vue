@@ -24,7 +24,6 @@ const props = defineProps<ButtonIconProps>();
 const buttonProps = computed<Partial<ButtonProps>>(() => ({
   href: props.href,
   target: props.target,
-  rel: props.rel,
   type: props.type,
 
   icon: props.icon,

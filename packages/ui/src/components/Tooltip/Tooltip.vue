@@ -10,12 +10,11 @@ let closedAt = -Infinity;
 <script setup lang="ts">
 import { unrefElement, useEventListener, whenever } from "@vueuse/core";
 import type { MaybeElement } from "@vueuse/core";
-import { cloneVNode, computed, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watch } from "vue";
+import { cloneVNode, computed, onScopeDispose, shallowRef, useId, useTemplateRef, watch } from "vue";
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverSide } from "../../composables/useAnchoredPopover.ts";
 import { useHoverIntent } from "../../composables/useHoverIntent.ts";
-import { waitForAnimations } from "../../utils/animation.ts";
 import { parseShortcutDisplay } from "../../utils/shortcut.ts";
 import Kbd from "../Kbd/Kbd.vue";
 
@@ -70,7 +69,7 @@ const visible = computed({
   set: (value) => (open.value = value),
 });
 
-const { contentAttrs } = useAnchoredPopover({
+const { contentAttrs, rendered } = useAnchoredPopover({
   anchor: trigger,
   content,
   open: visible,
@@ -92,9 +91,6 @@ function hide() {
 
 whenever(() => !canShow.value, hide);
 
-// The content of a closed tooltip isn't in the DOM. It stays there until the exit transition ends.
-const rendered = ref(visible.value);
-
 function release() {
   if (closeActive !== hide) return;
   closeActive = undefined;
@@ -106,19 +102,11 @@ watch(
   (isVisible) => {
     if (!isVisible) return release();
 
-    rendered.value = true;
     if (closeActive !== hide) closeActive?.();
     closeActive = hide;
   },
   { immediate: true },
 );
-
-async function onToggle(event: Event) {
-  if ((event as ToggleEvent).newState !== "closed") return;
-
-  await waitForAnimations(content.value);
-  if (!visible.value) rendered.value = false;
-}
 
 function onPointerenter(event: PointerEvent) {
   if (event.pointerType === "touch") return;
@@ -196,7 +184,6 @@ onScopeDispose(release);
     role="tooltip"
     data-slot="tooltip"
     :class="$style.tooltip"
-    @toggle="onToggle"
     @pointerenter="hoverIntent.cancel"
     @pointerleave="onPointerleave"
     @mousedown.stop.prevent

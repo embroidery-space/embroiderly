@@ -22,7 +22,6 @@
     "@standard-schema/utils": "catalog:",
     "@tanstack/vue-hotkeys": "catalog:",
     "color-convert": "catalog:",
-    "defu": "catalog:",
     "es-toolkit": "catalog:",
     "vue-component-type-helpers": "catalog:",
     "zod": "catalog:"

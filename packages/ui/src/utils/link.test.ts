@@ -49,29 +49,14 @@ describe("isExternalHref", () => {
 
 describe("getLinkRel", () => {
   it("protects external links from tab-nabbing and referrer leaks", () => {
-    expect(getLinkRel({ href: "https://example.com" })).toBe("noopener noreferrer");
+    expect(getLinkRel("https://example.com")).toBe("noopener noreferrer");
   });
 
   it.each([["/about"], ["#section"], ["about"]])("returns undefined for the internal href %s", (href) => {
-    expect(getLinkRel({ href })).toBeUndefined();
+    expect(getLinkRel(href)).toBeUndefined();
   });
 
   it("returns undefined when there is no href", () => {
-    expect(getLinkRel({})).toBeUndefined();
-    expect(getLinkRel({ href: undefined, rel: undefined })).toBeUndefined();
-  });
-
-  it("prefers an explicit rel over the computed one for external links", () => {
-    expect(getLinkRel({ href: "https://example.com", rel: "nofollow" })).toBe("nofollow");
-  });
-
-  it("uses an explicit rel for internal links and links without href", () => {
-    expect(getLinkRel({ href: "/about", rel: "prefetch" })).toBe("prefetch");
-    expect(getLinkRel({ rel: "nofollow" })).toBe("nofollow");
-  });
-
-  it("falls back to the computed rel when rel is an empty string", () => {
-    expect(getLinkRel({ href: "https://example.com", rel: "" })).toBe("noopener noreferrer");
-    expect(getLinkRel({ href: "/about", rel: "" })).toBeUndefined();
+    expect(getLinkRel()).toBeUndefined();
   });
 });

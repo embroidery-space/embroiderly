@@ -21,8 +21,6 @@ export interface ButtonProps {
   href?: string;
   /** The target attribute for anchor buttons. */
   target?: LinkTarget;
-  /** Overrides the auto-computed rel attribute for anchor buttons. */
-  rel?: string;
 
   /**
    * The type of the native `<button>`. Ignored for anchor buttons.
@@ -101,7 +99,7 @@ const trailingIcon = computed(() => {
     :disabled="!href ? isInactive : undefined"
     :href="href"
     :target="href ? target : undefined"
-    :rel="getLinkRel({ href, rel })"
+    :rel="getLinkRel(href)"
     data-slot="button"
     :class="[
       $style.button,
@@ -155,8 +153,7 @@ const trailingIcon = computed(() => {
     outline-offset: 2px;
   }
 
-  &:disabled,
-  &[aria-disabled="true"] {
+  &:disabled {
     cursor: not-allowed;
 
     opacity: 75%;
@@ -179,8 +176,7 @@ const trailingIcon = computed(() => {
       background-color: color-mix(in oklab, var(--color-primary) 75%, transparent);
     }
 
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: var(--color-primary);
     }
   }
@@ -202,8 +198,7 @@ const trailingIcon = computed(() => {
       background-color: color-mix(in oklab, var(--background-color-inverted) 90%, transparent);
     }
 
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: var(--background-color-inverted);
     }
   }
@@ -341,8 +336,7 @@ const trailingIcon = computed(() => {
   /* Outweighs the hover and active backgrounds of the ghost color variants. */
   &.variant-ghost.color-primary,
   &.variant-ghost.color-neutral {
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: transparent;
     }
   }

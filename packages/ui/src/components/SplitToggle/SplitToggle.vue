@@ -6,8 +6,8 @@ const OPEN_KEYS = { top: "ArrowUp", right: "ArrowRight", bottom: "ArrowDown", le
 </script>
 
 <script setup lang="ts" generic="T extends SplitToggleItem">
-import { unrefElement } from "@vueuse/core";
-import { computed, onScopeDispose, ref, shallowRef, toRaw, useTemplateRef, watch } from "vue";
+import { unrefElement, useTimeoutFn } from "@vueuse/core";
+import { computed, ref, shallowRef, toRaw, useTemplateRef, watch } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
@@ -94,21 +94,19 @@ function showMenu() {
   if (!props.disabled && hasMenu.value) open.value = true;
 }
 
-let timeout: ReturnType<typeof setTimeout> | undefined;
 let longPressed = false;
-
-function cancelLongPress() {
-  clearTimeout(timeout);
-}
+const { start: startLongPress, stop: cancelLongPress } = useTimeoutFn(
+  () => {
+    longPressed = true;
+    showMenu();
+  },
+  LONG_PRESS_DELAY,
+  { immediate: false },
+);
 
 function onPointerdown(event: PointerEvent) {
   longPressed = false;
-  if (event.button !== 0 || !hasMenu.value) return;
-
-  timeout = setTimeout(() => {
-    longPressed = true;
-    showMenu();
-  }, LONG_PRESS_DELAY);
+  if (event.button === 0 && hasMenu.value) startLongPress();
 }
 
 // The release of a long press and of a right click is outside the menu, so the light dismiss closes the menu before this handler.
@@ -128,8 +126,6 @@ function onKeydown(event: KeyboardEvent) {
   event.preventDefault();
   showMenu();
 }
-
-onScopeDispose(cancelLongPress);
 </script>
 
 <template>

@@ -36,32 +36,25 @@ const fontItems = computed<AssetTreeItem[]>(() => [
       label: item.fileName,
       selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("font", index, item.fileName);
-        },
+        onClick: () => removeAsset("font", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("font", {
+      onClick: () =>
+        addAssets("font", {
           id: filePicker.ids.font,
           types: filePicker.filters.font,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,
@@ -73,32 +66,25 @@ const fontItems = computed<AssetTreeItem[]>(() => [
       label: item.fileName,
       selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("image", index, item.fileName);
-        },
+        onClick: () => removeAsset("image", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("image", {
+      onClick: () =>
+        addAssets("image", {
           id: filePicker.ids.image,
           types: filePicker.filters.image,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,
@@ -110,31 +96,24 @@ const fontItems = computed<AssetTreeItem[]>(() => [
       label: item.fileName,
       selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("file", index, item.fileName);
-        },
+        onClick: () => removeAsset("file", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("file", {
+      onClick: () =>
+        addAssets("file", {
           id: filePicker.ids.other,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,

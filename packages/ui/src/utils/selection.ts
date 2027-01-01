@@ -7,13 +7,11 @@ import { isEqual } from "es-toolkit";
  */
 export type SelectionBehavior = "toggle" | "replace";
 
-export interface SelectionOptions<T> {
+export interface SelectionOptions {
   multiple?: boolean;
   behavior?: SelectionBehavior;
   /** Whether Ctrl is held. */
   toggle?: boolean;
-  /** The values of a Shift range, which replace the selection. */
-  range?: T[];
 }
 
 /** Whether the selection contains the value. */
@@ -46,7 +44,7 @@ export function getRange<T>(values: T[], anchor: T, target: T) {
 export function getNextSelection<T>(
   selection: T | T[] | undefined,
   value: T,
-  { multiple = false, behavior = "toggle", toggle = false, range }: SelectionOptions<T> = {},
+  { multiple = false, behavior = "toggle", toggle = false }: SelectionOptions = {},
 ): T | T[] | undefined {
   if (!multiple) {
     if (behavior === "toggle" && isValueSelected(selection, value)) return undefined;
@@ -55,7 +53,6 @@ export function getNextSelection<T>(
 
   const values = Array.isArray(selection) ? selection : selection === undefined ? [] : [selection];
   if (behavior === "toggle") return toggleValue(values, value);
-  if (range) return range;
   if (toggle) return toggleValue(values, value);
   return [value];
 }

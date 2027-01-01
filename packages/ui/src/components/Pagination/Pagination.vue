@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { clamp } from "es-toolkit";
 import { computed, watchEffect } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
@@ -24,7 +25,7 @@ const items = computed(() => getPageRange(page.value, pageCount.value));
 
 // The page can end up out of range when `total` or `pageSize` changes.
 watchEffect(() => {
-  const clamped = Math.min(Math.max(page.value, 1), pageCount.value);
+  const clamped = clamp(page.value, 1, pageCount.value);
   if (clamped !== page.value) page.value = clamped;
 });
 
@@ -62,18 +63,18 @@ function goTo(value: number) {
         />
       </li>
 
-      <template v-for="(item, index) in items" :key="item.type === 'page' ? item.value : `ellipsis-${index}`">
-        <li v-if="item.type === 'page'" :class="$style.item">
+      <template v-for="(item, index) in items" :key="item === 'ellipsis' ? `ellipsis-${index}` : item">
+        <li v-if="item !== 'ellipsis'" :class="$style.item">
           <Button
             square
-            :variant="item.value === page ? 'solid' : 'outline'"
-            :color="item.value === page ? 'primary' : 'neutral'"
-            :label="String(item.value)"
-            :aria-label="locale.messages.pagination.page.replace('{page}', String(item.value))"
-            :aria-current="item.value === page ? 'page' : undefined"
+            :variant="item === page ? 'solid' : 'outline'"
+            :color="item === page ? 'primary' : 'neutral'"
+            :label="String(item)"
+            :aria-label="locale.messages.pagination.page.replace('{page}', String(item))"
+            :aria-current="item === page ? 'page' : undefined"
             data-slot="pagination-page"
             :class="$style.page"
-            @click="goTo(item.value)"
+            @click="goTo(item)"
           />
         </li>
         <li v-else aria-hidden="true" :class="$style.item">

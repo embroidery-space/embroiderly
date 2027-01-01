@@ -1,5 +1,3 @@
-export type PageRangeItem = { type: "page"; value: number } | { type: "ellipsis" };
-
 /** The number of pages shown on each side of the current page. */
 const SIBLING_COUNT = 2;
 
@@ -12,38 +10,16 @@ function range(start: number, end: number): number[] {
  *
  * The first and the last pages are always present, and the gaps between them and the current page become ellipses.
  */
-export function getPageRange(currentPage: number, pageCount: number): PageRangeItem[] {
-  return getPageNumbers(currentPage, pageCount).map((item) =>
-    item === "ellipsis" ? { type: "ellipsis" } : { type: "page", value: item },
-  );
-}
+export function getPageRange(currentPage: number, pageCount: number): Array<number | "ellipsis"> {
+  // Two edge pages, two ellipses, the current page and its siblings.
+  if (pageCount <= 2 * SIBLING_COUNT + 5) return range(1, pageCount);
 
-function getPageNumbers(currentPage: number, pageCount: number): Array<number | "ellipsis"> {
-  const firstPage = 1;
-  const lastPage = pageCount;
-
-  const leftSibling = Math.max(currentPage - SIBLING_COUNT, firstPage);
-  const rightSibling = Math.min(currentPage + SIBLING_COUNT, lastPage);
-
-  // Two siblings, the current page, two edge pages and two ellipses. Capped by the page count for small totals.
-  const totalSlots = Math.min(2 * SIBLING_COUNT + 5, pageCount);
-  // One slot is taken by the ellipsis and one by the edge page on the opposite side.
-  const itemCount = totalSlots - 2;
-
-  const showLeftEllipsis =
-    leftSibling > firstPage + 2 &&
-    Math.abs(lastPage - itemCount - firstPage + 1) > 2 &&
-    Math.abs(leftSibling - firstPage) > 2;
-
-  const showRightEllipsis =
-    rightSibling < lastPage - 2 && Math.abs(lastPage - itemCount) > 2 && Math.abs(lastPage - rightSibling) > 2;
-
-  if (!showLeftEllipsis && showRightEllipsis) return [...range(firstPage, itemCount), "ellipsis", lastPage];
-  if (showLeftEllipsis && !showRightEllipsis) {
-    return [firstPage, "ellipsis", ...range(lastPage - itemCount + 1, lastPage)];
+  // An ellipsis must hide at least two pages, so the pages next to an edge are shown up to this count.
+  const edgeCount = 2 * SIBLING_COUNT + 3;
+  if (currentPage <= SIBLING_COUNT + 3) return [...range(1, edgeCount), "ellipsis", pageCount];
+  if (currentPage >= pageCount - SIBLING_COUNT - 2) {
+    return [1, "ellipsis", ...range(pageCount - edgeCount + 1, pageCount)];
   }
-  if (showLeftEllipsis && showRightEllipsis) {
-    return [firstPage, "ellipsis", ...range(leftSibling, rightSibling), "ellipsis", lastPage];
-  }
-  return range(firstPage, lastPage);
+
+  return [1, "ellipsis", ...range(currentPage - SIBLING_COUNT, currentPage + SIBLING_COUNT), "ellipsis", pageCount];
 }

@@ -6,6 +6,7 @@ const HOLD_INTERVAL = 60;
 </script>
 
 <script setup lang="ts">
+import { clamp } from "es-toolkit";
 import { computed, useTemplateRef } from "vue";
 
 import { useFormField } from "../../composables/useFormField.ts";
@@ -126,7 +127,7 @@ const rangeStyle = computed(() => {
     return undefined;
   }
 
-  const ratio = Math.min(Math.max((value - min) / (max - min), 0), 1);
+  const ratio = clamp((value - min) / (max - min), 0, 1);
   return { "--value-percent": `${ratio * 100}%` };
 });
 

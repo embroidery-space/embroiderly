@@ -21,5 +21,5 @@ export const useRemToPx = createSharedComposable(() => {
     return rem * rootFontSize.value;
   }
 
-  return { rootFontSize, remToPx };
+  return { remToPx };
 });

@@ -67,7 +67,8 @@ export function useFormField(props?: UseFormFieldProps, options?: UseFormFieldOp
   const id = computed(() => (field ? inputId?.value : fallbackId));
   const disabled = computed(() => props?.disabled || undefined);
 
-  function describedByParts(): string[] {
+  const ariaAttrs = computed(() => {
+    const attrs: Record<string, string | true> = {};
     const parts: string[] = [];
 
     if (field?.value) {
@@ -75,34 +76,13 @@ export function useFormField(props?: UseFormFieldProps, options?: UseFormFieldOp
 
       if (hint) parts.push(`${ariaId}-hint`);
       if (description) parts.push(`${ariaId}-description`);
-      if (error) parts.push(`${ariaId}-error`);
-      else if (help) parts.push(`${ariaId}-help`);
+      if (error) {
+        attrs["aria-invalid"] = true;
+        parts.push(`${ariaId}-error`);
+      } else if (help) parts.push(`${ariaId}-help`);
     }
 
     if (props?.description) parts.push(descriptionId);
-
-    return parts;
-  }
-
-  const ariaAttrs = computed(() => {
-    const attrs: Record<string, string | true> = {};
-    if (field?.value.error) attrs["aria-invalid"] = true;
-
-    const parts = describedByParts();
-    if (parts.length > 0) attrs["aria-describedby"] = parts.join(" ");
-
-    return attrs;
-  });
-
-  /** ARIA attributes for composite controls that have several focusable elements. */
-  const groupAttrs = computed(() => {
-    if (!field?.value) return {};
-
-    const attrs: Record<string, string | true> = { role: "group" };
-    if (field.value.labelId) attrs["aria-labelledby"] = field.value.labelId;
-    if (field.value.error) attrs["aria-invalid"] = true;
-
-    const parts = describedByParts();
     if (parts.length > 0) attrs["aria-describedby"] = parts.join(" ");
 
     return attrs;
@@ -121,7 +101,6 @@ export function useFormField(props?: UseFormFieldProps, options?: UseFormFieldOp
     descriptionId,
     disabled,
     ariaAttrs,
-    groupAttrs,
     validateField,
   };
 }

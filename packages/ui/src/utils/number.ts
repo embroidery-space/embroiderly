@@ -62,7 +62,7 @@ function getDecimals(value: number): number {
   const [mantissa = "", exponent] = String(value).split("e");
   const fraction = mantissa.split(".")[1]?.length ?? 0;
 
-  return Math.min(Math.max(fraction - Number(exponent ?? 0), 0), 20);
+  return clamp(fraction - Number(exponent ?? 0), 0, 20);
 }
 
 /**

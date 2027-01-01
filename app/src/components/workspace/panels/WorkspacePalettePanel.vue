@@ -22,6 +22,19 @@ const toast = useToast();
 const disabled = computed(() => patternStore.pattern.isNil);
 const paletteIsEmpty = computed(() => patternStore.pattern.palette.length === 0);
 
+// The palette is mutated in place, so the children need a new array to notice a change.
+const paletteItems = computed(() => [...patternStore.pattern.palette.items]);
+const visualPaletteItems = computed(() => patternStore.pattern.palette.itemsInVisualOrder);
+const usedSymbols = computed(() =>
+  paletteItems.value
+    .filter((pi) => pi.symbol !== undefined)
+    .map((pi) => ({ codePoint: pi.symbol!.code, fontFamily: pi.symbol!.font })),
+);
+
+function getPaletteItemIndex(palitem: PaletteItem) {
+  return paletteItems.value.indexOf(palitem);
+}
+
 const sectionVisibility = reactive({
   paletteDisplaySettings: false,
   paletteCatalog: false,
@@ -345,8 +358,8 @@ async function updatePaletteDisplaySettings() {
     >
       <PaletteList
         v-model="editorStateStore.selectedPaletteItemIndex"
-        :options="patternStore.pattern.palette.itemsInVisualOrder"
-        :option-value="(pi) => patternStore.pattern.palette.items.indexOf(pi)"
+        :options="visualPaletteItems"
+        :option-value="getPaletteItemIndex"
         :display-settings="effectiveDisplaySettings"
         :disabled="disabled"
         :draggable="editorStateStore.paletteMode === PaletteMode.Editing"
@@ -432,7 +445,7 @@ async function updatePaletteDisplaySettings() {
     <PaletteCatalog
       v-if="patternStore.pattern.palette && sectionVisibility.paletteCatalog"
       data-tour="add-color"
-      :palette="patternStore.pattern.palette.items"
+      :palette="paletteItems"
       :class="$style.section"
       @close="sectionVisibility.paletteCatalog = false"
       @add-palette-item="handleAddPaletteItem"
@@ -441,14 +454,7 @@ async function updatePaletteDisplaySettings() {
 
     <StitchSymbols
       v-if="patternStore.pattern.palette && sectionVisibility.stitchSymbols"
-      :symbols="
-        patternStore.pattern.palette.items
-          .filter((pi) => pi.symbol !== undefined)
-          .map((pi) => ({
-            codePoint: pi.symbol!.code,
-            fontFamily: pi.symbol!.font,
-          }))
-      "
+      :symbols="usedSymbols"
       :class="$style.section"
       @close="sectionVisibility.stitchSymbols = false"
       @set-symbol="handleSetSymbol"
