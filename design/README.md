@@ -72,14 +72,14 @@ To see the components in action, including hover, focus and other interactive st
     </tr>
     <tr>
       <td>Kbd</td>
-      <td align="center">✅</td>
-      <td></td>
+      <td align="center">❌</td>
+      <td>Never used on its own</td>
       <td></td>
     </tr>
     <tr>
       <td>Progress</td>
-      <td align="center">✅</td>
-      <td></td>
+      <td align="center">❌</td>
+      <td>Only appears dynamically</td>
       <td></td>
     </tr>
     <tr>
