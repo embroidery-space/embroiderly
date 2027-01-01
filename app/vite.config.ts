@@ -82,7 +82,6 @@ export default defineConfig({
   test: {
     bail: isCI ? 1 : 0,
     reporters: isCI ? ["verbose", "github-actions"] : ["verbose"],
-
     projects: [
       {
         test: {
@@ -109,14 +108,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: webdriverio(),
-            instances: [
-              (() => {
-                if (process.platform === "win32") return { browser: "edge" };
-                if (process.platform === "linux") return { browser: "firefox" };
-                if (process.platform === "darwin") return { browser: "safari" };
-                throw new Error("Unsupported platform for browser testing");
-              })(),
-            ],
+            instances: [{ browser: "firefox" }, { browser: "edge" }],
             locators: { exact: false },
             commands,
           },
