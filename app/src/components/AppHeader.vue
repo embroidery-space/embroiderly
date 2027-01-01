@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import {
-  Button,
-  ButtonIcon,
-  DropdownMenu,
-  Icon,
-  Menubar,
-  Separator,
-  Tabs,
-  useConfirm,
-  useShortcuts,
-} from "@embroiderly/ui";
+import { ButtonIcon, DropdownMenu, Icon, Menubar, Separator, Tabs, useConfirm, useShortcuts } from "@embroiderly/ui";
 import type { DropdownMenuItem, MenubarMenu } from "@embroiderly/ui";
 import { resolveResource } from "@tauri-apps/api/path";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { openPath } from "@tauri-apps/plugin-opener";
 
-import { useMediaQuery } from "@vueuse/core";
-import { computed, ref } from "vue";
+import { useFullscreen, useMediaQuery } from "@vueuse/core";
+import { computed } from "vue";
 
 import { useEditor, useEditorModals, useFilePicker, useI18n } from "~/composables/";
 import { useTour } from "~/composables/core/";
@@ -301,15 +291,7 @@ const manageOptions = computed<DropdownMenuItem[][]>(() => [
 // Matches Tailwind's `lg` breakpoint (1024px).
 const isLargeScreen = useMediaQuery("(min-width: 64rem)");
 
-const isFullscreen = ref(!!document.fullscreenElement);
-document.addEventListener("fullscreenchange", () => {
-  isFullscreen.value = !!document.fullscreenElement;
-});
-
-function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
-}
+const { isFullscreen, toggle: toggleFullscreen } = useFullscreen(document.documentElement);
 
 async function showSystemInfo() {
   // @ts-expect-error Ignore the lack of index signature of the system info object.
@@ -362,23 +344,23 @@ useShortcuts({
         :model-value="patternStore.pattern.id"
         :items="patternFileStore.openedPatterns.map(({ id, title, dirty }) => ({ label: title, value: id, dirty }))"
         :content="false"
-        color="neutral"
         activation-mode="manual"
         :class="$style.tabs"
         @update:model-value="patternFileStore.switchPattern($event as string)"
       >
         <template #leading="{ item }">
-          <Icon name="dot" aria-hidden="true" :class="[$style.dirty, { [$style.invisible]: !item.dirty }]" />
+          <Icon v-if="item.dirty" name="dot" aria-hidden="true" :class="$style.dirty" />
         </template>
 
         <template #trailing="{ item }">
-          <Button
-            icon="close"
-            size="sm"
-            variant="ghost"
+          <span
+            aria-hidden="true"
+            data-testid="close-pattern"
             :class="[$style.close, patternStore.pattern.id === item.value ? $style.active : $style.inactive]"
             @click.stop="patternFileStore.closePattern(item.value as string)"
-          />
+          >
+            <Icon name="close" />
+          </span>
         </template>
       </Tabs>
 
@@ -405,7 +387,7 @@ useShortcuts({
           <Separator orientation="vertical" />
         </template>
 
-        <DropdownMenu :items="manageOptions" :modal="false">
+        <DropdownMenu :items="manageOptions">
           <ButtonIcon
             :loading="settingsStore.loadingUpdate"
             icon="settings"
@@ -420,7 +402,7 @@ useShortcuts({
           variant="ghost"
           color="neutral"
           shortcut="F11"
-          :icon="isFullscreen ? 'dullscreen-exit' : 'fullscreen'"
+          :icon="isFullscreen ? 'fullscreen-exit' : 'fullscreen'"
           :tooltip="isFullscreen ? $t('app-fullscreen-exit') : $t('app-fullscreen-enter')"
           @click="toggleFullscreen"
         />
@@ -455,38 +437,29 @@ useShortcuts({
 
   padding-top: calc(var(--spacing) * 1);
 
-  > [data-slot="wrapper"] {
-    overflow: hidden;
+  > [data-slot="tabs-list"] {
+    flex-grow: 1;
 
-    height: 100%;
-    border-top-left-radius: var(--radius-lg);
-    border-top-right-radius: var(--radius-lg);
-  }
-
-  [data-slot="list"] {
     padding: 0;
-    border-radius: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
     background-color: transparent;
   }
 
-  [data-slot="list"] > [data-slot="indicator"] {
-    inset: 0;
-
-    height: 100%;
+  [data-slot="tabs-list"] > [data-slot="tabs-indicator"] {
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
 
     box-shadow: none;
   }
 
-  [data-slot="list"] > [data-slot="trigger"] {
+  [data-slot="tabs-list"] > [data-slot="tabs-tab"] {
     min-width: calc(var(--spacing) * 20);
     height: 100%;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
 
-    &:hover[data-state="inactive"] {
+    &:hover[aria-selected="false"] {
       background-color: var(--background-color-accented);
     }
   }
@@ -497,14 +470,21 @@ useShortcuts({
 
   width: calc(var(--spacing) * 3);
   height: calc(var(--spacing) * 3);
-
-  &.invisible {
-    visibility: hidden;
-  }
 }
 
-.tabs button.close[data-slot="base"] {
-  padding: 0;
+.close {
+  display: inline-flex;
+
+  border-radius: var(--radius-md);
+
+  > svg {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  }
 
   &.active {
     color: var(--text-color-inverted);

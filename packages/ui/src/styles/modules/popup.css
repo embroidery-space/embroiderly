@@ -1,0 +1,38 @@
+/* The surface and the enter/exit transition of an element with the `popover` attribute. */
+.popup {
+  scale: 0.95;
+
+  border-radius: var(--radius-md);
+
+  color: var(--text-color-default);
+
+  opacity: 0%;
+  background-color: var(--background-color-default);
+  box-shadow:
+    0 0 0 1px var(--border-color-default),
+    var(--shadow-lg);
+
+  transition-timing-function: var(--ease-in);
+  transition-duration: 100ms;
+  transition-property: opacity, scale, display, overlay;
+  transition-behavior: allow-discrete;
+
+  &:popover-open {
+    /* A scale other than `none` would make the popup the containing block of its fixed descendants, and its overflow would clip them. */
+    scale: none;
+
+    opacity: 100%;
+
+    transition-timing-function: var(--ease-out);
+
+    @starting-style {
+      scale: 0.95;
+
+      opacity: 0%;
+    }
+  }
+
+  &:focus {
+    outline-style: none;
+  }
+}

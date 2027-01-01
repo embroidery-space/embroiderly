@@ -6,7 +6,6 @@ import Button from "../Button.vue";
   <div id="button-links">
     <Button label="Internal Link" href="/about" />
     <Button label="External Link" href="https://example.com" target="_blank" />
-    <Button label="Disabled Link" href="https://example.com" disabled />
   </div>
 </template>
 

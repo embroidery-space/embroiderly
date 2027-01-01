@@ -1,89 +1,172 @@
 <script setup lang="ts">
-import { useForwardPropsEmits } from "reka-ui";
-import type { EditableRootEmits, EditableRootProps } from "reka-ui";
-import { Editable } from "reka-ui/namespaced";
+import { nextTick, ref, useTemplateRef, watch } from "vue";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface EditableProps extends EditableRootProps {}
+import { useLocale } from "../../composables/useLocale.ts";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface EditableEmits extends EditableRootEmits {}
+export interface EditableProps {
+  /** The text shown while the value is empty. */
+  placeholder?: string;
 
+  /** Whether the editable is disabled. */
+  disabled?: boolean;
+}
+
+export interface EditableEmits {
+  /** Emitted when the edit is submitted with a changed value. */
+  submit: [value: string];
+}
+
+const modelValue = defineModel<string>();
 const props = defineProps<EditableProps>();
 const emit = defineEmits<EditableEmits>();
 
-const rootProps = useForwardPropsEmits(props, emit);
+const locale = useLocale();
+
+const preview = useTemplateRef("preview");
+const input = useTemplateRef("input");
+
+const editing = ref(false);
+
+/**
+ * The text of the input.
+ * The preview shows it too, so a submitted value appears right away, before the parent passes it back.
+ */
+const draft = ref(modelValue.value ?? "");
+watch(modelValue, (value) => {
+  if (!editing.value) draft.value = value ?? "";
+});
+
+async function startEditing() {
+  if (editing.value || props.disabled) return;
+
+  editing.value = true;
+  await nextTick();
+
+  input.value?.focus();
+  input.value?.select();
+}
+
+async function stopEditing(restoreFocus: boolean) {
+  editing.value = false;
+  if (!restoreFocus) return;
+
+  await nextTick();
+
+  preview.value?.focus();
+}
+
+function submit(restoreFocus: boolean) {
+  const value = draft.value;
+  const changed = value !== (modelValue.value ?? "");
+
+  void stopEditing(restoreFocus);
+
+  if (!changed) return;
+
+  modelValue.value = value;
+  emit("submit", value);
+}
+
+function cancel(restoreFocus: boolean) {
+  draft.value = modelValue.value ?? "";
+  void stopEditing(restoreFocus);
+}
+
+function onInputKeydown(event: KeyboardEvent) {
+  if (event.isComposing) return;
+  if (event.key === "Enter") {
+    event.preventDefault();
+    submit(true);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    cancel(true);
+  }
+}
+
+function onInputBlur() {
+  if (editing.value) submit(false);
+}
 </script>
 
 <template>
-  <Editable.Root
-    v-slot="{ isEditing, edit }"
-    v-bind="rootProps"
-    data-slot="root"
-    :class="[$style.root, { [$style.disabled]: disabled }]"
-  >
-    <Editable.Area
-      data-slot="area"
-      :class="$style.area"
-      @keydown.f2="if (props.activationMode === 'dblclick' && !isEditing) edit();"
+  <span data-slot="editable" :class="$style.editable">
+    <span
+      v-show="!editing"
+      ref="preview"
+      :tabindex="disabled ? undefined : 0"
+      data-slot="editable-preview"
+      :class="$style.editablePreview"
+      @dblclick="startEditing"
+      @keydown.f2.prevent="startEditing"
     >
-      <Editable.Preview data-slot="preview" :class="$style.preview" />
-      <!-- Stop keydown event propagation so parent components (e.g. Tree) don't intercept cursor movement and typing. -->
-      <Editable.Input data-slot="input" :class="$style.input" @keydown.stop />
-    </Editable.Area>
-  </Editable.Root>
+      {{ draft || placeholder }}
+    </span>
+
+    <!-- Stop keydown event propagation so parent components (e.g. Tree) don't intercept cursor movement and typing. -->
+    <input
+      v-show="editing"
+      ref="input"
+      v-model="draft"
+      type="text"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      :aria-label="locale.messages.editable.input"
+      data-slot="editable-input"
+      :class="$style.editableInput"
+      @keydown.stop="onInputKeydown"
+      @blur="onInputBlur"
+    />
+  </span>
 </template>
 
 <style module>
-.root {
-  display: inline-flex;
-}
-
-.area {
-  position: relative;
-
+.editable {
   display: inline-flex;
   align-items: center;
 
-  width: fit-content;
   min-width: 0;
 
   color: var(--text-color-default);
 
-  &:not([data-placeholder-shown]) {
-    width: 100%;
-  }
-
-  &[data-empty] {
-    color: var(--text-color-dimmed);
-  }
-
-  .disabled > & {
+  &:has(input:disabled) {
     cursor: not-allowed;
 
     opacity: 50%;
   }
 }
 
-.preview {
+.editable-preview {
   cursor: text;
 
   overflow: hidden;
   display: block;
+  flex: 1;
 
   min-width: 0;
+  border-radius: var(--radius-sm);
 
   color: inherit;
   text-overflow: ellipsis;
   white-space: nowrap;
 
   outline-style: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+
+  .editable:has(input:placeholder-shown) & {
+    color: var(--text-color-dimmed);
+  }
 }
 
-.input {
+.editable-input {
   display: block;
+  flex: 1;
 
   width: 100%;
+  min-width: 0;
   max-width: 100%;
 
   color: inherit;

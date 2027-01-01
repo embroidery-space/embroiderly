@@ -4,8 +4,9 @@ import Editable from "../Editable.vue";
 
 <template>
   <div id="editable-states">
-    <Editable default-value="Default" />
-    <Editable default-value="Disabled" disabled />
+    <Editable model-value="Default" />
+    <Editable model-value="" placeholder="Placeholder" />
+    <Editable model-value="Disabled" disabled />
   </div>
 </template>
 

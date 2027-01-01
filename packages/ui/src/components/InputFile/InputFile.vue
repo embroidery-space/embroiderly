@@ -1,5 +1,5 @@
-<script setup lang="ts" generic="M extends boolean = false">
-import { computed, ref } from "vue";
+<script setup lang="ts">
+import { computed, useId, useTemplateRef } from "vue";
 
 import { useFormField } from "../../composables/useFormField.ts";
 import { useLocale } from "../../composables/useLocale.ts";
@@ -7,88 +7,61 @@ import Button from "../Button/Button.vue";
 import FormFieldGroup from "../FormFieldGroup/FormFieldGroup.vue";
 import Input from "../Input/Input.vue";
 
-export interface InputFileProps<M extends boolean = false> {
+export interface InputFileProps {
   /**
-   * A custom label for the file input.
-   * @default The select file name.
+   * The file name to show, e.g. of a file that was saved earlier.
+   * @default The name of the selected file.
    */
-  label?: string;
+  fileName?: string;
 
-  /** Specifies the allowed file types for the input. */
+  /** The allowed file types, as a comma-separated list of extensions or MIME types. */
   accept?: string;
-
-  /** Allow multiple files selection. */
-  multiple?: M;
 
   /** Whether the file input is disabled. */
   disabled?: boolean;
 }
 
-const modelValue = defineModel<M extends true ? File[] : File>();
+const modelValue = defineModel<File>();
 const props = defineProps<InputFileProps>();
 
 const locale = useLocale();
 
 // The inner `Input` doesn't talk to the form: this component does it instead.
-const { id, disabled, ariaAttrs, validateField } = useFormField(props);
+const { id, labelId, disabled, ariaAttrs, validateField } = useFormField(props);
 
-const input = ref<HTMLInputElement | null>(null);
+const buttonId = useId();
+const buttonLabelledBy = computed(() => (labelId.value ? `${labelId.value} ${buttonId}` : undefined));
 
-function openPicker() {
-  input.value?.click();
-}
+const nativeInput = useTemplateRef("native-input");
 
 function onChange(event: Event) {
   const input = event.target as HTMLInputElement;
-  const files = input.files;
+  const file = input.files?.[0];
+  if (!file) return;
 
-  if (!files || files.length === 0) {
-    modelValue.value = undefined;
-  } else if (props.multiple) {
-    modelValue.value = Array.from(files) as any;
-  } else {
-    modelValue.value = files[0] as any;
-  }
+  modelValue.value = file;
+
+  // Browsers don't fire `change` when the same file is selected again, unless the value is reset.
+  input.value = "";
 
   validateField("change");
 }
-
-const displayValue = computed(() => {
-  if (!modelValue.value) return undefined;
-  if (Array.isArray(modelValue.value)) return modelValue.value.map((f) => f.name).join(", ");
-  if (modelValue.value instanceof File) return modelValue.value.name;
-  return undefined;
-});
 </script>
 
 <template>
-  <FormFieldGroup :class="$style.root">
-    <Button :label="locale.messages.filePicker.chooseFile" :disabled="disabled" @click="openPicker" />
+  <FormFieldGroup data-slot="input-file">
+    <Button
+      :id="buttonId"
+      :label="locale.messages.filePicker.chooseFile"
+      :disabled="disabled"
+      :aria-labelledby="buttonLabelledBy"
+      :aria-describedby="ariaAttrs['aria-describedby']"
+      @click="nativeInput?.click()"
+    />
 
     <!-- Keep this hidden input between other elements, so that they receive correct border radius. -->
-    <input
-      ref="input"
-      type="file"
-      :accept="accept"
-      :multiple="multiple"
-      :disabled="disabled"
-      hidden
-      @change="onChange"
-    />
+    <input ref="native-input" type="file" :accept="accept" :disabled="disabled" hidden @change="onChange" />
 
-    <Input
-      :id="id"
-      v-bind="ariaAttrs"
-      readonly
-      :model-value="label ?? displayValue"
-      :disabled="disabled"
-      @blur="validateField('blur')"
-    />
+    <Input :id="id" v-bind="ariaAttrs" readonly :model-value="fileName ?? modelValue?.name" :disabled="disabled" />
   </FormFieldGroup>
 </template>
-
-<style module>
-.root > [data-slot="root"] {
-  width: 100%;
-}
-</style>

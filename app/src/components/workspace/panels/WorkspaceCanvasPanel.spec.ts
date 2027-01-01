@@ -16,15 +16,9 @@ const WorkspaceCanvasPanelWrapper = defineComponent({
   inheritAttrs: false,
   template: `
     <App>
-      <Splitter direction="horizontal" style="width: 100%; height: 100%">
-        <SplitterPanel :default-size="70" />
-        <WorkspaceCanvasPanel
-          v-bind="$attrs"
-          collapsible
-          :collapsed-size="10"
-          :min-size="20"
-          :default-size="30"
-        />
+      <Splitter style="width: 100%; height: 100%">
+        <SplitterPanel fill />
+        <WorkspaceCanvasPanel v-bind="$attrs" />
       </Splitter>
     </App>
   `,
@@ -115,7 +109,7 @@ describe("WorkspaceCanvasPanel", () => {
     const button = screen.getByRole("button", { name: "Layers", includeHidden: true });
 
     useEditorStateStore().canvasPanelCollapsed = false;
-    await expect.element(tree).toHaveAttribute("data-disabled");
+    await expect.element(tree).toHaveAttribute("aria-disabled", "true");
     await expect.element(button).not.toBeInTheDocument();
 
     useEditorStateStore().canvasPanelCollapsed = true;
@@ -305,8 +299,10 @@ describe("WorkspaceCanvasPanel", () => {
 
         const layer = screen.getByRole("treeitem", { name: "My Layer" });
         await userEvent.dblClick(layer.getByText("My Layer"));
-        await userEvent.fill(layer.getByRole("textbox"), "New Name");
-        await userEvent.keyboard("{Enter}");
+        await expect.element(layer.getByRole("textbox")).toBeVisible();
+
+        // Type over the selected text: `userEvent.fill` blurs the input after clearing it, and the blur submits the edit, so the editor closes before the text is typed.
+        await userEvent.keyboard("New Name{Enter}");
 
         expect(usePatternStore().renameLayer).toHaveBeenCalledTimes(1);
         expect(usePatternStore().renameLayer).toHaveBeenCalledWith(0, "New Name");
@@ -317,7 +313,7 @@ describe("WorkspaceCanvasPanel", () => {
 
         // Click the treeitem first to dismiss any lingering tooltip from the Layers popover trigger button, then click the visibility button.
         await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }));
-        await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").nth(1));
+        await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").first());
 
         expect(usePatternStore().updateLayerVisibility).toHaveBeenCalledTimes(1);
         expect(usePatternStore().updateLayerVisibility).toHaveBeenCalledWith(

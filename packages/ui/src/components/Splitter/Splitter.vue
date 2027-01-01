@@ -1,66 +1,61 @@
 <script setup lang="ts">
-import { reactivePick } from "@vueuse/core";
-import { useForwardPropsEmits } from "reka-ui";
-import type { SplitterGroupEmits, SplitterGroupProps } from "reka-ui";
-import { Splitter } from "reka-ui/namespaced";
-import { computed, Fragment, vShow } from "vue";
+import { Comment, computed, Fragment, onMounted, provide, shallowReactive, vShow } from "vue";
 import type { VNode } from "vue";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface SplitterProps extends SplitterGroupProps {}
+import { splitterPanelsKey } from "../../composables/useSplitter.ts";
+import type { SplitterPanelContext } from "../../composables/useSplitter.ts";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface SplitterEmits extends SplitterGroupEmits {}
+import SplitterHandle from "./SplitterHandle.vue";
 
 export interface SplitterSlots {
   default(): any;
 }
 
-const props = defineProps<SplitterProps>();
-const emit = defineEmits<SplitterEmits>();
 const slots = defineSlots<SplitterSlots>();
 
-const forwarded = useForwardPropsEmits(
-  reactivePick(props, "id", "direction", "autoSaveId", "keyboardResizeBy", "storage"),
-  emit,
-);
+const children = computed(() => flattenChildren(slots.default?.() ?? []));
 
-const panels = computed(() => flattenChildren(slots.default?.() ?? []));
+const panels = shallowReactive(new Map<Element, SplitterPanelContext>());
+provide(splitterPanelsKey, panels);
 
-function flattenChildren(children: VNode[]): VNode[] {
-  return children.flatMap((child) => {
-    if (child.type === Fragment && Array.isArray(child.children)) {
-      return flattenChildren(child.children as VNode[]);
-    }
-    return [child];
+function flattenChildren(vnodes: VNode[]): VNode[] {
+  return vnodes.flatMap((vnode) => {
+    if (vnode.type === Comment) return [];
+    if (vnode.type === Fragment && Array.isArray(vnode.children)) return flattenChildren(vnode.children as VNode[]);
+    return [vnode];
   });
 }
 
 function isVNodeVisible(vnode: VNode) {
-  if (vnode.dirs) {
-    const vShowDir = vnode.dirs.find((d) => d.dir === vShow);
-    if (vShowDir && !vShowDir.value) return false;
-  }
-
-  return true;
+  const show = vnode.dirs?.find(({ dir }) => dir === vShow);
+  return !show || Boolean(show.value);
 }
+
+onMounted(() => {
+  if (import.meta.env.DEV && ![...panels.values()].some((panel) => panel.fill.value)) {
+    // oxlint-disable-next-line no-console
+    console.warn("[Splitter] No panel has the `fill` prop, so nothing takes the free space.");
+  }
+});
 </script>
 
 <template>
-  <Splitter.Group v-bind="forwarded" data-slot="base">
-    <template v-for="(panel, index) in panels" :key="index">
-      <component :is="panel" data-slot="panel" />
-      <Splitter.ResizeHandle
-        v-if="index < panels.length - 1 && isVNodeVisible(panel) && isVNodeVisible(panels[index + 1]!)"
-        data-slot="handle"
-        :class="$style.handle"
+  <div data-slot="splitter" :class="$style.splitter">
+    <template v-for="(child, index) in children" :key="index">
+      <component :is="child" />
+      <SplitterHandle
+        v-if="index < children.length - 1 && isVNodeVisible(child) && isVNodeVisible(children[index + 1]!)"
       />
     </template>
-  </Splitter.Group>
+  </div>
 </template>
 
 <style module>
-.handle {
-  border: 2px solid var(--border-color-default);
+.splitter {
+  overflow: hidden;
+  display: flex;
+
+  width: 100%;
+  height: 100%;
 }
 </style>

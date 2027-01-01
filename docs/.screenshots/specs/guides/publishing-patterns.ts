@@ -15,7 +15,7 @@ for (const language of LANGUAGES) {
       await openDemoPattern();
       await openPdfExport();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "pdf-export")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "pdf-export")}"]]`).saveScreenshot(
         path.join(guideDest(language, "publishing-patterns"), "pdf-export-modal.png"),
       );
     });

@@ -307,11 +307,7 @@ function listenOnce(selector: string, event: string, handler: () => void): () =>
   const el = document.querySelector(selector);
   if (!el) return () => {};
 
-  const listener = () => {
-    el.removeEventListener(event, listener);
-    handler();
-  };
-  el.addEventListener(event, listener);
+  el.addEventListener(event, handler, { once: true });
 
-  return () => el.removeEventListener(event, listener);
+  return () => el.removeEventListener(event, handler);
 }

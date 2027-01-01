@@ -31,6 +31,11 @@ function normalizeHex(hex: string): string {
   return normalized;
 }
 
+/** Returns the color as six uppercase digits without the hash, or `undefined` if the string isn't a HEX color. */
+export function parseHex(hex: string): string | undefined {
+  return isValidHex(hex) ? normalizeHex(hex) : undefined;
+}
+
 /** Converts a HEX color string to HSV. */
 export function hexToHsv(hex: string): HSV {
   const [h, s, v] = convert.hex.hsv(normalizeHex(hex));

@@ -71,7 +71,7 @@ onMounted(async () => {
 onErrorCaptured((err, _component, info) => {
   // Log the error, notify the user, and let it be propagated further so that Sentry can handle it.
   LoggerService.error(`Error (${info}): ${err instanceof Error ? err.message : err}`);
-  toast.add({ type: "background", color: "error", title: fluent.$t("error") });
+  toast.add({ title: fluent.$t("error"), color: "error", type: "background" });
 });
 </script>
 

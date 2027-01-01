@@ -30,7 +30,10 @@ export default defineConfigWithVueTs(
       "vue/block-order": ["error", { order: ["script", "template", "style"] }],
       "vue/define-macros-order": [
         "error",
-        { order: ["defineOptions", "defineModel", "defineProps", "defineEmits", "defineSlots"] },
+        {
+          order: ["defineOptions", "defineModel", "defineProps", "defineEmits", "defineSlots"],
+          defineExposeLast: true,
+        },
       ],
       "vue/define-props-declaration": ["error", "type-based"],
       "vue/define-emits-declaration": ["error", "type-literal"],

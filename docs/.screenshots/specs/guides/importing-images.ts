@@ -14,7 +14,7 @@ for (const language of LANGUAGES) {
     it("Image Import", async () => {
       await openImageImport();
 
-      await $(`//div[@role="dialog"][.//h2[text()="${$t(language, "image-import")}"]]`).saveScreenshot(
+      await $(`//dialog[.//h2[text()="${$t(language, "image-import")}"]]`).saveScreenshot(
         path.join(guideDest(language, "importing-images"), "image-import-modal.png"),
       );
     });

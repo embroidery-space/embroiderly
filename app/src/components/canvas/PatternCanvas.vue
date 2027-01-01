@@ -166,20 +166,6 @@ useEventListener<CustomEvent<TransformEventDetail>>(patternApplication, ToolEven
   emit("transform", e.detail);
 });
 
-defineExpose({
-  setCanvasZoom: patternApplication.setZoom.bind(patternApplication),
-
-  setDisplaySettings: (value: DisplaySettings) => patternApplication.view?.setDisplaySettings(value),
-
-  getReferenceImageSettings: () => patternApplication.view?.referenceImageSettings,
-  blurReferenceImage: () => patternApplication.view?.blurReferenceImage(),
-  focusReferenceImage: () => patternApplication.view?.focusReferenceImage(),
-
-  drawLineHint: (stitch: LineStitch) => patternApplication.view?.drawLineHint(stitch),
-  drawNodeHint: (stitch: NodeStitch) => patternApplication.view?.drawNodeHint(stitch),
-  clearHint: () => patternApplication.view?.clearHint(),
-});
-
 onMounted(async () => {
   await patternApplication.init(canvas.value!, {
     render: props.renderOptions,
@@ -192,6 +178,20 @@ onMounted(async () => {
 onUnmounted(() => {
   patternAbortController?.abort();
   patternApplication.destroy();
+});
+
+defineExpose({
+  setCanvasZoom: patternApplication.setZoom.bind(patternApplication),
+
+  setDisplaySettings: (value: DisplaySettings) => patternApplication.view?.setDisplaySettings(value),
+
+  getReferenceImageSettings: () => patternApplication.view?.referenceImageSettings,
+  blurReferenceImage: () => patternApplication.view?.blurReferenceImage(),
+  focusReferenceImage: () => patternApplication.view?.focusReferenceImage(),
+
+  drawLineHint: (stitch: LineStitch) => patternApplication.view?.drawLineHint(stitch),
+  drawNodeHint: (stitch: NodeStitch) => patternApplication.view?.drawNodeHint(stitch),
+  clearHint: () => patternApplication.view?.clearHint(),
 });
 </script>
 

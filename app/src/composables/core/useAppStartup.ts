@@ -26,12 +26,12 @@ export function useAppStartup() {
       } catch (error) {
         LoggerService.error(`Failed to open pattern from path (${filePath}): ${error}`);
         toast.add({
-          type: "foreground",
-          color: "error",
           title: fluent.$t("error"),
           description: fluent.$t("startup-file-association-failure", {
             filePath: filePath.replaceAll("\\", "/").split("/").pop() ?? filePath,
           }),
+          color: "error",
+          type: "foreground",
         });
       }
     }
@@ -52,12 +52,12 @@ export function useAppStartup() {
           } catch (error) {
             LoggerService.error(`Failed to open pattern from template: ${error}`);
             toast.add({
-              type: "foreground",
-              color: "error",
               title: fluent.$t("error"),
               description: fluent.$t("startup-template-failure", {
                 filePath: settingsStore.startup.patternTemplate,
               }),
+              color: "error",
+              type: "foreground",
             });
           }
         }

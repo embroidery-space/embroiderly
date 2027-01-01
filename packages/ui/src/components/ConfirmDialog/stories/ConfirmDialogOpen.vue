@@ -1,21 +1,19 @@
 <script setup lang="ts">
-import Button from "../../Button/Button.vue";
-import ConfirmDialog from "../ConfirmDialog.vue";
+import ConfirmDialogDemo from "./ConfirmDialogDemo.vue";
 
 defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
   <div id="confirm-dialog-open">
-    <ConfirmDialog v-bind="$attrs">
-      <Button label="Open Confirm Dialog" />
-    </ConfirmDialog>
+    <ConfirmDialogDemo v-bind="$attrs" />
   </div>
 </template>
 
 <style>
 #confirm-dialog-open {
-  width: 100vw;
-  height: 100vh;
+  /* The snapshot area adds a padding of `1rem`, and a larger size would show the page's scrollbars. */
+  width: calc(100vw - 2rem);
+  height: calc(100vh - 2rem);
 }
 </style>

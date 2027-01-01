@@ -14,11 +14,6 @@ const variants: NonNullable<ButtonProps["variant"]>[] = ["solid", "outline", "so
       </template>
     </template>
 
-    <Button leading-icon="rocket">Leading Icon</Button>
-    <Button trailing-icon="rocket">Trailing Icon</Button>
-    <Button leading-icon="rocket" trailing-icon="rocket">Button</Button>
-
-    <Button loading>Loading</Button>
     <Button disabled>Disabled</Button>
   </div>
 </template>

@@ -16,7 +16,7 @@ import { insertNodeAt, removeNode, useSortable } from "@vueuse/integrations/useS
 import { isEqual } from "es-toolkit";
 import { useFluent } from "fluent-vue";
 import { v4 as uuidv4 } from "uuid";
-import { computed, nextTick, ref, toRaw, useTemplateRef, watch } from "vue";
+import { computed, nextTick, ref, useTemplateRef } from "vue";
 
 import { useEditor } from "~/composables/";
 import { serializeFabricColors } from "~/lib/pattern/";
@@ -30,7 +30,6 @@ interface WorkingFabricColor {
   color: string;
 }
 
-// Owned explicitly to hande every way to the modal.
 const open = defineModel<boolean>("open", { default: false });
 
 const props = defineProps<{ colors: FabricColor[] }>();
@@ -43,23 +42,20 @@ const { files } = useEditor();
 const working = ref<WorkingFabricColor[]>(
   props.colors.map((color) => ({ id: uuidv4(), name: color.name, color: color.hex.slice(1) })),
 );
-const original = ref<WorkingFabricColor[]>(working.value.map((row) => ({ ...row })));
-const isDirty = computed(() => !isEqual(working.value, original.value));
+const original = working.value.map((row) => ({ ...row }));
+const isDirty = computed(() => !isEqual(working.value, original));
 
 const history = useManualRefHistory(working, { clone: true });
 
-let forceClosing = false;
-watch(open, async (value) => {
-  if (value || forceClosing || !isDirty.value) return;
+/** Asks whether to discard the unsaved changes, if there are any. */
+async function confirmClose() {
+  if (!isDirty.value) return true;
+  return !!(await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result);
+}
 
-  open.value = true; // Reka UI flips this to `false` on its own; revert immediately.
-
-  const accepted = await confirm.open(fluent.$ta("fabric-colors-discard-confirm")).result;
-  if (!accepted) return;
-
-  forceClosing = true;
-  open.value = false;
-});
+async function cancel() {
+  if (await confirmClose()) open.value = false;
+}
 
 const dialogRef = useTemplateRef<InstanceType<typeof Dialog>>("dialog");
 const rowsRef = useTemplateRef<HTMLElement>("rows");
@@ -69,7 +65,7 @@ useShortcuts(
     "Control+Z": () => history.undo(),
     "Control+Y": () => history.redo(),
   },
-  { target: () => dialogRef.value?.contentRef?.$el ?? null },
+  { target: () => dialogRef.value?.contentRef ?? null },
 );
 
 useSortable(rowsRef, [], {
@@ -135,27 +131,27 @@ async function restoreDefaults() {
   history.commit();
 }
 
-function handleClose() {
-  open.value = false; // The watcher above handles the confirmation.
-}
-
 async function handleSave() {
   try {
     await files.saveFabricColors(serializeFabricColors(working.value));
 
-    toast.add({ color: "success", title: fluent.$t("fabric-colors-save-success") });
+    toast.add({ title: fluent.$t("fabric-colors-save-success"), color: "success" });
 
-    // Clears `isDirty` so the close below doesn't re-prompt.
-    original.value = structuredClone(working.value.map((row) => toRaw(row)));
     open.value = false;
   } catch {
-    toast.add({ color: "error", title: fluent.$t("error") });
+    toast.add({ title: fluent.$t("error"), color: "error" });
   }
 }
 </script>
 
 <template>
-  <Dialog ref="dialog" v-model:open="open" :title="$t('fabric-colors')" :dismissible="!isDirty" :class="$style.dialog">
+  <Dialog
+    ref="dialog"
+    v-model:open="open"
+    :title="$t('fabric-colors')"
+    :before-close="confirmClose"
+    :class="$style.dialog"
+  >
     <template #body>
       <div ref="rows" :class="$style.rows">
         <div v-for="row in working" :key="row.id" :class="$style.row">
@@ -163,11 +159,7 @@ async function handleSave() {
             <Icon name="drag-handle" :class="$style.handleIcon" />
           </span>
 
-          <InputColor
-            v-model="row.color"
-            :aria-label="$t('fabric-colors-color')"
-            @update:model-value="history.commit"
-          />
+          <InputColor v-model="row.color" :aria-label="$t('fabric-colors-color')" @change="history.commit" />
 
           <Input
             v-model="row.name"
@@ -194,7 +186,7 @@ async function handleSave() {
       <!--
         `flex-wrap` keeps this row's min-content width down to its single widest button. Without
         it, the row's forced width (sum of all five controls) blows out the dialog's implicit
-        single grid column below ~480px, since `Dialog.Content` has no `minmax(0, ...)` clamp.
+        single grid column below ~480px, since `Dialog` has no `minmax(0, ...)` clamp.
       -->
       <div :class="$style.actions">
         <Button
@@ -208,7 +200,7 @@ async function handleSave() {
         <Button :label="$t('fabric-colors-restore-default')" color="neutral" variant="link" @click="restoreDefaults" />
 
         <div :class="$style.confirm">
-          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="handleClose" />
+          <Button :label="$t('modal-cancel')" color="neutral" variant="outline" @click="cancel" />
           <Button loading-auto :label="$t('modal-save')" :disabled="!canSave" @click="handleSave" />
         </div>
       </div>
@@ -217,10 +209,10 @@ async function handleSave() {
 </template>
 
 <style module>
-.dialog[data-slot="content"] {
+.dialog[data-slot="dialog"] {
   width: var(--container-xl);
 
-  > [data-slot="footer"] {
+  > [data-slot="dialog-footer"] {
     display: block;
   }
 }
@@ -249,7 +241,7 @@ async function handleSave() {
   height: calc(var(--spacing) * 4);
 }
 
-input.invalid[data-slot="base"] {
+input.invalid[data-slot="input"] {
   box-shadow: inset 0 0 0 1px var(--color-error);
 }
 
@@ -267,8 +259,8 @@ input.invalid[data-slot="base"] {
   align-items: center;
 }
 
-button.add[data-slot="base"] {
-  border-radius: calc(infinity * 1px);
+button.add[data-slot="button"] {
+  border-radius: var(--radius-full);
 }
 
 .confirm {

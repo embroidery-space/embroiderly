@@ -4,20 +4,26 @@ import Dialog from "../Dialog.vue";
 import type { DialogProps } from "../Dialog.vue";
 
 defineOptions({ inheritAttrs: false });
+
+const open = defineModel<boolean>("open", { default: false });
 defineProps<Pick<DialogProps, "title">>();
+
+function show() {
+  open.value = true;
+}
 </script>
 
 <template>
-  <Dialog v-bind="$attrs" :title="title">
-    <Button label="Open Dialog" />
+  <Button label="Open Dialog" aria-haspopup="dialog" @click="show" />
 
+  <Dialog v-bind="$attrs" v-model:open="open" :title="title">
     <template #body>
       <Placeholder class="dialog-demo-placeholder" />
     </template>
 
     <template #footer="{ close }">
-      <Button label="Cancel" color="neutral" variant="outline" @click="close" />
-      <Button label="Confirm" @click="close" />
+      <Button label="Cancel" color="neutral" variant="outline" @click="close()" />
+      <Button label="Confirm" @click="close(true)" />
     </template>
   </Dialog>
 </template>

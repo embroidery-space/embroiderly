@@ -8,7 +8,7 @@ defineProps<KbdProps>();
 
 <template>
   <div id="kbd-demo">
-    <Kbd v-for="(key, i) in parseShortcutDisplay(value ?? '')" :key="i" :size="size" :value="key" />
+    <Kbd v-for="(key, i) in parseShortcutDisplay(value ?? '')" :key="i" :value="key" />
   </div>
 </template>
 

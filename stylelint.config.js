@@ -5,8 +5,20 @@ export default {
   extends: ["stylelint-config-standard", "stylelint-config-recommended-vue", "stylelint-config-clean-order"],
   rules: {
     // CSS modules localize animation names; `global(name)` keeps a global `@keyframes` name.
-    "function-no-unknown": [true, { ignoreFunctions: ["global"] }],
-    "declaration-property-value-no-unknown": [true, { ignoreProperties: { animation: ["/^global\\(/"] } }],
+    // `v-bind()` is Vue's reactive CSS binding.
+    "function-no-unknown": [true, { ignoreFunctions: ["global", "v-bind"] }],
+    "declaration-property-value-no-unknown": [
+      true,
+      {
+        ignoreProperties: {
+          animation: ["/^global\\(/"],
+          "/.+/": ["/v-bind\\(/"],
+        },
+      },
+    ],
+
+    // `composes` is a CSS modules property.
+    "property-no-unknown": [true, { ignoreProperties: ["composes"] }],
 
     "no-unknown-animations": true,
     "no-unknown-custom-media": true,

@@ -3,26 +3,12 @@ import type { Locale } from "./types.ts";
 export default Object.freeze<Locale>({
   name: "English",
   code: "en",
-  dir: "ltr",
   messages: {
-    a11y: {
-      comboboxTrigger: "Show options",
-
-      editableInput: "Editable input",
-
-      numberFieldRoleDescription: "Number field",
-      numberFieldIncrement: "Increment",
-      numberFieldDecrement: "Decrement",
-
-      paginationLabel: "Pagination",
-      paginationFirst: "First page",
-      paginationPrev: "Previous page",
-      paginationNext: "Next page",
-      paginationLast: "Last page",
-      paginationPage: "Page {page}",
-
-      toastLabel: "Notification",
-      toastViewportLabel: "Notifications ({hotkey})",
+    colorPicker: {
+      area: "Saturation and brightness",
+      saturation: "Saturation",
+      brightness: "Brightness",
+      hue: "Hue",
     },
     confirmDialog: {
       cancel: "Cancel",
@@ -32,29 +18,42 @@ export default Object.freeze<Locale>({
     dialog: {
       close: "Close",
     },
+    editable: {
+      input: "Editable input",
+    },
     filePicker: {
       chooseFile: "Choose file",
     },
+    inputColor: {
+      picker: "Choose color",
+    },
     inputDimensions: {
       lockAspectRatio: "Lock aspect ratio",
-      unlockAspectRatio: "Unlock aspect ratio",
+    },
+    inputNumber: {
+      roleDescription: "Number field",
+      increment: "Increment",
+      decrement: "Decrement",
     },
     inputTags: {
       deleteItem: "Delete item",
     },
     listbox: {
-      search: "Search…",
       empty: "No items",
     },
-    select: {
-      search: "Search…",
-      noData: "No data",
-      noMatches: "No matches",
+    pagination: {
+      label: "Pagination",
+      first: "First page",
+      prev: "Previous page",
+      next: "Next page",
+      last: "Last page",
+      page: "Page {page}",
     },
-    slider: {
-      thumb: "Thumb",
+    splitToggle: {
+      menu: "{label} options",
     },
     toast: {
+      region: "Notifications",
       close: "Close",
     },
   },

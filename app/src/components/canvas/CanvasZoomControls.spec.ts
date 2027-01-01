@@ -26,10 +26,7 @@ describe("CanvasZoomControls", () => {
     // Dropdown trigger button.
     await expect.element(page.getByRole("button", { expanded: false })).toBeVisible();
 
-    // Slider for zoom level.
-    await expect.element(screen.getByRole("slider")).toBeVisible();
-
-    // Zoom in/out buttons.
+    // Zoom in/out buttons of the input number.
     await expect.element(screen.getByRole("button", { name: "Zoom In" })).toBeVisible();
     await expect.element(screen.getByRole("button", { name: "Zoom Out" })).toBeVisible();
   });
@@ -45,37 +42,12 @@ describe("CanvasZoomControls", () => {
     // Dropdown button.
     await expect.element(page.getByRole("button", { expanded: false })).toBeDisabled();
 
-    // Slider for zoom level.
-    await expect.element(screen.getByRole("slider")).toHaveAttribute("data-disabled");
-
-    // Zoom in/out buttons.
+    // Zoom in/out buttons of the input number.
     await expect.element(screen.getByRole("button", { name: "Zoom In" })).toBeDisabled();
     await expect.element(screen.getByRole("button", { name: "Zoom Out" })).toBeDisabled();
   });
 
   describe("zoom buttons", () => {
-    test("hovering zoom-in button shows tooltip", async () => {
-      const screen = await renderComponent(CanvasZoomControlsWrapper, {
-        props: { modelValue: 50 },
-      });
-
-      await userEvent.hover(screen.getByRole("button", { name: "Zoom In" }));
-
-      // In Reka UI, the real tooltip content is actually hidden.
-      await expect.element(page.getByRole("tooltip", { name: "Zoom In", includeHidden: true })).toBeVisible();
-    });
-
-    test("hovering zoom-out button shows tooltip", async () => {
-      const screen = await renderComponent(CanvasZoomControlsWrapper, {
-        props: { modelValue: 50 },
-      });
-
-      await userEvent.hover(screen.getByRole("button", { name: "Zoom Out" }));
-
-      // In Reka UI, the real tooltip content is actually hidden.
-      await expect.element(page.getByRole("tooltip", { name: "Zoom Out", includeHidden: true })).toBeVisible();
-    });
-
     test("clicking zoom-in button emits update:modelValue event with value + 10", async () => {
       const onUpdateModelValue = vi.fn();
 
@@ -106,7 +78,7 @@ describe("CanvasZoomControls", () => {
       const onUpdateModelValue = vi.fn();
 
       const screen = await renderComponent(CanvasZoomControlsWrapper, {
-        props: { modelValue: 95, max: 100, "onUpdate:modelValue": onUpdateModelValue },
+        props: { modelValue: 95, "onUpdate:modelValue": onUpdateModelValue },
       });
 
       await userEvent.click(screen.getByRole("button", { name: "Zoom In" }));
@@ -119,13 +91,13 @@ describe("CanvasZoomControls", () => {
       const onUpdateModelValue = vi.fn();
 
       const screen = await renderComponent(CanvasZoomControlsWrapper, {
-        props: { modelValue: 5, min: 0, "onUpdate:modelValue": onUpdateModelValue },
+        props: { modelValue: 5, "onUpdate:modelValue": onUpdateModelValue },
       });
 
       await userEvent.click(screen.getByRole("button", { name: "Zoom Out" }));
 
       expect(onUpdateModelValue).toHaveBeenCalledTimes(1);
-      expect(onUpdateModelValue).toHaveBeenCalledWith(0);
+      expect(onUpdateModelValue).toHaveBeenCalledWith(1);
     });
   });
 
@@ -198,35 +170,51 @@ describe("CanvasZoomControls", () => {
 
       expect(onUpdateModelValue).toHaveBeenCalledWith(75);
     });
+
+    test("clearing the value keeps the current zoom", async () => {
+      const onUpdateModelValue = vi.fn();
+
+      const screen = await renderComponent(CanvasZoomControlsWrapper, {
+        props: { modelValue: 50, "onUpdate:modelValue": onUpdateModelValue },
+      });
+
+      const input = screen.getByRole("spinbutton");
+      // A click on the unfocused field selects its text.
+      await userEvent.click(input);
+      await userEvent.keyboard("{Backspace}{Tab}");
+
+      await expect.element(input).toHaveValue("50");
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
+    });
   });
 
-  describe("slider", () => {
-    test("pressing ArrowRight emits update:modelValue event with value + 1", async () => {
+  describe("input number keys", () => {
+    test("pressing ArrowUp emits update:modelValue event with value + 10", async () => {
       const onUpdateModelValue = vi.fn();
 
       const screen = await renderComponent(CanvasZoomControlsWrapper, {
         props: { modelValue: 50, "onUpdate:modelValue": onUpdateModelValue },
       });
 
-      await userEvent.click(screen.getByRole("slider"));
-      await userEvent.keyboard("{ArrowRight}");
+      await userEvent.click(screen.getByRole("spinbutton"));
+      await userEvent.keyboard("{ArrowUp}");
 
       expect(onUpdateModelValue).toHaveBeenCalledTimes(1);
-      expect(onUpdateModelValue).toHaveBeenCalledWith(51);
+      expect(onUpdateModelValue).toHaveBeenCalledWith(60);
     });
 
-    test("pressing ArrowLeft emits update:modelValue event with value - 1", async () => {
+    test("pressing ArrowDown emits update:modelValue event with value - 10", async () => {
       const onUpdateModelValue = vi.fn();
 
       const screen = await renderComponent(CanvasZoomControlsWrapper, {
         props: { modelValue: 50, "onUpdate:modelValue": onUpdateModelValue },
       });
 
-      await userEvent.click(screen.getByRole("slider"));
-      await userEvent.keyboard("{ArrowLeft}");
+      await userEvent.click(screen.getByRole("spinbutton"));
+      await userEvent.keyboard("{ArrowDown}");
 
       expect(onUpdateModelValue).toHaveBeenCalledTimes(1);
-      expect(onUpdateModelValue).toHaveBeenCalledWith(49);
+      expect(onUpdateModelValue).toHaveBeenCalledWith(40);
     });
   });
 

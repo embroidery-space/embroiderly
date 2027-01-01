@@ -1,19 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import preview from "~storybook/preview.ts";
 
 import Kbd from "./Kbd.vue";
 import KbdDemo from "./stories/KbdDemo.vue";
-import KbdSizes from "./stories/KbdSizes.vue";
 
-const meta = {
+const meta = preview.meta({
   title: "Element/Kbd",
   component: Kbd,
-} satisfies Meta<typeof Kbd>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Demo: Story = {
+export const Demo = meta.story({
   args: {
     value: "Shift+V-M",
     size: "md",
@@ -23,11 +18,4 @@ export const Demo: Story = {
     setup: () => ({ args }),
     template: `<KbdDemo v-bind="args" />`,
   }),
-};
-
-export const Sizes: Story = {
-  render: () => ({
-    components: { KbdSizes },
-    template: `<KbdSizes />`,
-  }),
-};
+});

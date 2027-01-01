@@ -38,11 +38,11 @@ export async function setAppUi(ui?: Partial<UiOptions>) {
 export async function closeAllPatterns(language: Language) {
   const tabs = () => $$(`//div[@role="tablist"]//button[@role="tab"]`);
   const confirmDialog = $(
-    `//div[@role="alertdialog"][.//h2[text()="${$t(language, "unsaved-changes", undefined, "title")}"]]`,
+    `//dialog[@role="alertdialog"][.//h2[text()="${$t(language, "unsaved-changes", undefined, "title")}"]]`,
   );
 
   while ((await tabs().length) > 0) {
-    await tabs()[0].$(".//button").click();
+    await tabs()[0].$('[data-testid="close-pattern"]').click();
 
     try {
       await confirmDialog.waitForDisplayed({ timeout: 1000 });

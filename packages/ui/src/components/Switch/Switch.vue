@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { Label } from "reka-ui";
-import { Switch } from "reka-ui/namespaced";
-
 import { useFormField } from "../../composables/useFormField.ts";
 
 export interface SwitchProps {
@@ -23,25 +20,23 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
 </script>
 
 <template>
-  <div data-slot="root" :class="[$style.root, { [$style.disabled]: disabled }]">
-    <div data-slot="container" :class="$style.container">
-      <Switch.Root
-        :id="id"
-        v-model="modelValue"
-        v-bind="{ ...$attrs, ...ariaAttrs }"
-        :disabled="disabled"
-        data-slot="base"
-        :class="$style.base"
-        @update:model-value="validateField('change')"
-        @blur="validateField('blur')"
-      >
-        <Switch.Thumb data-slot="thumb" :class="$style.thumb" />
-      </Switch.Root>
-    </div>
+  <div data-slot="switch" :class="[$style.switch, { [$style.disabled]: disabled }]">
+    <input
+      :id="id"
+      v-model="modelValue"
+      v-bind="{ ...$attrs, ...ariaAttrs }"
+      type="checkbox"
+      role="switch"
+      :disabled="disabled"
+      data-slot="switch-input"
+      :class="$style.switchInput"
+      @change="validateField('change')"
+      @blur="validateField('blur')"
+    />
 
-    <div v-if="label || description" data-slot="wrapper" :class="$style.wrapper">
-      <Label v-if="label" :for="id" data-slot="label" :class="$style.label">{{ label }}</Label>
-      <p v-if="description" :id="descriptionId" data-slot="description" :class="$style.description">
+    <div v-if="label || description" data-slot="switch-content" :class="$style.switchContent">
+      <label v-if="label" :for="id" data-slot="switch-label" :class="$style.switchLabel">{{ label }}</label>
+      <p v-if="description" :id="descriptionId" data-slot="switch-description" :class="$style.switchDescription">
         {{ description }}
       </p>
     </div>
@@ -49,7 +44,7 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
 </template>
 
 <style module>
-.root {
+.switch {
   position: relative;
 
   display: flex;
@@ -60,34 +55,42 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
   }
 }
 
-.container {
-  display: flex;
-  align-items: center;
-
-  height: calc(var(--spacing) * 5);
-}
-
-.base {
+.switch-input {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
 
   width: calc(var(--spacing) * 9);
   height: calc(var(--spacing) * 5);
+  margin: 0;
 
   border: 2px solid transparent;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--radius-full);
+
+  appearance: none;
+
+  background-color: var(--background-color-accented);
 
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
 
-  &[data-state="unchecked"] {
-    background-color: var(--background-color-accented);
-  }
+  /* The thumb. */
+  &::before {
+    pointer-events: none;
+    content: "";
 
-  .disabled & {
-    cursor: not-allowed;
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+
+    border-radius: var(--radius-full);
+
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-lg);
+
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: 200ms;
+    transition-property: transform, translate, scale, rotate;
   }
 
   &:focus-visible {
@@ -95,8 +98,16 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
     outline-offset: 2px;
   }
 
-  &[data-state="checked"] {
+  &:checked {
     background-color: var(--color-primary);
+
+    &::before {
+      translate: calc(var(--spacing) * 4) 0;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
   }
 
   &:not(:disabled):hover {
@@ -104,38 +115,14 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
   }
 }
 
-.thumb {
-  pointer-events: none;
-
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-
-  border-radius: calc(infinity * 1px);
-
-  background-color: var(--background-color-default);
-  box-shadow: var(--shadow-lg);
-
-  transition-timing-function: var(--default-transition-timing-function);
-  transition-duration: 200ms;
-  transition-property: transform, translate, scale, rotate;
-
-  &[data-state="unchecked"] {
-    translate: 0 0;
-  }
-
-  &[data-state="checked"] {
-    translate: calc(var(--spacing) * 4) 0;
-  }
-}
-
-.wrapper {
+.switch-content {
   width: 100%;
   margin-inline-start: calc(var(--spacing) * 2);
 
   font-size: var(--text-sm);
 }
 
-.label {
+.switch-label {
   display: block;
 
   font-weight: 500;
@@ -150,7 +137,7 @@ const { id, disabled, descriptionId, ariaAttrs, validateField } = useFormField(p
   }
 }
 
-.description {
+.switch-description {
   color: var(--text-color-muted);
 
   .disabled & {

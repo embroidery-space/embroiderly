@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, DropdownMenu, useConfirm, useToast } from "@embroiderly/ui";
+import { Button, DropdownMenu, Input, useConfirm, useToast } from "@embroiderly/ui";
 import type { DropdownMenuItem } from "@embroiderly/ui";
 
 import { useFuse } from "@vueuse/integrations/useFuse";
@@ -108,18 +108,21 @@ function handlePaletteCatalogOptionDoubleClick(option: BrandPaletteItem) {
 <template>
   <PaletteSection :title="$t('palette-catalog')">
     <PaletteList
-      v-model:filter-value="searchQuery"
       :model-value="palette.map((pi) => ({ brand: pi.brand, number: pi.number }))"
       :options="results.map((r) => r.item)"
       :option-value="(pi) => ({ brand: pi.brand, number: pi.number })"
       :display-settings="PALETTE_CATALOG_DISPLAY_SETTINGS"
-      :filter-input="{ ...$ta('palette-catalog-search') }"
       multiple
       @option-dblclick="({ palitem }) => handlePaletteCatalogOptionDoubleClick(palitem)"
     >
       <template #header>
         <div :class="$style.header">
-          <PaletteSelect ref="palette-select" variant="outline" @palette-loaded="selectedPalette = $event" />
+          <PaletteSelect
+            ref="palette-select"
+            variant="outline"
+            :aria-label="$t('palette-catalog-select')"
+            @palette-loaded="selectedPalette = $event"
+          />
 
           <DropdownMenu :items="paletteCatalogMenuOptions" :content="{ align: 'end' }">
             <Button
@@ -131,6 +134,10 @@ function handlePaletteCatalogOptionDoubleClick(option: BrandPaletteItem) {
             />
           </DropdownMenu>
         </div>
+      </template>
+
+      <template #search>
+        <Input v-model="searchQuery" v-bind="$ta('palette-catalog-search')" variant="outline" :class="$style.search" />
       </template>
 
       <template #option="{ option, displaySettings }">
@@ -149,8 +156,14 @@ function handlePaletteCatalogOptionDoubleClick(option: BrandPaletteItem) {
   display: flex;
   column-gap: calc(var(--spacing) * 1);
 
-  > [data-slot="root"] {
+  > [data-slot="select"] {
     width: 100%;
   }
+}
+
+/* Outweighs the styles of `Input`. */
+.search[data-slot="input"] {
+  width: auto;
+  margin: calc(var(--spacing) * 1);
 }
 </style>

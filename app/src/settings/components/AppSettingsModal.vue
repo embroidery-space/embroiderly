@@ -26,7 +26,6 @@ const tabs = computed<TabsItem[]>(() => [
   { label: i18n.fluent.$t("settings-other"), slot: "other" },
 ]);
 
-const themeIcon = computed(() => themeOptions.value.find((item) => item!.value === settingsStore.ui.theme)?.icon);
 const themeOptions = computed(() => [
   { label: i18n.fluent.$t("settings-theme-dark"), value: "dark", icon: "moon" },
   { label: i18n.fluent.$t("settings-theme-light"), value: "light", icon: "sun" },
@@ -92,11 +91,11 @@ async function reset() {
 <template>
   <Dialog :title="$t('settings')">
     <template #body>
-      <Tabs :items="tabs" orientation="vertical" color="neutral" :class="$style.tabs">
+      <Tabs :items="tabs" orientation="vertical" :class="$style.tabs">
         <template #ui>
           <div :class="$style.fields">
             <FormField :label="$t('settings-theme')">
-              <Select v-model="settingsStore.ui.theme" :items="themeOptions" :icon="themeIcon" />
+              <Select v-model="settingsStore.ui.theme" :items="themeOptions" />
             </FormField>
 
             <FormField :label="$t('settings-scale')">
@@ -118,7 +117,7 @@ async function reset() {
             <FormField :label="$t('settings-startup-template-path')">
               <InputFile
                 accept=".embproj, .oxs, .xsd"
-                :label="settingsStore.startup.patternTemplate"
+                :file-name="settingsStore.startup.patternTemplate"
                 :disabled="settingsStore.startup.action !== StartupAction.CustomTemplate"
                 @update:model-value="savePatternTemplate"
               />
@@ -196,10 +195,10 @@ async function reset() {
 
 <style module>
 /* Outweighs the styles of `Tabs`. */
-.tabs[data-slot="root"] {
+.tabs[data-slot="tabs"] {
   align-items: flex-start;
 
-  [data-slot="list"] {
+  [data-slot="tabs-list"] {
     align-items: flex-start;
 
     border-radius: 0;
@@ -219,7 +218,7 @@ async function reset() {
 }
 
 /* Outweighs the size variants of `Button`. */
-button.check[data-slot="base"] {
+button.check[data-slot="button"] {
   justify-content: center;
 
   width: 100%;

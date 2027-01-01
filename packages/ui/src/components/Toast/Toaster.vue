@@ -1,125 +1,126 @@
 <script setup lang="ts">
-import { reactivePick } from "@vueuse/core";
-import { ToastPortal, ToastProvider, ToastViewport, useForwardProps } from "reka-ui";
-import type { ToastProviderProps } from "reka-ui";
-import { toRef } from "vue";
+import { useWindowFocus } from "@vueuse/core";
+import { computed, onMounted, shallowRef, useTemplateRef, watch } from "vue";
 
-import { usePortal } from "../../composables/usePortal.ts";
+import { useLocale } from "../../composables/useLocale.ts";
+import { topmostDialog } from "../../composables/useModalDialog.ts";
 import { useToast } from "../../composables/useToast.ts";
 
 import Toast from "./Toast.vue";
 
-export interface ToasterProps extends Pick<ToastProviderProps, "duration" | "label" | "swipeThreshold"> {
-  /**
-   * Render the toaster in a portal.
-   * @default true
-   */
-  portal?: boolean | string | HTMLElement;
-}
-
-export interface ToasterSlots {
-  default(): any;
-}
-
-const props = withDefaults(defineProps<ToasterProps>(), {
-  duration: 5000,
-  portal: true,
-});
-defineSlots<ToasterSlots>();
-
 const { toasts, remove } = useToast();
+const locale = useLocale();
 
-const providerProps = useForwardProps(reactivePick(props, "duration", "label", "swipeThreshold"));
-const portalProps = usePortal(toRef(() => props.portal));
+const region = useTemplateRef<HTMLElement>("region");
 
-function onUpdateOpen(value: boolean, id: string | number) {
-  if (value) return;
-  remove(id);
+const hoveredElement = shallowRef<Element | null>(null);
+const focusedElement = shallowRef<Element | null>(null);
+
+const isWindowFocused = useWindowFocus();
+const isPaused = computed(() => !!hoveredElement.value || !!focusedElement.value || !isWindowFocused.value);
+
+let focusedBeforeRegion: HTMLElement | null = null;
+
+function onFocusin(event: FocusEvent) {
+  focusedElement.value = event.target as Element;
+
+  const previous = event.relatedTarget;
+  if (previous instanceof HTMLElement && !region.value?.contains(previous)) focusedBeforeRegion = previous;
 }
+
+// Browsers don't reliably fire `pointerleave` and `focusout` for a removed element, so the toasts left would stay paused.
+function onBeforeLeave(toast: Element) {
+  if (toast.contains(hoveredElement.value)) hoveredElement.value = null;
+  if (toast.contains(focusedElement.value)) {
+    focusedBeforeRegion?.focus({ preventScroll: true });
+    focusedElement.value = null;
+  }
+}
+
+// The region stays open while it's empty, because screen readers only announce changes in a live region that already exists.
+onMounted(() => region.value?.showPopover());
+
+// The browser hides a popover when it moves in the DOM, and doesn't report that the pointer and focus left it.
+watch(
+  topmostDialog,
+  () => {
+    hoveredElement.value = null;
+    focusedElement.value = null;
+    region.value?.showPopover();
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
-  <ToastProvider swipe-direction="right" v-bind="providerProps">
-    <slot />
-
-    <Toast
-      v-for="toast of toasts"
-      :key="toast.id"
-      v-bind="{
-        title: toast.title,
-        description: toast.description,
-        color: toast.color,
-        actions: toast.actions,
-        duration: toast.duration,
-        type: toast.type,
-        open: toast.open,
-      }"
-      data-slot="base"
-      :class="$style.base"
-      @update:open="onUpdateOpen($event, toast.id)"
-    />
-
-    <ToastPortal v-bind="portalProps">
-      <ToastViewport data-slot="viewport" :class="[$style.viewport, { [$style.inline]: portal === false }]" />
-    </ToastPortal>
-  </ToastProvider>
+  <!-- Everything outside an open modal dialog is inert, so the region moves into the dialog. -->
+  <Teleport :to="topmostDialog ?? 'body'" :disabled="!topmostDialog">
+    <section
+      ref="region"
+      popover="manual"
+      :aria-label="locale.messages.toast.region"
+      aria-live="polite"
+      data-slot="toaster"
+      :class="$style.toaster"
+      @pointerover="hoveredElement = $event.target as Element"
+      @pointerleave="hoveredElement = null"
+      @focusin="onFocusin"
+      @focusout="focusedElement = null"
+    >
+      <TransitionGroup :leave-active-class="$style.leaving" @before-leave="onBeforeLeave">
+        <Toast
+          v-for="{ id, ...toast } of toasts"
+          :key="id"
+          v-bind="toast"
+          :paused="isPaused"
+          :class="$style.toast"
+          @close="remove(id)"
+        />
+      </TransitionGroup>
+    </section>
+  </Teleport>
 </template>
 
 <style module>
-.base {
-  pointer-events: auto;
-
-  &[data-state="closed"] {
-    animation: global(slide-out-right) 200ms ease-in;
-  }
-
-  &[data-state="open"] {
-    animation: global(slide-in-right) 200ms ease-out;
-  }
-
-  &[data-swipe="cancel"] {
-    translate: 0 0;
-
-    transition-timing-function: var(--default-transition-timing-function);
-    transition-duration: var(--default-transition-duration);
-    transition-property: transform, translate, scale, rotate;
-  }
-
-  &[data-swipe="end"] {
-    animation: global(slide-out-right) 100ms ease-out;
-  }
-
-  &[data-swipe="move"] {
-    translate: var(--reka-toast-swipe-move-x) 0;
-  }
-}
-
-.viewport {
+.toaster {
   position: fixed;
-  z-index: 100;
-  right: calc(var(--spacing) * 4);
-  bottom: calc(var(--spacing) * 4);
+  inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4) auto;
 
-  display: flex;
+  overflow: visible;
   flex-direction: column-reverse;
   gap: calc(var(--spacing) * 4);
 
-  width: calc(100% - 2rem);
+  width: min(100% - var(--spacing) * 8, var(--spacing) * 96);
 
-  outline-style: none;
+  color: inherit;
 
-  &.inline {
-    position: static;
+  background-color: transparent;
 
-    width: auto;
+  /* `display` on the closed region would override the `display: none` of a closed popover. */
+  &:popover-open {
+    display: flex;
+  }
+}
 
-    @media (width >= 40rem) {
-      width: calc(var(--spacing) * 96);
-    }
+.toast {
+  transition-timing-function: var(--ease-out);
+  transition-duration: 200ms;
+  transition-property: opacity, translate;
+
+  @starting-style {
+    translate: 100% 0;
+
+    opacity: 0%;
   }
 
-  @media (width >= 40rem) {
-    width: calc(var(--spacing) * 96);
+  &.leaving {
+    pointer-events: none;
+
+    translate: 100% 0;
+
+    opacity: 0%;
+
+    transition-timing-function: var(--ease-in);
   }
 }
 </style>

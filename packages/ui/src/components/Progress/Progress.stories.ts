@@ -1,42 +1,47 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { expect } from "storybook/test";
+
+import preview from "~storybook/preview.ts";
 
 import Progress from "./Progress.vue";
 import ProgressColors from "./stories/ProgressColors.vue";
 import ProgressDemo from "./stories/ProgressDemo.vue";
-import ProgressSizes from "./stories/ProgressSizes.vue";
 
-const meta = {
+const meta = preview.meta({
   title: "Element/Progress",
   component: Progress,
-} satisfies Meta<typeof Progress>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Demo: Story = {
-  args: {
-    orientation: "horizontal",
-    color: "primary",
-    size: "md",
-  },
+export const Demo = meta.story({
+  args: { color: "primary" },
   render: (args) => ({
     components: { ProgressDemo },
     setup: () => ({ args }),
     template: `<ProgressDemo v-bind="args" />`,
   }),
-};
+});
 
-export const Colors: Story = {
+export const Colors = meta.story({
   render: () => ({
     components: { ProgressColors },
     template: `<ProgressColors />`,
   }),
-};
+});
 
-export const Sizes: Story = {
-  render: () => ({
-    components: { ProgressSizes },
-    template: `<ProgressSizes />`,
-  }),
-};
+export const Determinate = meta.story({
+  args: { value: 40 },
+  tags: ["!autodocs", "!snapshot"],
+  async play({ canvas }) {
+    const bar = canvas.getByRole("progressbar");
+
+    await expect(bar).toHaveAttribute("aria-valuemin", "0");
+    await expect(bar).toHaveAttribute("aria-valuemax", "100");
+    await expect(bar).toHaveAttribute("aria-valuenow", "40");
+  },
+});
+
+export const Indeterminate = meta.story({
+  tags: ["!autodocs", "!snapshot"],
+  async play({ canvas }) {
+    await expect(canvas.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
+  },
+});

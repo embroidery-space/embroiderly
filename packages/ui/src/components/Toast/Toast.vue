@@ -1,116 +1,120 @@
 <script setup lang="ts">
-import type { ToastRootEmits, ToastRootProps } from "reka-ui";
-import { Toast } from "reka-ui/namespaced";
-import { computed } from "vue";
+import { useRafFn } from "@vueuse/core";
+import { computed, ref, watch } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
 import Button from "../Button/Button.vue";
 import type { ButtonProps } from "../Button/Button.vue";
 import Progress from "../Progress/Progress.vue";
+import type { ProgressProps } from "../Progress/Progress.vue";
 
-export interface ToastProps extends Pick<ToastRootProps, "type" | "duration"> {
+export interface ToastProps {
   title?: string;
   description?: string;
 
   /**
-   * The color of the toast.
+   * The color of the progress bar.
    * @default "primary"
    */
-  color?: "primary" | "error" | "warning" | "success" | "info" | "help" | "neutral";
+  color?: ProgressProps["color"];
 
-  /** Display a list of action buttons under the title and description. */
+  /**
+   * Whether the toast is a result of a user action (`foreground`) or of a background task (`background`).
+   * Screen readers announce a foreground toast immediately, and a background one when the user is idle.
+   * @default "foreground"
+   */
+  type?: "foreground" | "background";
+
+  /**
+   * The time in milliseconds before the toast closes. Pass `Infinity` to keep it open.
+   * @default 5000
+   */
+  duration?: number;
+  /** Whether the countdown is paused. */
+  paused?: boolean;
+
+  /** The action buttons under the title and description. A click on any of them also closes the toast. */
   actions?: ButtonProps[];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface ToastEmits extends ToastRootEmits {}
-
-export interface ToastSlots {
-  title(): any;
-  description(): any;
-  actions(): any;
-  close(): any;
+export interface ToastEmits {
+  /** The time is over, or the user closed the toast. */
+  close: [];
 }
 
-const open = defineModel<boolean>("open", { default: false });
 const props = withDefaults(defineProps<ToastProps>(), {
   color: "primary",
+  type: "foreground",
+  duration: 5000,
 });
-const slots = defineSlots<ToastSlots>();
+const emit = defineEmits<ToastEmits>();
 
 const locale = useLocale();
 
-const hasTitle = computed(() => !!props.title || !!slots.title);
+const remaining = ref(props.duration);
+const progress = computed(() => {
+  // Rounded, so that the toast renders only when the bar changes and not on every frame.
+  return Math.round((remaining.value / props.duration) * 100);
+});
+
+const countdown = useRafFn(
+  ({ delta }) => {
+    remaining.value = Math.max(0, remaining.value - delta);
+    if (remaining.value > 0) return;
+
+    countdown.pause();
+    emit("close");
+  },
+  { immediate: false },
+);
+watch(
+  () => !props.paused && Number.isFinite(props.duration),
+  (isRunning) => (isRunning ? countdown.resume() : countdown.pause()),
+  { immediate: true },
+);
 </script>
 
 <template>
-  <Toast.Root
-    v-slot="{ remaining, duration: totalDuration }"
-    v-model:open="open"
-    :type="type"
-    :duration="duration"
-    data-slot="root"
-    :class="[$style.root, $style[`color-${color}`], hasTitle && $style.hasTitle]"
+  <div
+    :role="type === 'foreground' ? 'alert' : 'status'"
+    aria-atomic="true"
+    data-slot="toast"
+    :class="$style.toast"
+    @keydown.esc.stop.prevent="emit('close')"
   >
-    <div data-slot="wrapper" :class="$style.wrapper">
-      <Toast.Title v-if="title || !!slots.title" data-slot="title" :class="$style.title">
-        <slot name="title">
-          {{ title }}
-        </slot>
-      </Toast.Title>
+    <div data-slot="toast-content" :class="$style.toastContent">
+      <p v-if="title" data-slot="toast-title" :class="$style.toastTitle">{{ title }}</p>
+      <p v-if="description" data-slot="toast-description" :class="$style.toastDescription">{{ description }}</p>
 
-      <Toast.Description v-if="description || !!slots.description" data-slot="description" :class="$style.description">
-        <slot name="description">
-          {{ description }}
-        </slot>
-      </Toast.Description>
-
-      <div v-if="actions?.length || !!slots.actions" data-slot="actions" :class="$style.actions">
-        <slot name="actions">
-          <Toast.Action
-            v-for="(action, index) in actions"
-            :key="index"
-            :alt-text="action.label || 'Action'"
-            as-child
-            @click.stop
-          >
-            <Button size="sm" v-bind="action" />
-          </Toast.Action>
-        </slot>
+      <div v-if="actions?.length" data-slot="toast-actions" :class="$style.toastActions">
+        <Button v-for="(action, index) in actions" :key="index" size="sm" v-bind="action" @click="emit('close')" />
       </div>
     </div>
 
-    <Toast.Close as-child>
-      <slot name="close">
-        <Button
-          icon="close"
-          color="neutral"
-          variant="link"
-          size="md"
-          :aria-label="locale.messages.toast.close"
-          data-slot="close"
-          :class="$style.close"
-          @click.stop
-          @pointerdown.stop
-          @pointermove.stop
-          @pointerup.stop
-        />
-      </slot>
-    </Toast.Close>
-
-    <Progress
-      v-if="remaining > 0 && totalDuration"
-      :model-value="(remaining / totalDuration) * 100"
-      :color="color"
-      size="sm"
-      data-slot="progress"
-      :class="$style.progress"
+    <Button
+      icon="close"
+      color="neutral"
+      variant="link"
+      :aria-label="locale.messages.toast.close"
+      data-slot="toast-close"
+      :class="$style.toastClose"
+      @click="emit('close')"
     />
-  </Toast.Root>
+
+    <!-- The countdown is hidden from assistive technology, because a screen reader could announce every change of its value. -->
+    <Progress
+      v-if="Number.isFinite(duration)"
+      :value="progress"
+      :color="color"
+      aria-hidden="true"
+      data-slot="toast-progress"
+      :class="$style.toastProgress"
+    />
+  </div>
 </template>
 
 <style module>
-.root {
+.toast {
   position: relative;
 
   overflow: hidden;
@@ -125,55 +129,9 @@ const hasTitle = computed(() => !!props.title || !!slots.title);
   box-shadow:
     0 0 0 1px var(--border-color-default),
     var(--shadow-lg);
-
-  &:focus {
-    outline-style: none;
-  }
-
-  &.color-primary:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-primary),
-      var(--shadow-lg);
-  }
-
-  &.color-error:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-error),
-      var(--shadow-lg);
-  }
-
-  &.color-warning:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-warning),
-      var(--shadow-lg);
-  }
-
-  &.color-success:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-success),
-      var(--shadow-lg);
-  }
-
-  &.color-info:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-info),
-      var(--shadow-lg);
-  }
-
-  &.color-help:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--color-help),
-      var(--shadow-lg);
-  }
-
-  &.color-neutral:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px var(--border-color-inverted),
-      var(--shadow-lg);
-  }
 }
 
-.wrapper {
+.toast-content {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -181,22 +139,22 @@ const hasTitle = computed(() => !!props.title || !!slots.title);
   width: 0;
 }
 
-.title {
+.toast-title {
   font-size: var(--text-sm);
   font-weight: 500;
 }
 
-.description {
+.toast-description {
   font-size: var(--text-sm);
   color: var(--text-color-muted);
   white-space: pre-line;
 
-  .has-title > * > & {
+  .toast-title + & {
     margin-top: calc(var(--spacing) * 1);
   }
 }
 
-.actions {
+.toast-actions {
   display: flex;
   flex-shrink: 0;
   gap: calc(var(--spacing) * 1.5);
@@ -205,11 +163,11 @@ const hasTitle = computed(() => !!props.title || !!slots.title);
   margin-top: calc(var(--spacing) * 2.5);
 }
 
-button.close[data-slot="close"] {
+.toast-close[data-slot="toast-close"] {
   padding: 0;
 }
 
-.progress[data-slot="progress"] {
+.toast-progress[data-slot="toast-progress"] {
   position: absolute;
   inset-inline: 0;
   bottom: 0;

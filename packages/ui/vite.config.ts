@@ -15,7 +15,7 @@ export default defineConfig({
   css: { modules: { localsConvention: "camelCase" } },
   resolve: {
     alias: {
-      "~storybook-utils": path.join(import.meta.dirname, ".storybook/utils"),
+      "~storybook": path.join(import.meta.dirname, ".storybook/"),
 
       // This is needed for runtime compilation of string templates in tests.
       vue: "vue/dist/vue.esm-bundler.js",
@@ -63,13 +63,32 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: webdriverio({
-              capabilities: {
-                "ms:edgeOptions": { args: ["--force-device-scale-factor=1"] },
-                "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
+            provider: webdriverio(),
+            // The visual baselines depend on the browser version, so local runs and CI must use the same one.
+            // Update the baselines when you change a version.
+            instances: [
+              {
+                browser: "chrome",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "159.0.8154.112",
+                    "goog:chromeOptions": {
+                      // AppArmor on Ubuntu 23.10+ blocks the sandbox of a downloaded Chrome, so Chrome can't start on CI.
+                      args: ["--force-device-scale-factor=1", ...(isCI ? ["--no-sandbox"] : [])],
+                    },
+                  },
+                }),
               },
-            }),
-            instances: [{ browser: "firefox" }, { browser: "edge" }],
+              {
+                browser: "firefox",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "stable_162.0.1",
+                    "moz:firefoxOptions": { prefs: { "layout.css.devPixelsPerPx": "1.0" } },
+                  },
+                }),
+              },
+            ],
           },
         },
       },

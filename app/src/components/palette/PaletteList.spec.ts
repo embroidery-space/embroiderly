@@ -71,12 +71,10 @@ describe("PaletteList", () => {
       props: { options: PALETTE, displaySettings: new PaletteSettings({ columnsNumber: 4 }) },
     });
 
-    const group = document.querySelector<HTMLElement>('[role="group"]');
-    expect(group).not.toBeNull();
+    const listbox = document.querySelector<HTMLElement>('[role="listbox"]');
+    expect(listbox).not.toBeNull();
 
-    // The custom `--palette-cols` CSS property is set as an inline style on the listbox root.
-    // `getComputedStyle` on the group picks it up via CSS cascade from its ancestor.
-    expect(window.getComputedStyle(group!).getPropertyValue("--palette-cols").trim()).toBe("4");
+    expect(window.getComputedStyle(listbox!).gridTemplateColumns.split(" ")).toHaveLength(4);
   });
 
   test("single-select: clicking an option emits update:modelValue with the option-value form", async () => {
@@ -149,36 +147,6 @@ describe("PaletteList", () => {
     await userEvent.click(screen.getByRole("option").nth(0));
 
     expect(onUpdateModelValue).not.toHaveBeenCalled();
-  });
-
-  describe("filter input", () => {
-    test("shows the filter input when filterInput is truthy", async () => {
-      const screen = await renderComponent(PaletteListWrapper, {
-        props: {
-          options: PALETTE,
-          displaySettings: DEFAULT_DISPLAY_SETTINGS,
-          filterInput: { placeholder: "Search..." },
-        },
-      });
-      await expect.element(screen.getByRole("textbox")).toBeVisible();
-    });
-
-    test("emits update:filterValue on typing in the filter input", async () => {
-      const onUpdateFilterValue = vi.fn();
-
-      const screen = await renderComponent(PaletteListWrapper, {
-        props: {
-          options: PALETTE,
-          displaySettings: DEFAULT_DISPLAY_SETTINGS,
-          filterInput: true,
-          "onUpdate:filterValue": onUpdateFilterValue,
-        },
-      });
-
-      await userEvent.fill(screen.getByRole("textbox"), "DMC");
-
-      expect(onUpdateFilterValue).toHaveBeenCalledWith("DMC");
-    });
   });
 
   describe("slots", () => {

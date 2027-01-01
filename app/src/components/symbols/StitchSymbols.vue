@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, ContextMenu, DropdownMenu, Select, useConfirm, useToast } from "@embroiderly/ui";
-import type { ContextMenuItem, DropdownMenuItem, SelectItem } from "@embroiderly/ui";
+import type { ContextMenuItem, DropdownMenuItem, SelectGroup } from "@embroiderly/ui";
 
 import { computed, onMounted, ref, shallowRef } from "vue";
 
@@ -58,7 +58,7 @@ const loadingFont = ref(false);
 const importingFonts = ref(false);
 
 const loadedFonts = new Map<string, number[]>();
-const symbolFontOptions = shallowRef<SelectItem[][]>([]);
+const symbolFontOptions = shallowRef<SelectGroup[]>([]);
 
 const selectedFontKey = ref("system/Ursasoftware");
 const selectedCodePoints = shallowRef<number[]>([]);
@@ -74,13 +74,16 @@ const symbolFontMenuOptions = computed<DropdownMenuItem[]>(() => [
 async function refreshFontsList() {
   const { system, custom } = await files.getFontsList();
 
-  const systemFonts: SelectItem[] = [{ label: fluent.$t("files-group-system"), type: "label" }];
-  for (const fontFamily of system) systemFonts.push({ label: fontFamily, value: `system/${fontFamily}` });
-
-  const customFonts: SelectItem[] = [{ label: fluent.$t("files-group-custom"), type: "label" }];
-  for (const fontFamily of custom) customFonts.push({ label: fontFamily, value: `custom/${fontFamily}` });
-
-  symbolFontOptions.value = [systemFonts, customFonts];
+  symbolFontOptions.value = [
+    {
+      label: fluent.$t("files-group-system"),
+      items: system.map((fontFamily) => ({ label: fontFamily, value: `system/${fontFamily}` })),
+    },
+    {
+      label: fluent.$t("files-group-custom"),
+      items: custom.map((fontFamily) => ({ label: fontFamily, value: `custom/${fontFamily}` })),
+    },
+  ];
 }
 
 async function loadFont(fontGroup: string, fontFamily: string) {
@@ -187,6 +190,7 @@ onMounted(async () => {
               :loading="loadingFont"
               :items="symbolFontOptions"
               variant="outline"
+              :aria-label="$t('stitch-symbols-select')"
               @update:model-value="
                 async (key) => {
                   const [fontGroup, fontFamily] = (key as string).split('/') as [string, string];
@@ -222,7 +226,7 @@ onMounted(async () => {
   display: flex;
   column-gap: calc(var(--spacing) * 1);
 
-  > [data-slot="root"] {
+  > [data-slot="select"] {
     width: 100%;
   }
 }

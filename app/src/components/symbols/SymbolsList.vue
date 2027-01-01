@@ -36,9 +36,10 @@ const emit = defineEmits<{
       :items="options"
       :disabled="disabled"
       selection-behavior="replace"
+      :columns="8"
       :empty-message="$t('stitch-symbols-empty')"
       :class="$style.listbox"
-      @highlight="selectedSymbol = $event?.value as number | undefined"
+      @option-highlight="selectedSymbol = $event.item as number"
       @option-contextmenu="({ item }) => (selectedSymbol = item as number)"
       @option-dblclick="
         ({ originalEvent, item }) => emit('option-dblclick', { originalEvent, codePoint: item as number })
@@ -51,14 +52,12 @@ const emit = defineEmits<{
             option: item.value,
             fontFamily,
             assigned: assignedSymbols.includes(item.value),
-            selected: selectedSymbol === item.value,
           }"
         >
           <SymbolsListItem
             :symbol="String.fromCodePoint(item.value)"
             :font-family="fontFamily"
             :assigned="assignedSymbols.includes(item.value)"
-            :selected="selectedSymbol === item.value"
           />
         </slot>
       </template>
@@ -84,22 +83,14 @@ const emit = defineEmits<{
   border-bottom: 1px solid var(--border-color-default);
 }
 
-.listbox[data-slot="root"] {
+.listbox[data-slot="listbox"] {
   flex-grow: 1;
 
   border-radius: 0;
 
   box-shadow: none;
 
-  [data-slot="group"] {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: calc(var(--spacing) * 1);
-
-    padding: calc(var(--spacing) * 1);
-  }
-
-  [data-slot="group"] > [data-slot="item"] {
+  [data-slot="listbox-option"] {
     padding: 0;
     border-radius: 0;
 

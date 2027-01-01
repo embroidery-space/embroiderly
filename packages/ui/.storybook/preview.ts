@@ -1,5 +1,7 @@
-import { setup } from "@storybook/vue3-vite";
-import type { Preview } from "@storybook/vue3-vite";
+import addonDocs from "@storybook/addon-docs";
+import addonVitest from "@storybook/addon-vitest";
+import { definePreview, setup } from "@storybook/vue3-vite";
+import addonVis from "storybook-addon-vis";
 
 import App from "../src/components/App/App.vue";
 
@@ -8,16 +10,34 @@ import DocsTemplate from "./DocsTemplate.mdx";
 
 import "../src/index.css";
 
+let appCount = 0;
+
 setup((app) => {
+  // The docs page runs each story as its own app, so without a prefix `useId` repeats IDs and anchor names across stories.
+  app.config.idPrefix = `story${appCount++}`;
   app.component("Placeholder", Placeholder);
 });
 
-export default {
+export default definePreview({
+  addons: [
+    addonDocs(),
+    addonVitest(),
+    addonVis({
+      auto: {
+        light() {
+          document.documentElement.style.colorScheme = "light";
+        },
+        dark() {
+          document.documentElement.style.colorScheme = "dark";
+        },
+      },
+    }),
+  ],
   decorators: [
     () => ({
       components: { App },
       template: `
-        <App :toaster="null">
+        <App>
           <div data-vis-subject>
             <story />
           </div>
@@ -48,9 +68,9 @@ export default {
     docs: { page: DocsTemplate },
     options: {
       storySort: {
-        order: ["General", "Layout", "Element", "Form", "Toolbar", "Data", "Navigation", "Overlay"],
+        order: ["General", "Layout", "Element", "Form", "Data", "Navigation", "Overlay"],
       },
     },
   },
   tags: ["autodocs", "snapshot", "!dev"],
-} satisfies Preview;
+});

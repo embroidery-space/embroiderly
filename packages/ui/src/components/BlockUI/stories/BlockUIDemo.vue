@@ -16,7 +16,7 @@ defineProps<BlockUIProps>();
 #block-ui {
   padding: calc(var(--spacing) * 2);
 
-  [data-slot="mask"] {
+  [data-slot="block-ui-mask"] {
     border-radius: var(--radius-lg);
   }
 }

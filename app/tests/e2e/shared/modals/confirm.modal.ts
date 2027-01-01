@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Confirm Dialog_ modal. */
 export class ConfirmDialog extends BaseModal {
   constructor(title = "Unsaved Changes") {
-    super(`//div[@role="alertdialog"][.//h2[text()="${title}"]]`, { save: "Yes", cancel: "No" });
+    super(`//dialog[@role="alertdialog"][.//h2[text()="${title}"]]`, { save: "Yes", cancel: "No" });
   }
 
   /** ConfirmDialog cannot be opened directly. */

@@ -7,7 +7,7 @@ defineProps<SeparatorProps>();
 
 <template>
   <div id="separator-demo">
-    <Separator :orientation="orientation" :size="size" :decorative="decorative" />
+    <Separator :orientation="orientation" :decorative="decorative" />
   </div>
 </template>
 

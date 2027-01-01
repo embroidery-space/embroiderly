@@ -9,7 +9,7 @@
     "strictPropertyInitialization": false,
 
     "paths": {
-      "~storybook-utils/*": ["./.storybook/utils/*"]
+      "~storybook/*": ["./.storybook/*"]
     },
 
     "types": ["vite/client"]

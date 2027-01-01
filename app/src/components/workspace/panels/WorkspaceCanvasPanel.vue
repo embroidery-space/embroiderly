@@ -1,50 +1,30 @@
 <script setup lang="ts">
-import {
-  ButtonIcon,
-  Popover,
-  Separator,
-  SplitterPanel,
-  ToolToggle,
-  ToolToggleGroup,
-  useConfirm,
-  useForwardPropsEmits,
-} from "@embroiderly/ui";
-import type { SplitterPanelProps, SplitterPanelEmits, ToolToggleItem } from "@embroiderly/ui";
+import { ButtonIcon, Popover, Separator, SplitterPanel, Toggle, ToggleGroup, useConfirm } from "@embroiderly/ui";
+import type { ToggleGroupItem } from "@embroiderly/ui";
 
-import { computed, useTemplateRef, watch } from "vue";
+import { storeToRefs } from "pinia";
+import { computed } from "vue";
 
 import { CanvasLayers } from "~/components/canvas/";
 import { useI18n } from "~/composables/";
 import { DisplayMode } from "~/lib/pattern/";
 import { useEditorStateStore, usePatternStore } from "~/stores/";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspaceCanvasPanelProps extends SplitterPanelProps {}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspaceCanvasPanelEmits extends SplitterPanelEmits {}
-
-const props = defineProps<WorkspaceCanvasPanelProps>();
-const emits = defineEmits<WorkspaceCanvasPanelEmits>();
-
-const splitterPanelProps = useForwardPropsEmits(props, emits);
-
 const editorStateStore = useEditorStateStore();
 const patternStore = usePatternStore();
+
+const { canvasPanelCollapsed: collapsed } = storeToRefs(editorStateStore);
 
 const { fluent } = useI18n();
 const confirm = useConfirm();
 
-const panel = useTemplateRef("panel");
-
-const collapsed = computed(() => editorStateStore.canvasPanelCollapsed);
 const disabled = computed(() => patternStore.pattern.isNil);
 
 const displayMode = computed({
   get: () => (disabled.value ? undefined : patternStore.pattern.displayMode),
   set: patternStore.setDisplayMode,
 });
-const displayModeOptions = computed<ToolToggleItem[]>(() => [
+const displayModeOptions = computed<ToggleGroupItem[]>(() => [
   {
     icon: "stitch-mix",
     tooltip: collapsed.value ? fluent.$t("canvas-view-mix") : undefined,
@@ -93,17 +73,21 @@ async function handleRemoveLayer(index: number) {
     editorStateStore.selectedLayerIndex = patternStore.pattern.layers.positions[0]!;
   }
 }
-
-watch(collapsed, (value) => {
-  if (value) panel.value?.collapse();
-  else panel.value?.expand();
-});
 </script>
 
 <template>
-  <SplitterPanel ref="panel" v-bind="splitterPanelProps" tabindex="-1" :class="$style.panel">
+  <SplitterPanel
+    v-model:collapsed="collapsed"
+    collapsible
+    min-size="12rem"
+    :default-size="editorStateStore.canvasPanelSize"
+    collapsed-size="2.25rem"
+    tabindex="-1"
+    :class="$style.panel"
+    @resize="editorStateStore.canvasPanelSize = $event"
+  >
     <div :class="$style.root">
-      <ToolToggleGroup
+      <ToggleGroup
         v-model="displayMode"
         :items="displayModeOptions"
         :disabled="disabled"
@@ -114,7 +98,7 @@ watch(collapsed, (value) => {
 
       <Separator />
 
-      <ToolToggle
+      <Toggle
         v-model="showSymbols"
         shortcut="Shift+S"
         icon="symbols"
@@ -124,7 +108,7 @@ watch(collapsed, (value) => {
         :delay-duration="200"
         :tooltip-options="{ side: 'left' }"
       />
-      <ToolToggle
+      <Toggle
         v-model="showGrid"
         shortcut="Shift+G"
         icon="grid"
@@ -134,7 +118,7 @@ watch(collapsed, (value) => {
         :delay-duration="200"
         :tooltip-options="{ side: 'left' }"
       />
-      <ToolToggle
+      <Toggle
         v-model="showRulers"
         shortcut="Shift+R"
         icon="rulers"
@@ -167,7 +151,7 @@ watch(collapsed, (value) => {
             :icon="open ? 'close' : 'layers'"
             :disabled="disabled"
             :tooltip="$t('canvas-layers')"
-            side="left"
+            :tooltip-options="{ side: 'left' }"
           />
         </template>
 

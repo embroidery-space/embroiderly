@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ContextMenu, useToast } from "@embroiderly/ui";
-import type { ContextMenuItem, ToolSelectItem } from "@embroiderly/ui";
+import type { ContextMenuItem, SplitToggleItem } from "@embroiderly/ui";
 
 import { computed, useTemplateRef, watch } from "vue";
 
@@ -32,7 +32,7 @@ const canvasContextMenuOptions = computed<ContextMenuItem[][]>(() => {
   const { fullstitches, petitestitches, halfstitches, quarterstitches, linestitches, nodestitches, eraser, cursor } =
     useToolItems();
 
-  function toContextMenuItem(item: ToolSelectItem): ContextMenuItem {
+  function toContextMenuItem(item: SplitToggleItem): ContextMenuItem {
     return {
       icon: item.icon,
       label: item.label,

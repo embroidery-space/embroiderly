@@ -1,16 +1,9 @@
 <script setup lang="ts">
-import {
-  Button,
-  ButtonIcon,
-  ContextMenu,
-  DropdownMenu,
-  SplitterPanel,
-  useForwardPropsEmits,
-  useToast,
-} from "@embroiderly/ui";
-import type { ContextMenuItem, DropdownMenuItem, SplitterPanelProps, SplitterPanelEmits } from "@embroiderly/ui";
+import { Button, ButtonIcon, ContextMenu, DropdownMenu, SplitterPanel, useToast } from "@embroiderly/ui";
+import type { ContextMenuItem, DropdownMenuItem } from "@embroiderly/ui";
 
-import { computed, reactive, ref, useTemplateRef, watch } from "vue";
+import { storeToRefs } from "pinia";
+import { computed, reactive, ref, watch } from "vue";
 
 import { PaletteCatalog, PaletteDisplaySettings, PaletteList, PaletteListItem } from "~/components/palette/";
 import { StitchSymbols } from "~/components/symbols/";
@@ -18,28 +11,29 @@ import { useI18n } from "~/composables/";
 import { PaletteItem, PaletteSettings, SortPaletteBy, Symbol } from "~/lib/pattern/";
 import { PaletteMode, useEditorStateStore, usePatternStore } from "~/stores/";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspacePalettePanelProps extends SplitterPanelProps {}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface WorkspacePalettePanelEmits extends SplitterPanelEmits {}
-
-const props = defineProps<WorkspacePalettePanelProps>();
-const emits = defineEmits<WorkspacePalettePanelEmits>();
-
-const splitterPanelProps = useForwardPropsEmits(props, emits);
-
 const editorStateStore = useEditorStateStore();
 const patternStore = usePatternStore();
+
+const { palettePanelCollapsed: collapsed } = storeToRefs(editorStateStore);
 
 const { fluent } = useI18n();
 const toast = useToast();
 
-const panel = useTemplateRef("panel");
-
-const collapsed = computed(() => editorStateStore.palettePanelCollapsed);
 const disabled = computed(() => patternStore.pattern.isNil);
 const paletteIsEmpty = computed(() => patternStore.pattern.palette.length === 0);
+
+// The palette is mutated in place, so the children need a new array to notice a change.
+const paletteItems = computed(() => [...patternStore.pattern.palette.items]);
+const visualPaletteItems = computed(() => patternStore.pattern.palette.itemsInVisualOrder);
+const usedSymbols = computed(() =>
+  paletteItems.value
+    .filter((pi) => pi.symbol !== undefined)
+    .map((pi) => ({ codePoint: pi.symbol!.code, fontFamily: pi.symbol!.font })),
+);
+
+function getPaletteItemIndex(palitem: PaletteItem) {
+  return paletteItems.value.indexOf(palitem);
+}
 
 const sectionVisibility = reactive({
   paletteDisplaySettings: false,
@@ -254,6 +248,7 @@ const palettePanelsMenuOptions = computed<DropdownMenuItem[]>(() => [
   },
 ]);
 
+let collapsedBeforeEditing = false;
 watch(
   () => editorStateStore.paletteMode,
   async (value) => {
@@ -264,19 +259,16 @@ watch(
       await updatePaletteDisplaySettings();
 
       // Restore collapsed state when exiting editing mode.
-      if (editorStateStore.palettePanelCollapsed) panel.value?.collapse();
+      if (collapsedBeforeEditing) collapsed.value = true;
+      collapsedBeforeEditing = false;
     } else {
       // Forcibly expand the panel and open the palette catalog when entering editing mode.
-      panel.value?.expand();
+      collapsedBeforeEditing = collapsed.value;
+      collapsed.value = false;
       sectionVisibility.paletteCatalog = true;
     }
   },
 );
-
-watch(collapsed, (value) => {
-  if (value) panel.value?.collapse();
-  else panel.value?.expand();
-});
 
 function handleSetSymbol({ fontFamily, codePoint }: { fontFamily: string; codePoint: number }) {
   if (editorStateStore.selectedPaletteItemIndex === undefined) {
@@ -344,11 +336,15 @@ async function updatePaletteDisplaySettings() {
 
 <template>
   <SplitterPanel
-    ref="panel"
-    v-bind="splitterPanelProps"
+    v-model:collapsed="collapsed"
+    collapsible
+    min-size="12rem"
+    :default-size="editorStateStore.palettePanelSize"
+    collapsed-size="2.75rem"
     tabindex="-1"
     :class="[$style.panel, { [$style.editing]: editorStateStore.paletteMode === PaletteMode.Editing }]"
-    :style="{ overflow: collapsed ? undefined : 'visible clip' }"
+    :style="{ overflow: collapsed ? 'hidden' : 'visible clip' }"
+    @resize="editorStateStore.palettePanelSize = $event"
     @keydown.escape="editorStateStore.paletteMode = PaletteMode.Regular"
   >
     <ContextMenu
@@ -362,8 +358,8 @@ async function updatePaletteDisplaySettings() {
     >
       <PaletteList
         v-model="editorStateStore.selectedPaletteItemIndex"
-        :options="patternStore.pattern.palette.itemsInVisualOrder"
-        :option-value="(pi) => patternStore.pattern.palette.items.indexOf(pi)"
+        :options="visualPaletteItems"
+        :option-value="getPaletteItemIndex"
         :display-settings="effectiveDisplaySettings"
         :disabled="disabled"
         :draggable="editorStateStore.paletteMode === PaletteMode.Editing"
@@ -449,7 +445,7 @@ async function updatePaletteDisplaySettings() {
     <PaletteCatalog
       v-if="patternStore.pattern.palette && sectionVisibility.paletteCatalog"
       data-tour="add-color"
-      :palette="patternStore.pattern.palette.items"
+      :palette="paletteItems"
       :class="$style.section"
       @close="sectionVisibility.paletteCatalog = false"
       @add-palette-item="handleAddPaletteItem"
@@ -458,14 +454,7 @@ async function updatePaletteDisplaySettings() {
 
     <StitchSymbols
       v-if="patternStore.pattern.palette && sectionVisibility.stitchSymbols"
-      :symbols="
-        patternStore.pattern.palette.items
-          .filter((pi) => pi.symbol !== undefined)
-          .map((pi) => ({
-            codePoint: pi.symbol!.code,
-            fontFamily: pi.symbol!.font,
-          }))
-      "
+      :symbols="usedSymbols"
       :class="$style.section"
       @close="sectionVisibility.stitchSymbols = false"
       @set-symbol="handleSetSymbol"
@@ -496,7 +485,7 @@ async function updatePaletteDisplaySettings() {
   column-gap: calc(var(--spacing) * 1);
 }
 
-button.save[data-slot="base"] {
+button.save[data-slot="button"] {
   flex-grow: 1;
   justify-content: center;
 
@@ -518,7 +507,7 @@ button.save[data-slot="base"] {
   text-wrap: nowrap;
 }
 
-.rainbow > [data-slot="leading-icon"] {
+.rainbow > [data-slot="button-leading-icon"] {
   animation: var(--animate-rainbow-shine);
 }
 

@@ -448,6 +448,7 @@ palette-panel-menu = Меню палітри
 
 ## Palette toolbar.
 
+palette-toolbar = Інструменти
 palette-toolbar-eraser = Гумка
 palette-toolbar-cursor = Курсор
 
@@ -479,6 +480,7 @@ palette-ctx-menu-delete-all = Видалити всі
 
 palette-catalog = Кольори
 
+palette-catalog-select = Палітра
 palette-catalog-menu = Опції палітри
 palette-catalog-menu-import-palettes = Імпортувати палітри
 
@@ -509,6 +511,7 @@ stitch-symbols-usage = { $total ->
 }
 stitch-symbols-empty = Символи відсутні
 
+stitch-symbols-select = Шрифт символів
 stitch-symbols-menu = Опції символів
 stitch-symbols-menu-import-fonts = Імпортувати шрифти
 

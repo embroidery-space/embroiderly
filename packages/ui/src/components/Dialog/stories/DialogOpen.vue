@@ -1,39 +1,20 @@
 <script setup lang="ts">
-import Button from "../../Button/Button.vue";
-import Dialog from "../Dialog.vue";
-import type { DialogProps } from "../Dialog.vue";
+import DialogDemo from "./DialogDemo.vue";
 
 defineOptions({ inheritAttrs: false });
-defineProps<Pick<DialogProps, "title">>();
+defineProps<{ title: string }>();
 </script>
 
 <template>
   <div id="dialog-open">
-    <Dialog v-bind="$attrs" :title="title">
-      <Button label="Open Dialog" />
-
-      <template #body>
-        <Placeholder class="dialog-open-placeholder" />
-      </template>
-
-      <template #footer="{ close }">
-        <Button label="Cancel" color="neutral" variant="outline" @click="close" />
-        <Button label="Confirm" @click="close" />
-      </template>
-    </Dialog>
+    <DialogDemo v-bind="$attrs" :title="title" />
   </div>
 </template>
 
 <style>
 #dialog-open {
-  width: 100vw;
-  height: 100vh;
-}
-
-.dialog-open-placeholder {
-  display: inline-flex;
-
-  width: 100%;
-  height: calc(var(--spacing) * 48);
+  /* The snapshot area adds a padding of `1rem`, and a larger size would show the page's scrollbars. */
+  width: calc(100vw - 2rem);
+  height: calc(100vh - 2rem);
 }
 </style>

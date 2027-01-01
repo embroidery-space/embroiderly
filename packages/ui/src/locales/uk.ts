@@ -3,26 +3,12 @@ import type { Locale } from "./types.ts";
 export default Object.freeze<Locale>({
   name: "Українська",
   code: "uk",
-  dir: "ltr",
   messages: {
-    a11y: {
-      comboboxTrigger: "Показати варіанти",
-
-      editableInput: "Поле для редагування",
-
-      numberFieldRoleDescription: "Числове поле",
-      numberFieldIncrement: "Збільшити",
-      numberFieldDecrement: "Зменшити",
-
-      paginationLabel: "Пагінація",
-      paginationFirst: "Перша сторінка",
-      paginationPrev: "Попередня сторінка",
-      paginationNext: "Наступна сторінка",
-      paginationLast: "Остання сторінка",
-      paginationPage: "Сторінка {page}",
-
-      toastLabel: "Повідомлення",
-      toastViewportLabel: "Повідомлення ({hotkey})",
+    colorPicker: {
+      area: "Насиченість та яскравість",
+      saturation: "Насиченість",
+      brightness: "Яскравість",
+      hue: "Відтінок",
     },
     confirmDialog: {
       cancel: "Скасувати",
@@ -32,29 +18,42 @@ export default Object.freeze<Locale>({
     dialog: {
       close: "Закрити",
     },
+    editable: {
+      input: "Поле для редагування",
+    },
     filePicker: {
       chooseFile: "Вибрати файл",
     },
+    inputColor: {
+      picker: "Вибрати колір",
+    },
     inputDimensions: {
       lockAspectRatio: "Зафіксувати співвідношення сторін",
-      unlockAspectRatio: "Зняти фіксацію співвідношення сторін",
+    },
+    inputNumber: {
+      roleDescription: "Числове поле",
+      increment: "Збільшити",
+      decrement: "Зменшити",
     },
     inputTags: {
       deleteItem: "Видалити елемент",
     },
     listbox: {
-      search: "Пошук…",
       empty: "Немає елементів",
     },
-    select: {
-      search: "Пошук…",
-      noData: "Немає даних",
-      noMatches: "Збігів не знайдено",
+    pagination: {
+      label: "Пагінація",
+      first: "Перша сторінка",
+      prev: "Попередня сторінка",
+      next: "Наступна сторінка",
+      last: "Остання сторінка",
+      page: "Сторінка {page}",
     },
-    slider: {
-      thumb: "Повзунок",
+    splitToggle: {
+      menu: "Варіанти: {label}",
     },
     toast: {
+      region: "Повідомлення",
       close: "Закрити",
     },
   },

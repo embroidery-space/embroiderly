@@ -1,3 +1,4 @@
+import { clamp } from "es-toolkit";
 import { Container, Graphics, FederatedPointerEvent } from "pixi.js";
 import type { ContainerOptions, DestroyOptions } from "pixi.js";
 
@@ -104,7 +105,7 @@ export class Slider extends Container {
     return this.#value;
   }
   set value(value: number) {
-    const clampedValue = Math.max(this.#min, Math.min(this.#max, value));
+    const clampedValue = clamp(value, this.#min, this.#max);
     const steppedValue = this.snapToStep(clampedValue);
     if (this.#value !== steppedValue) {
       this.#value = steppedValue;
@@ -177,7 +178,7 @@ export class Slider extends Container {
     const localPos = this.toLocal(event.global);
     if (localPos.x < this.handle.x || localPos.x > this.handle.x + this.handle.width) {
       // If clicking on the track (not handle), jump to that position.
-      const progress = Math.max(0, Math.min(1, localPos.x / this.track.width));
+      const progress = clamp(localPos.x / this.track.width, 0, 1);
       const newValue = this.#min + progress * (this.#max - this.#min);
       this.value = newValue;
       this.emitChange();
@@ -191,7 +192,7 @@ export class Slider extends Container {
     event.stopPropagation();
 
     const localPos = this.toLocal(event.global);
-    const progress = Math.max(0, Math.min(1, localPos.x / this.track.width));
+    const progress = clamp(localPos.x / this.track.width, 0, 1);
     const newValue = this.#min + progress * (this.#max - this.#min);
 
     this.value = newValue;
@@ -216,7 +217,7 @@ export class Slider extends Container {
     if (this.#step <= 0) return value;
 
     const steppedValue = Math.round((value - this.#min) / this.#step) * this.#step + this.#min;
-    return Math.max(this.#min, Math.min(this.#max, steppedValue));
+    return clamp(steppedValue, this.#min, this.#max);
   }
 
   private emitUpdate() {

@@ -1,20 +1,16 @@
 <script setup lang="ts" generic="T extends TabsItem">
-import type { TabsRootProps } from "reka-ui";
-import { Tabs } from "reka-ui/namespaced";
+import { computed, useId, useTemplateRef, watch } from "vue";
+
+import { useRovingFocus } from "../../composables/useRovingFocus.ts";
 
 export interface TabsItem {
   label?: string;
   value?: string | number;
   slot?: string;
-  content?: string;
-  disabled?: boolean;
 }
 
-export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<
-  TabsRootProps<string | number>,
-  "defaultValue" | "activationMode" | "unmountOnHide"
-> {
-  /** The items to display as tabs. */
+export interface TabsProps<T extends TabsItem = TabsItem> {
+  /** The items to display as tabs. An item without a `value` gets its index as a string. */
   items?: T[];
 
   /**
@@ -24,10 +20,10 @@ export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<
   orientation?: "horizontal" | "vertical";
 
   /**
-   * The size of the tabs.
-   * @default "md"
+   * Whether a tab is selected as soon as it gets focus (`automatic`), or only on click, `Enter`, or `Space` (`manual`).
+   * @default "automatic"
    */
-  size?: "sm" | "md" | "lg";
+  activationMode?: "automatic" | "manual";
 
   /**
    * Whether to render tab content panels.
@@ -41,82 +37,109 @@ export interface TabsSlots<T extends TabsItem = TabsItem> {
   default?(props: { item: T; index: number }): any;
   trailing?(props: { item: T; index: number }): any;
   content?(props: { item: T; index: number }): any;
-  "list-leading"?(props?: object): any;
-  "list-trailing"?(props?: object): any;
   [key: string]: ((props: { item: T; index: number }) => any) | undefined;
 }
 
-const modelValue = defineModel<string | number>();
-withDefaults(defineProps<TabsProps<T>>(), {
-  defaultValue: "0",
-
+const modelValue = defineModel<string | number>({ default: "0" });
+const props = withDefaults(defineProps<TabsProps<T>>(), {
   orientation: "horizontal",
-  size: "md",
-
+  activationMode: "automatic",
   content: true,
-
-  unmountOnHide: true,
 });
 const slots = defineSlots<TabsSlots<T>>();
+
+const id = useId();
+
+const selectedIndex = computed(
+  () => props.items?.findIndex((item, index) => (item.value ?? String(index)) === modelValue.value) ?? -1,
+);
+
+const list = useTemplateRef("list");
+const { current, getTabindex, onFocusin, onKeydown } = useRovingFocus({
+  items: () => Array.from(list.value?.querySelectorAll<HTMLElement>(':scope > [role="tab"]') ?? []),
+  orientation: () => props.orientation,
+});
+
+/** The tab that `Tab` moves to: the selected one, or the first one. */
+const entryIndex = computed(() => Math.max(selectedIndex.value, 0));
+
+function resetTabStop() {
+  current.value = entryIndex.value;
+}
+watch([entryIndex, () => props.items?.length], resetTabStop, { immediate: true });
+
+function onTabFocus(item: T, index: number) {
+  if (props.activationMode === "automatic") modelValue.value = item.value ?? String(index);
+}
+
+function onFocusout(event: FocusEvent) {
+  if (!list.value?.contains(event.relatedTarget as Node | null)) resetTabStop();
+}
 </script>
 
 <template>
-  <Tabs.Root
-    v-model="modelValue"
-    :default-value="defaultValue"
-    :orientation="orientation"
-    :activation-mode="activationMode"
-    :unmount-on-hide="unmountOnHide"
-    data-slot="root"
-    :class="[$style.root, $style[`orientation-${orientation}`], $style[`size-${size}`]]"
-  >
-    <div data-slot="wrapper" :class="$style.wrapper">
-      <slot name="list-leading" />
+  <div data-slot="tabs" :class="[$style.tabs, $style[`orientation-${orientation}`]]">
+    <div
+      ref="list"
+      role="tablist"
+      :aria-orientation="orientation"
+      data-slot="tabs-list"
+      :class="$style.tabsList"
+      @focusin="onFocusin"
+      @focusout="onFocusout"
+      @keydown="onKeydown"
+    >
+      <div v-if="selectedIndex !== -1" aria-hidden="true" data-slot="tabs-indicator" :class="$style.tabsIndicator" />
 
-      <div data-slot="scroll" :class="$style.scroll">
-        <Tabs.List data-slot="list" :class="$style.list">
-          <Tabs.Indicator v-if="items?.length" data-slot="indicator" :class="$style.indicator" />
+      <button
+        v-for="(item, index) in items"
+        :id="`${id}-tab-${index}`"
+        :key="item.value ?? index"
+        type="button"
+        role="tab"
+        :aria-selected="index === selectedIndex"
+        :aria-controls="content ? `${id}-panel-${index}` : undefined"
+        :tabindex="getTabindex(index)"
+        data-slot="tabs-tab"
+        :class="$style.tabsTab"
+        @click="modelValue = item.value ?? String(index)"
+        @focus="onTabFocus(item, index)"
+      >
+        <slot name="leading" :item="item" :index="index" />
 
-          <Tabs.Trigger
-            v-for="(item, index) in items"
-            :key="index"
-            :value="item.value ?? String(index)"
-            :disabled="item.disabled"
-            data-slot="trigger"
-            :class="$style.trigger"
-          >
-            <slot name="leading" :item="item" :index="index" />
+        <span v-if="item.label || !!slots.default" data-slot="tabs-label" :class="$style.tabsLabel">
+          <slot :item="item" :index="index">{{ item.label }}</slot>
+        </span>
 
-            <span v-if="item.label || !!slots.default" data-slot="label" :class="$style.label">
-              <slot :item="item" :index="index">{{ item.label }}</slot>
-            </span>
-
-            <slot name="trailing" :item="item" :index="index" />
-          </Tabs.Trigger>
-        </Tabs.List>
-      </div>
-
-      <slot name="list-trailing" />
+        <slot name="trailing" :item="item" :index="index" />
+      </button>
     </div>
 
-    <template v-if="!!content">
-      <Tabs.Content
+    <template v-if="content">
+      <div
         v-for="(item, index) in items"
-        :key="index"
-        :value="item.value ?? String(index)"
-        data-slot="content"
-        :class="$style.content"
+        :id="`${id}-panel-${index}`"
+        :key="item.value ?? index"
+        role="tabpanel"
+        :aria-labelledby="`${id}-tab-${index}`"
+        :hidden="index !== selectedIndex"
+        tabindex="0"
+        data-slot="tabs-panel"
+        :class="$style.tabsPanel"
       >
-        <slot :name="(item.slot || 'content') as keyof TabsSlots" :item="item" :index="index">
-          {{ item.content }}
-        </slot>
-      </Tabs.Content>
+        <slot
+          v-if="index === selectedIndex"
+          :name="(item.slot || 'content') as keyof TabsSlots"
+          :item="item"
+          :index="index"
+        />
+      </div>
     </template>
-  </Tabs.Root>
+  </div>
 </template>
 
 <style module>
-.root {
+.tabs {
   display: flex;
   gap: calc(var(--spacing) * 2);
 
@@ -125,66 +148,46 @@ const slots = defineSlots<TabsSlots<T>>();
   }
 }
 
-.wrapper {
-  display: inline-flex;
-}
-
-.scroll {
-  overflow: auto;
-  flex-grow: 1;
-}
-
-.list {
+.tabs-list {
   position: relative;
 
-  overflow: hidden;
+  overflow: auto;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
 
-  width: 100%;
-  min-width: fit-content;
-  height: 100%;
-  min-height: fit-content;
   padding: calc(var(--spacing) * 1);
   border-radius: var(--radius-lg);
 
   background-color: var(--background-color-accented);
 
-  .orientation-vertical > * > * > & {
+  .orientation-vertical > & {
     flex-direction: column;
   }
 }
 
-.indicator {
-  position: absolute;
+.tabs-indicator {
+  pointer-events: none;
 
+  position: absolute;
+  top: anchor(top);
+  left: anchor(left);
+  position-anchor: --tabs-selected;
+
+  width: anchor-size(width);
+  height: anchor-size(height);
   border-radius: var(--radius-md);
 
   background-color: var(--background-color-inverted);
   box-shadow: var(--shadow-xs);
 
+  /* Engines that can't animate `anchor()` move the indicator at once. */
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
-  transition-property: translate, width, height;
-
-  .orientation-horizontal > * > * > * > & {
-    inset-block: calc(var(--spacing) * 1);
-    left: 0;
-    translate: var(--reka-tabs-indicator-position) 0;
-
-    width: var(--reka-tabs-indicator-size);
-  }
-
-  .orientation-vertical > * > * > * > & {
-    inset-inline: calc(var(--spacing) * 1);
-    top: 0;
-    translate: 0 var(--reka-tabs-indicator-position);
-
-    height: var(--reka-tabs-indicator-size);
-  }
+  transition-property: top, left, width, height;
 }
 
-.trigger {
+.tabs-tab {
   cursor: pointer;
 
   position: relative;
@@ -194,8 +197,11 @@ const slots = defineSlots<TabsSlots<T>>();
   gap: calc(var(--spacing) * 1.5);
   align-items: center;
 
+  padding-block: calc(var(--spacing) * 1.5);
+  padding-inline: calc(var(--spacing) * 2.5);
   border-radius: var(--radius-md);
 
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-color-muted);
 
@@ -203,50 +209,25 @@ const slots = defineSlots<TabsSlots<T>>();
     outline: 2px solid var(--border-color-inverted);
   }
 
-  &:disabled {
-    cursor: not-allowed;
+  &[aria-selected="true"] {
+    anchor-name: --tabs-selected;
 
-    opacity: 75%;
-  }
-
-  &[data-state="active"] {
     color: var(--text-color-inverted);
   }
 
-  .orientation-vertical > * > * > * > & {
+  .orientation-vertical > * > & {
     width: 100%;
-  }
-
-  .size-sm > * > * > * > & {
-    padding-block: calc(var(--spacing) * 1);
-    padding-inline: calc(var(--spacing) * 2);
-
-    font-size: var(--text-xs);
-  }
-
-  .size-md > * > * > * > & {
-    padding-block: calc(var(--spacing) * 1.5);
-    padding-inline: calc(var(--spacing) * 2.5);
-
-    font-size: var(--text-sm);
-  }
-
-  .size-lg > * > * > * > & {
-    padding-block: calc(var(--spacing) * 2);
-    padding-inline: calc(var(--spacing) * 3);
-
-    font-size: var(--text-base);
   }
 }
 
-.label {
+.tabs-label {
   overflow: hidden;
 
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.content {
+.tabs-panel {
   width: 100%;
 
   &:focus-visible {

@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _New Pattern_ modal. */
 export class PatternCreationModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="New Pattern"]]`, { save: "Create" });
+    super(`//dialog[.//h2[text()="New Pattern"]]`, { save: "Create" });
   }
 
   /** Opens the New Pattern modal by clicking File -> Create. */
@@ -20,7 +20,7 @@ export class PatternCreationModal extends BaseModal {
   /** Sets the fabric count (SPI - stitches per inch). */
   async setSpi(count: number) {
     await this.countSelect.click();
-    await $(`//div[@role="option" and normalize-space()="${count}"]`).click();
+    await $(`//li[@role="option" and normalize-space()="${count}"]`).click();
   }
 
   get kindSelect() {
@@ -30,7 +30,7 @@ export class PatternCreationModal extends BaseModal {
   /** Sets the fabric kind. */
   async setKind(kind: "Aida" | "Evenweave" | "Linen") {
     await this.kindSelect.click();
-    await $(`//div[@role="option" and normalize-space()="${kind}"]`).click();
+    await $(`//li[@role="option" and normalize-space()="${kind}"]`).click();
   }
 
   get unitRadioGroup() {
@@ -38,7 +38,7 @@ export class PatternCreationModal extends BaseModal {
   }
 
   getUnitRadio(unit: "stitches" | "inches" | "mm" = "stitches") {
-    return this.unitRadioGroup.$(`//button[@role="radio" and @aria-label="${unit}"]`);
+    return this.unitRadioGroup.$(`//input[@type="radio" and @id=//label[normalize-space()="${unit}"]/@for]`);
   }
 
   get widthInput() {
@@ -62,6 +62,6 @@ export class PatternCreationModal extends BaseModal {
 
   /** Selects a fabric color from the palette. */
   async selectColor(colorName: string) {
-    await this.colorsListbox.$(`//div[@role="option" and normalize-space()="${colorName}"]`).click();
+    await this.colorsListbox.$(`//li[@role="option" and normalize-space()="${colorName}"]`).click();
   }
 }

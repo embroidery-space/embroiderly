@@ -72,7 +72,7 @@ export default defineConfig({
     __TAURI__: isTauri,
   },
   resolve: {
-    dedupe: ["@vueuse/*", "reka-ui", "vue"],
+    dedupe: ["@vueuse/*", "vue"],
     alias: {
       "~": fileURLToPath(new URL("src", import.meta.url)),
       "~test-utils": fileURLToPath(new URL("tests/components/utils", import.meta.url)),
@@ -82,7 +82,6 @@ export default defineConfig({
   test: {
     bail: isCI ? 1 : 0,
     reporters: isCI ? ["verbose", "github-actions"] : ["verbose"],
-
     projects: [
       {
         test: {
@@ -109,13 +108,22 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: webdriverio(),
+            // Use the same versions as `packages/ui`, so that both packages share the downloads.
             instances: [
-              (() => {
-                if (process.platform === "win32") return { browser: "edge" };
-                if (process.platform === "linux") return { browser: "firefox" };
-                if (process.platform === "darwin") return { browser: "safari" };
-                throw new Error("Unsupported platform for browser testing");
-              })(),
+              {
+                browser: "chrome",
+                provider: webdriverio({
+                  capabilities: {
+                    browserVersion: "159.0.8154.112",
+                    // AppArmor on Ubuntu 23.10+ blocks the sandbox of a downloaded Chrome, so Chrome can't start on CI.
+                    "goog:chromeOptions": { args: isCI ? ["--no-sandbox"] : [] },
+                  },
+                }),
+              },
+              {
+                browser: "firefox",
+                provider: webdriverio({ capabilities: { browserVersion: "stable_162.0.1" } }),
+              },
             ],
             locators: { exact: false },
             commands,

@@ -64,8 +64,7 @@ class PatternEditorPage {
 
   /** Clicks the close button on a pattern tab by index (0-based). */
   async closeTab(index: number) {
-    // Each tab contains a nested button with a "close" icon.
-    await this.tabs[index].$(".//button").click();
+    await this.tabs[index].$('[data-testid="close-pattern"]').click();
   }
 
   /**

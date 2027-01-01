@@ -3,10 +3,16 @@ import Button from "../../Button/Button.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 
 defineOptions({ inheritAttrs: false });
+
+const open = defineModel<boolean>("open", { default: false });
+
+function show() {
+  open.value = true;
+}
 </script>
 
 <template>
-  <ConfirmDialog v-bind="$attrs">
-    <Button label="Open Confirm Dialog" />
-  </ConfirmDialog>
+  <Button label="Open Confirm Dialog" aria-haspopup="dialog" @click="show" />
+
+  <ConfirmDialog v-bind="$attrs" v-model:open="open" />
 </template>

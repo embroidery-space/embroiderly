@@ -31,104 +31,89 @@ const { fluent } = useI18n();
 const fontItems = computed<AssetTreeItem[]>(() => [
   {
     label: fluent.$t("pdf-export-assets-fonts"),
+    selectable: false,
     children: fonts.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("font", index, item.fileName);
-        },
+        onClick: () => removeAsset("font", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("font", {
+      onClick: () =>
+        addAssets("font", {
           id: filePicker.ids.font,
           types: filePicker.filters.font,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,
   },
   {
     label: fluent.$t("pdf-export-assets-images"),
+    selectable: false,
     children: images.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("image", index, item.fileName);
-        },
+        onClick: () => removeAsset("image", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("image", {
+      onClick: () =>
+        addAssets("image", {
           id: filePicker.ids.image,
           types: filePicker.filters.image,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,
   },
   {
     label: fluent.$t("pdf-export-assets-files"),
+    selectable: false,
     children: files.map((item, index) => ({
       label: item.fileName,
+      selectable: false,
       trailingButton: h(ButtonIcon, {
-        square: true,
         color: "neutral",
         variant: "ghost",
         size: "sm",
         icon: "trash",
         tooltip: fluent.$t("pdf-export-assets-remove-file"),
-        async onClick(e) {
-          e.stopPropagation();
-          await removeAsset("file", index, item.fileName);
-        },
+        onClick: () => removeAsset("file", index, item.fileName),
       }),
     })),
     trailingButton: h(ButtonIcon, {
-      square: true,
       color: "neutral",
       variant: "ghost",
       size: "sm",
       icon: "plus",
       tooltip: fluent.$t("pdf-export-assets-add-files"),
-      async onClick(e) {
-        e.stopPropagation();
-        await addAssets("file", {
+      onClick: () =>
+        addAssets("file", {
           id: filePicker.ids.other,
-        });
-      },
+        }),
     }),
     defaultExpanded: true,
     nested: true,
@@ -158,36 +143,10 @@ async function removeAsset(type: TypstAssetType, index: number, fileName: string
 
 <template>
   <AsideBlock :title="$t('pdf-export-assets')">
-    <Tree :items="fontItems" scroll :class="$style.tree">
+    <Tree :items="fontItems" scroll :aria-label="$t('pdf-export-assets')">
       <template #item-trailing="{ item }">
         <Component :is="item.trailingButton" />
       </template>
     </Tree>
   </AsideBlock>
 </template>
-
-<style module>
-/*
-  Disable hover and active states.
-  The tree isn't interactive in the regular sense.
-*/
-.tree [data-slot="item"] {
-  cursor: default;
-
-  &:focus-visible {
-    outline: none;
-  }
-
-  &[aria-selected="true"] {
-    background: none;
-  }
-
-  &[data-ancestor-selected] {
-    background: none;
-  }
-
-  &:hover {
-    background: none;
-  }
-}
-</style>

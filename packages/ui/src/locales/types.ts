@@ -1,32 +1,15 @@
 export interface Locale {
   name: string;
   code: string;
-  dir: Direction;
   messages: Messages;
 }
 
-export type Direction = "ltr" | "rtl";
-
 export type Messages = {
-  /** Accessible labels of the Reka UI primitives. */
-  a11y: {
-    comboboxTrigger: string;
-
-    editableInput: string;
-
-    numberFieldRoleDescription: string;
-    numberFieldIncrement: string;
-    numberFieldDecrement: string;
-
-    paginationLabel: string;
-    paginationFirst: string;
-    paginationPrev: string;
-    paginationNext: string;
-    paginationLast: string;
-    paginationPage: string;
-
-    toastLabel: string;
-    toastViewportLabel: string;
+  colorPicker: {
+    area: string;
+    saturation: string;
+    brightness: string;
+    hue: string;
   };
   confirmDialog: {
     cancel: string;
@@ -36,29 +19,42 @@ export type Messages = {
   dialog: {
     close: string;
   };
+  editable: {
+    input: string;
+  };
   filePicker: {
     chooseFile: string;
   };
+  inputColor: {
+    picker: string;
+  };
   inputDimensions: {
     lockAspectRatio: string;
-    unlockAspectRatio: string;
+  };
+  inputNumber: {
+    roleDescription: string;
+    increment: string;
+    decrement: string;
   };
   inputTags: {
     deleteItem: string;
   };
   listbox: {
-    search: string;
     empty: string;
   };
-  select: {
-    search: string;
-    noData: string;
-    noMatches: string;
+  pagination: {
+    label: string;
+    first: string;
+    prev: string;
+    next: string;
+    last: string;
+    page: string;
   };
-  slider: {
-    thumb: string;
+  splitToggle: {
+    menu: string;
   };
   toast: {
+    region: string;
     close: string;
   };
 };

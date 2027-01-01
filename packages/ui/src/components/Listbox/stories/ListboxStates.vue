@@ -7,8 +7,8 @@ defineProps<{ items: ListboxItem[] }>();
 
 <template>
   <div id="listbox-states">
-    <Listbox :items="items" />
-    <Listbox :items="items" disabled />
+    <Listbox :items="items" :model-value="items[1]" />
+    <Listbox :items="items" :model-value="items[1]" disabled />
     <Listbox :items="[]" />
   </div>
 </template>
@@ -18,7 +18,7 @@ defineProps<{ items: ListboxItem[] }>();
   display: flex;
   gap: calc(var(--spacing) * 4);
 
-  & > [data-slot="root"] {
+  & > [data-slot="listbox"] {
     width: calc(var(--spacing) * 40);
   }
 }

@@ -8,14 +8,14 @@ import {
   Progress,
   Splitter,
   SplitterPanel,
-  ToolToggleGroup,
-  ToolToggle,
+  ToggleGroup,
+  Toggle,
   useConfirm,
   useToast,
   Separator,
 } from "@embroiderly/ui";
 
-import { refAutoReset, useDebounceFn, useThrottleFn } from "@vueuse/core";
+import { refAutoReset, useDebounceFn, usePreferredDark, useThrottleFn } from "@vueuse/core";
 import { isEqual } from "es-toolkit";
 import { ref, computed, onMounted, onUnmounted, toRaw, watch, useTemplateRef } from "vue";
 
@@ -36,8 +36,6 @@ import type { TypstAssetType } from "./TypstAssets.vue";
 import TypstEditor from "./TypstEditor.vue";
 import TypstSettings from "./TypstSettings.vue";
 import TypstToolbar from "./TypstToolbar.vue";
-
-const open = defineModel<boolean>("open", { default: false });
 
 const patternStore = usePatternStore();
 const patternFileStore = usePatternFileStore();
@@ -64,25 +62,21 @@ const currentPage = ref(1);
 
 const currentSelection = ref("");
 
+const prefersDark = usePreferredDark();
 const isDark = computed(() => {
-  return settingsStore.ui.theme === "system"
-    ? window.matchMedia("(prefers-color-scheme: dark)").matches
-    : settingsStore.ui.theme === "dark";
+  return settingsStore.ui.theme === "system" ? prefersDark.value : settingsStore.ui.theme === "dark";
 });
 
-let forceClosing = false;
-watch(open, async (value) => {
-  if (value || forceClosing || !isDirty.value) return;
-
-  open.value = true; // Reka UI flips this to `false` on its own; revert immediately.
+/** Asks whether to save the unsaved changes, if there are any. */
+async function confirmClose() {
+  if (!isDirty.value) return true;
 
   const accepted = await confirm.open(fluent.$ta("pdf-export-unsaved-changes")).result;
-  if (accepted === undefined) return;
-  else if (accepted) await patternStore.updatePatternPdf(pdf.value);
+  if (accepted === undefined) return false;
+  if (accepted) await patternStore.updatePatternPdf(pdf.value);
 
-  forceClosing = true;
-  open.value = false;
-});
+  return true;
+}
 
 watch(
   () => pdf.value.template,
@@ -127,7 +121,7 @@ async function exportDocument() {
     const { output, diagnostics } = await service.export();
     if (output === null) {
       LoggerService.error(`Failed to export pattern as PDF: ${diagnostics}`);
-      toast.add({ color: "error", title: fluent.$t("pattern-export-failure"), duration: 3000 });
+      toast.add({ title: fluent.$t("pattern-export-failure"), color: "error" });
       return;
     }
 
@@ -141,7 +135,7 @@ async function exportDocument() {
     MetricsService.capturePatternExportedAsPdf();
   } catch (err) {
     LoggerService.error(`Failed to export pattern as PDF: ${err}`);
-    toast.add({ color: "error", title: fluent.$t("pattern-export-failure"), duration: 3000 });
+    toast.add({ title: fluent.$t("pattern-export-failure"), color: "error" });
   } finally {
     exportInProgress.value = false;
   }
@@ -158,7 +152,7 @@ async function saveTemplate() {
     templateSaved.value = true;
   } catch (err) {
     LoggerService.error(`Failed to save Typst template: ${err}`);
-    toast.add({ color: "error", duration: 3000, ...fluent.$ta("pdf-export-save-template-failed") });
+    toast.add({ ...fluent.$ta("pdf-export-save-template-failed"), color: "error" });
   } finally {
     saveInProgress.value = false;
   }
@@ -284,10 +278,10 @@ onUnmounted(() => service.destroy());
 </script>
 
 <template>
-  <Dialog v-model:open="open" fullscreen :dismissible="false" :title="$t('pdf-export')" :class="$style.dialog">
+  <Dialog fullscreen :dismissible="false" :title="$t('pdf-export')" :before-close="confirmClose" :class="$style.dialog">
     <template #body>
       <div :class="$style.aside">
-        <ToolToggle
+        <Toggle
           :model-value="typstEditorStateStore.activeAsideBlock === TypstEditorAsideBlock.Assets"
           icon="file-storage"
           :tooltip="$t('pdf-export-assets')"
@@ -297,9 +291,10 @@ onUnmounted(() => service.destroy());
 
         <Separator />
 
-        <ToolToggleGroup
+        <ToggleGroup
           v-model="typstEditorStateStore.viewMode"
           orientation="vertical"
+          :deselectable="false"
           :items="[
             {
               icon: 'code',
@@ -320,7 +315,7 @@ onUnmounted(() => service.destroy());
           :tooltip-options="{ side: 'right' }"
         />
 
-        <ToolToggle
+        <Toggle
           :model-value="typstEditorStateStore.activeAsideBlock === TypstEditorAsideBlock.Settings"
           icon="settings"
           :tooltip="$t('pdf-export-settings')"
@@ -377,8 +372,8 @@ onUnmounted(() => service.destroy());
         />
       </div>
 
-      <Splitter direction="horizontal" :class="$style.splitter">
-        <SplitterPanel v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Preview" :min-size="10">
+      <Splitter :class="$style.splitter">
+        <SplitterPanel v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Preview" fill min-size="10rem">
           <TypstEditor
             ref="typst-editor"
             v-model="pdf.template"
@@ -390,20 +385,20 @@ onUnmounted(() => service.destroy());
 
         <SplitterPanel
           v-show="typstEditorStateStore.viewMode !== TypstEditorViewMode.Code"
-          :min-size="10"
+          fill
+          min-size="10rem"
           :class="$style.previewPanel"
         >
           <BlockUI :blocked="previewInProgress" :class="$style.previewContent">
-            <Progress v-if="previewInProgress" size="sm" :class="$style.previewProgress" />
+            <Progress v-if="previewInProgress" :class="$style.previewProgress" />
             <canvas ref="canvas"></canvas>
           </BlockUI>
 
           <div :class="$style.previewFooter">
             <Pagination
               v-model:page="currentPage"
-              show-edges
               :total="totalPages"
-              :items-per-page="1"
+              :page-size="1"
               :class="$style.previewPagination"
             />
           </div>
@@ -414,7 +409,7 @@ onUnmounted(() => service.destroy());
 </template>
 
 <style module>
-.dialog[data-slot="content"] > [data-slot="body"] {
+.dialog[data-slot="dialog"] > [data-slot="dialog-body"] {
   display: grid;
   grid-template: "aside settings toolbar" auto "aside settings main" 1fr / auto auto 1fr;
 

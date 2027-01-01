@@ -10,7 +10,7 @@ import {
   InputFile,
   FormFieldSet,
   InputDimensions,
-  InputNumberSlider,
+  InputNumber,
   Progress,
   Separator,
   useToast,
@@ -69,7 +69,7 @@ async function loadImageFile(file: File) {
     imageImportOptions.patternSize = [Math.round(width * 0.1), Math.round(height * 0.1)];
   } catch (err) {
     LoggerService.error(`Failed to load image file: ${err}`);
-    toast.add({ color: "error", title: fluent.$t("error"), duration: 3000 });
+    toast.add({ title: fluent.$t("error"), color: "error" });
   }
 }
 
@@ -89,8 +89,8 @@ const imageImportOptions = reactive<Required<ImageImportOptions>>({
 });
 
 const patternSizeBounds = computed<{ width: ValueBounds; height: ValueBounds }>(() => {
-  const width = { min: 1, max: imageDimensions.value[1] };
-  const height = { min: 1, max: imageDimensions.value[0] };
+  const width = { min: 1, max: imageDimensions.value[0] };
+  const height = { min: 1, max: imageDimensions.value[1] };
   return { width, height };
 });
 const paletteSizeBounds = computed<ValueBounds>(() => {
@@ -176,8 +176,18 @@ onUnmounted(() => service.destroy());
             v-model:height="imageImportOptions.patternSize[1]"
             :width-field-options="{ label: $t('fabric-width') }"
             :height-field-options="{ label: $t('fabric-height') }"
-            :width-input-options="{ increment: false, decrement: false, ...patternSizeBounds.width }"
-            :height-input-options="{ increment: false, decrement: false, ...patternSizeBounds.height }"
+            :width-input-options="{
+              increment: false,
+              decrement: false,
+              formatOptions: { maximumFractionDigits: 0 },
+              ...patternSizeBounds.width,
+            }"
+            :height-input-options="{
+              increment: false,
+              decrement: false,
+              formatOptions: { maximumFractionDigits: 0 },
+              ...patternSizeBounds.height,
+            }"
             :aspect-ratio="imageDimensions[0] / imageDimensions[1]"
           />
 
@@ -190,17 +200,24 @@ onUnmounted(() => service.destroy());
           </FormField>
 
           <FormField :label="$t('image-import-palette-size')">
-            <InputNumberSlider v-model="imageImportOptions.paletteSize" v-bind="paletteSizeBounds" />
+            <InputNumber
+              v-model="imageImportOptions.paletteSize"
+              v-bind="paletteSizeBounds"
+              :increment="false"
+              :decrement="false"
+            />
           </FormField>
 
           <FormFieldSet :legend="$t('image-import-quant')" :class="$style.fieldset">
             <FormField :label="$t('image-import-quant-sampling')">
-              <InputNumberSlider
+              <InputNumber
                 v-model="imageImportOptions.quantization.samplingFactor"
                 :min="0"
                 :max="1"
                 :step="0.001"
                 :format-options="{ style: 'percent', maximumFractionDigits: 1 }"
+                :increment="false"
+                :decrement="false"
               />
             </FormField>
           </FormFieldSet>
@@ -209,21 +226,23 @@ onUnmounted(() => service.destroy());
             <Checkbox v-model="applyDithering" :label="$t('image-import-dither-enable')" />
 
             <FormField :label="$t('image-import-dither-error')">
-              <InputNumberSlider
+              <InputNumber
                 v-model="imageImportOptions.dithering!.errorDiffusion"
                 :min="0"
                 :max="1"
                 :step="0.001"
                 :format-options="{ style: 'percent', maximumFractionDigits: 1 }"
+                :increment="false"
+                :decrement="false"
               />
             </FormField>
           </FormFieldSet>
         </div>
 
-        <Separator decorative :orientation="isMobilePortrait ? 'horizontal' : 'vertical'" size="sm" />
+        <Separator decorative :orientation="isMobilePortrait ? 'horizontal' : 'vertical'" />
 
         <BlockUI ref="drop-zone" :blocked="importing || isOverDropZone" :class="$style.preview">
-          <Progress v-if="importing" size="sm" :class="$style.progress" />
+          <Progress v-if="importing" :class="$style.progress" />
 
           <PatternCanvas
             :pattern="preview?.pattern"
@@ -255,7 +274,7 @@ onUnmounted(() => service.destroy());
 </template>
 
 <style module>
-.dialog[data-slot="content"] > [data-slot="body"] {
+.dialog[data-slot="dialog"] > [data-slot="dialog-body"] {
   padding: 0;
 }
 
@@ -290,7 +309,7 @@ onUnmounted(() => service.destroy());
   }
 }
 
-.file[data-slot="base"] {
+.file[data-slot="input-file"] {
   width: 100%;
 }
 
@@ -311,7 +330,7 @@ onUnmounted(() => service.destroy());
   min-height: 0;
 }
 
-.progress[data-slot="base"] {
+.progress[data-slot="progress"] {
   position: absolute;
   top: 0;
 

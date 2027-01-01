@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Grid Properties_ modal. */
 export class GridModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="Grid Properties"]]`);
+    super(`//dialog[.//h2[text()="Grid Properties"]]`);
   }
 
   /** Opens the Grid Properties modal by clicking Pattern -> Grid Properties. */

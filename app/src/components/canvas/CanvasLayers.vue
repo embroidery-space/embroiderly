@@ -43,85 +43,90 @@ const layerItems = computed<LayerTreeItem[]>(() =>
       index: layer.index,
       label: layer.name,
       placeholder: fluent.$t("canvas-layers-placeholder", { index: layer.index + 1 }),
-      value: `layer-${layer.index}`,
+      value: layer.index,
       visible: visibility.visible,
       toggledVisibility: { ...visibility, visible: !visibility.visible },
       defaultExpanded: layer.index === 0,
-      onSelect() {
-        modelValue.value = layer.index;
-      },
       children: [
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-full-stitches"),
           value: `layer-${layer.index}-fullstitches`,
           icon: "stitch-full",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.fullstitchesVisible,
           toggledVisibility: { ...visibility, fullstitchesVisible: !visibility.fullstitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-petite-stitches"),
           value: `layer-${layer.index}-petitestitches`,
           icon: "stitch-petite",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.petitestitchesVisible,
           toggledVisibility: { ...visibility, petitestitchesVisible: !visibility.petitestitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-half-stitches"),
           value: `layer-${layer.index}-halfstitches`,
           icon: "stitch-half",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.halfstitchesVisible,
           toggledVisibility: { ...visibility, halfstitchesVisible: !visibility.halfstitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-quarter-stitches"),
           value: `layer-${layer.index}-quarterstitches`,
           icon: "stitch-quarter",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.quarterstitchesVisible,
           toggledVisibility: { ...visibility, quarterstitchesVisible: !visibility.quarterstitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-back-stitches"),
           value: `layer-${layer.index}-backstitches`,
           icon: "stitch-back",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.backstitchesVisible,
           toggledVisibility: { ...visibility, backstitchesVisible: !visibility.backstitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-straight-stitches"),
           value: `layer-${layer.index}-straightstitches`,
           icon: "stitch-straight",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.straightstitchesVisible,
           toggledVisibility: { ...visibility, straightstitchesVisible: !visibility.straightstitchesVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-french-knots"),
           value: `layer-${layer.index}-frenchknots`,
           icon: "stitch-french-knot",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.frenchknotsVisible,
           toggledVisibility: { ...visibility, frenchknotsVisible: !visibility.frenchknotsVisible },
-          disabled: !visibility.visible,
         },
         {
           index: layer.index,
           label: fluent.$t("canvas-layers-beads"),
           value: `layer-${layer.index}-beads`,
           icon: "stitch-bead",
+          selectable: false,
+          disabled: !visibility.visible,
           visible: visibility.beadsVisible,
           toggledVisibility: { ...visibility, beadsVisible: !visibility.beadsVisible },
-          disabled: !visibility.visible,
         },
       ],
     };
@@ -197,22 +202,14 @@ watchEffect(() => {
     </div>
 
     <ContextMenu :items="contextMenuItems" :disabled="disabled">
-      <Tree
-        :items="layerItems"
-        :default-value="selectedLayerItem"
-        scroll
-        :disabled="disabled"
-        selection-behavior="replace"
-      >
+      <Tree v-model="modelValue" :items="layerItems" scroll :disabled="disabled" :aria-label="$t('canvas-layers')">
         <template #item-label="{ item, level }">
           <Editable
             v-if="level === 1"
             :model-value="item.label"
             :placeholder="item.placeholder"
-            activation-mode="dblclick"
-            submit-mode="both"
             :class="$style.editable"
-            @submit="(value) => emits('renameLayer', item.index, value ?? '')"
+            @submit="(value) => emits('renameLayer', item.index, value)"
           />
           <span v-else :class="$style.label">{{ item.label }}</span>
         </template>

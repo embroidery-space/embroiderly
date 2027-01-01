@@ -6,6 +6,7 @@ import { defineComponent } from "vue";
 
 import { Layer } from "~/lib/pattern/";
 import { renderComponent } from "~test-utils/render-component.ts";
+import { rightClick } from "~test-utils/right-click.ts";
 import { withBidi } from "~test-utils/with-bidi.ts";
 
 import CanvasLayers from "./CanvasLayers.vue";
@@ -38,7 +39,6 @@ describe("CanvasLayers", () => {
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Quarter Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Back Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Straight Stitches" })).toBeVisible();
-    await expect.element(screen.getByRole("treeitem", { level: 2, name: "Special Stitches" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "French Knots" })).toBeVisible();
     await expect.element(screen.getByRole("treeitem", { level: 2, name: "Beads" })).toBeVisible();
   });
@@ -113,6 +113,42 @@ describe("CanvasLayers", () => {
     expect(onUpdateModelValue).toHaveBeenCalledWith(1);
   });
 
+  test("selection follows the current layer when it changes from outside", async () => {
+    const screen = await renderComponent(CanvasLayersWrapper, {
+      props: { modelValue: 0, layers: [new Layer(0, { name: "Layer A" }), new Layer(1, { name: "Layer B" })] },
+    });
+
+    const layerA = screen.getByRole("treeitem", { name: "Layer A" });
+    const layerB = screen.getByRole("treeitem", { name: "Layer B" });
+    await expect.element(layerA).toHaveAttribute("aria-selected", "true");
+
+    await screen.rerender({ modelValue: 1 });
+
+    await expect.element(layerA).toHaveAttribute("aria-selected", "false");
+    await expect.element(layerB).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("clicking a stitch layer selects its parent layer", async () => {
+    const onUpdateModelValue = vi.fn();
+
+    const screen = await renderComponent(CanvasLayersWrapper, {
+      props: {
+        modelValue: 1,
+        layers: [new Layer(0, { name: "Layer A" }), new Layer(1, { name: "Layer B" })],
+        "onUpdate:modelValue": onUpdateModelValue,
+      },
+    });
+
+    // Only the first layer is expanded initially.
+    const fullStitches = screen.getByRole("treeitem", { name: "Full Stitches", exact: true });
+    await expect.element(fullStitches).not.toHaveAttribute("aria-selected");
+
+    await userEvent.click(fullStitches);
+
+    expect(onUpdateModelValue).toHaveBeenCalledTimes(1);
+    expect(onUpdateModelValue).toHaveBeenCalledWith(0);
+  });
+
   test("clicking layer visibility button emits toggleLayerVisibility event with layer visibility flipped", async () => {
     const onToggleLayerVisibility = vi.fn();
 
@@ -120,8 +156,8 @@ describe("CanvasLayers", () => {
       props: { modelValue: 0, layers: [new Layer(0, { name: "Layer A" })], onToggleLayerVisibility },
     });
 
-    // The second button in the layer element is the visibility toggle button.
-    await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").nth(1));
+    // The first button in the layer element is its own visibility toggle button, and the others belong to the stitch layers.
+    await userEvent.click(screen.getByRole("treeitem", { name: "Layer A" }).getByRole("button").first());
 
     expect(onToggleLayerVisibility).toHaveBeenCalledTimes(1);
     expect(onToggleLayerVisibility).toHaveBeenCalledWith(0, {
@@ -144,8 +180,6 @@ describe("CanvasLayers", () => {
       props: { modelValue: 0, layers: [new Layer(0)], onToggleLayerVisibility },
     });
 
-    // In stitch layers, there are no chevron buttons for expanding/collapsing layers.
-    // Therefore, there is only one button which is the visibility toggle button.
     await userEvent.click(screen.getByRole("treeitem", { name: "Full Stitches", exact: true }).getByRole("button"));
 
     expect(onToggleLayerVisibility).toHaveBeenCalledTimes(1);
@@ -198,8 +232,8 @@ describe("CanvasLayers", () => {
     // Now, in the editing mode, the input is visible.
     await expect.element(input).toBeVisible();
 
-    await userEvent.fill(input, "My Awesome Layer");
-    await userEvent.keyboard("{Enter}");
+    // Type over the selected text: `userEvent.fill` blurs the input after clearing it, and the blur submits the edit, so the editor closes before the text is typed.
+    await userEvent.keyboard("My Awesome Layer{Enter}");
 
     expect(onRenameLayer).toHaveBeenCalledTimes(1);
     expect(onRenameLayer).toHaveBeenCalledWith(0, "My Awesome Layer");
@@ -211,11 +245,21 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menu")).toBeVisible();
       await expect.element(screen.getByRole("menuitem", { name: "Add Layer" })).toBeVisible();
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).toBeVisible();
+    });
+
+    test("the menu stays open after the right mouse button is released", async () => {
+      const screen = await renderComponent(CanvasLayersWrapper, {
+        props: { modelValue: 0, layers: [new Layer(0)] },
+      });
+
+      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+
+      await expect.element(screen.getByRole("menuitem", { name: "Add Layer" })).toBeVisible();
     });
 
     test("remove item is disabled with a single layer", async () => {
@@ -223,7 +267,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).toBeDisabled();
     });
@@ -233,7 +277,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0), new Layer(1)] },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
 
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).not.toBeDisabled();
     });
@@ -245,7 +289,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 0, layers: [new Layer(0)], onAddLayer },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Add Layer" }));
 
       expect(onAddLayer).toHaveBeenCalledTimes(1);
@@ -258,7 +302,7 @@ describe("CanvasLayers", () => {
         props: { modelValue: 1, layers: [new Layer(0), new Layer(1)], onRemoveLayer },
       });
 
-      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+      rightClick(screen.getByRole("tree"));
       await userEvent.click(screen.getByRole("menuitem", { name: "Remove Layer" }));
 
       expect(onRemoveLayer).toHaveBeenCalledTimes(1);

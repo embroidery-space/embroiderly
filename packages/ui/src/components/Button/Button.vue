@@ -1,22 +1,32 @@
 <script setup lang="ts">
-import { Primitive } from "reka-ui";
 import { computed, ref } from "vue";
 
-import { useComponentIcons } from "../../composables/useComponentIcons.ts";
-import type { UseComponentIconsProps } from "../../composables/useComponentIcons.ts";
 import { getLinkRel, isExternalHref } from "../../utils/link.ts";
+import type { LinkTarget } from "../../utils/link.ts";
 import Icon from "../Icon/Icon.vue";
 
-export interface ButtonProps extends UseComponentIconsProps {
+export interface ButtonProps {
   /** The text label of the button. */
   label?: string;
+
+  /** The icon before the label. The loading spinner replaces it. */
+  icon?: string;
+  /**
+   * The icon after the label.
+   * @default "link-external" for external links, unless the button is `square`
+   */
+  trailingIcon?: string;
 
   /** The URL to navigate to; renders the button as an `<a>` element. */
   href?: string;
   /** The target attribute for anchor buttons. */
-  target?: "_self" | "_blank" | "_parent" | "_top" | (string & {});
-  /** Overrides the auto-computed rel attribute for anchor buttons. */
-  rel?: string;
+  target?: LinkTarget;
+
+  /**
+   * The type of the native `<button>`. Ignored for anchor buttons.
+   * @default "button"
+   */
+  type?: "button" | "submit" | "reset";
 
   /**
    * The color scheme of the button.
@@ -34,10 +44,12 @@ export interface ButtonProps extends UseComponentIconsProps {
    */
   size?: "sm" | "md" | "lg";
 
+  /** Whether to show a loading spinner before the label. */
+  loading?: boolean;
   /** Set loading state automatically based on the `@click` promise state. */
   loadingAuto?: boolean;
 
-  /** Whether the button is disabled. */
+  /** Whether the button is disabled. Has no effect on anchor buttons. */
   disabled?: boolean;
   /** Render the button with equal padding on all sides. */
   square?: boolean;
@@ -46,12 +58,12 @@ export interface ButtonProps extends UseComponentIconsProps {
 }
 
 export interface ButtonSlots {
-  leading(): any;
   default(): any;
-  trailing(): any;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
+  type: "button",
+
   color: "primary",
   variant: "solid",
   size: "md",
@@ -60,9 +72,10 @@ defineSlots<ButtonSlots>();
 
 const loadingAutoState = ref(false);
 const isLoading = computed(() => props.loading || (props.loadingAuto && loadingAutoState.value));
+const isInactive = computed(() => props.disabled || isLoading.value);
 
 async function onClickWrapper(event: MouseEvent) {
-  if (props.disabled || isLoading.value) return;
+  if (isInactive.value) return;
   loadingAutoState.value = true;
   try {
     const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick];
@@ -72,34 +85,24 @@ async function onClickWrapper(event: MouseEvent) {
   }
 }
 
-const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(
-  computed(() => ({
-    ...props,
-    loading: isLoading.value,
-    trailingIcon: props.trailingIcon
-      ? props.trailingIcon
-      : !props.trailing && isExternalHref(props.href)
-        ? "link-external"
-        : undefined,
-  })),
-);
-
-const isLeadingSpinning = computed(() => isLoading.value && isLeading.value);
-const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value && isTrailing.value);
+const leadingIcon = computed(() => (isLoading.value ? "loader-circle" : props.icon));
+const trailingIcon = computed(() => {
+  if (props.trailingIcon) return props.trailingIcon;
+  return !props.square && isExternalHref(props.href) ? "link-external" : undefined;
+});
 </script>
 
 <template>
-  <Primitive
-    :as="props.href ? 'a' : 'button'"
-    :href="props.href && !(props.disabled || isLoading) ? props.href : undefined"
-    :target="props.href ? target : undefined"
-    :rel="getLinkRel({ href: props.href, rel: props.rel })"
-    :disabled="!props.href ? disabled || isLoading : undefined"
-    :aria-disabled="disabled || isLoading"
-    :tabindex="(disabled || isLoading) && props.href ? -1 : undefined"
-    data-slot="base"
+  <component
+    :is="href ? 'a' : 'button'"
+    :type="!href ? type : undefined"
+    :disabled="!href ? isInactive : undefined"
+    :href="href"
+    :target="href ? target : undefined"
+    :rel="getLinkRel(href)"
+    data-slot="button"
     :class="[
-      $style.base,
+      $style.button,
       $style[`color-${color}`],
       $style[`variant-${variant}`],
       $style[`size-${size}`],
@@ -107,34 +110,30 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
     ]"
     @click="onClickWrapper"
   >
-    <slot name="leading">
-      <Icon
-        v-if="isLeading && leadingIconName"
-        aria-hidden="true"
-        :name="leadingIconName"
-        data-slot="leading-icon"
-        :class="[$style.leadingIcon, { [$style.loading]: isLeadingSpinning }]"
-      />
-    </slot>
+    <Icon
+      v-if="leadingIcon"
+      aria-hidden="true"
+      :name="leadingIcon"
+      data-slot="button-leading-icon"
+      :class="[$style.leadingIcon, { [$style.loading]: isLoading }]"
+    />
 
     <slot>
-      <span v-if="label" data-slot="label" :class="$style.label">{{ label }}</span>
+      <span v-if="label" data-slot="button-label" :class="$style.label">{{ label }}</span>
     </slot>
 
-    <slot name="trailing">
-      <Icon
-        v-if="isTrailing && trailingIconName"
-        aria-hidden="true"
-        :name="trailingIconName"
-        data-slot="trailing-icon"
-        :class="[$style.trailingIcon, { [$style.loading]: isTrailingSpinning }]"
-      />
-    </slot>
-  </Primitive>
+    <Icon
+      v-if="trailingIcon"
+      aria-hidden="true"
+      :name="trailingIcon"
+      data-slot="button-trailing-icon"
+      :class="$style.trailingIcon"
+    />
+  </component>
 </template>
 
 <style module>
-.base {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -154,8 +153,7 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
     outline-offset: 2px;
   }
 
-  &:disabled,
-  &[aria-disabled="true"] {
+  &:disabled {
     cursor: not-allowed;
 
     opacity: 75%;
@@ -178,8 +176,7 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
       background-color: color-mix(in oklab, var(--color-primary) 75%, transparent);
     }
 
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: var(--color-primary);
     }
   }
@@ -201,8 +198,7 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
       background-color: color-mix(in oklab, var(--background-color-inverted) 90%, transparent);
     }
 
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: var(--background-color-inverted);
     }
   }
@@ -340,8 +336,7 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
   /* Outweighs the hover and active backgrounds of the ghost color variants. */
   &.variant-ghost.color-primary,
   &.variant-ghost.color-neutral {
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
       background-color: transparent;
     }
   }
@@ -422,10 +417,6 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
 .trailing-icon {
   flex-shrink: 0;
 
-  &.loading {
-    animation: var(--animate-spin);
-  }
-
   .size-sm > & {
     width: calc(var(--spacing) * 3);
     height: calc(var(--spacing) * 3);
@@ -440,6 +431,10 @@ const isTrailingSpinning = computed(() => isLoading.value && !isLeading.value &&
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
   }
+}
+
+.leading-icon.loading {
+  animation: var(--animate-spin);
 }
 
 .label {

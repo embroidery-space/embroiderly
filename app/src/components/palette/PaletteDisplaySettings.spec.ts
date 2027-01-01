@@ -78,6 +78,7 @@ describe("PaletteDisplaySettings", () => {
     });
 
     await userEvent.fill(screen.getByRole("spinbutton", { name: "Number of columns" }), "1");
+    await userEvent.keyboard("{Enter}");
 
     expect(onUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ columnsNumber: 1 }));
   });

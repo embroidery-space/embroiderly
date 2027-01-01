@@ -55,11 +55,12 @@ describe("PaletteListItem", () => {
     });
     const swatch = getSwatch(screen);
 
-    expect(swatch.style.getPropertyValue("outline-color")).toBe("transparent");
+    const TRANSPARENT = "rgba(0, 0, 0, 0)";
+    expect(getComputedStyle(swatch).outlineColor).toBe(TRANSPARENT);
 
     await screen.rerender({ selected: true });
 
-    expect(swatch.style.getPropertyValue("outline-color")).toBe("contrast-color(var(--palitem-color))");
+    await expect.poll(() => getComputedStyle(swatch).outlineColor).not.toBe(TRANSPARENT);
   });
 
   test("renders the composed title when colorOnly is false", async () => {
@@ -83,9 +84,7 @@ describe("PaletteListItem", () => {
 
     await userEvent.hover(getSwatch(screen));
 
-    await expect
-      .element(page.getByRole("tooltip", { name: TEST_PALITEM.getTitle(), includeHidden: true }))
-      .toBeInTheDocument();
+    await expect.element(page.getByRole("tooltip", { name: TEST_PALITEM.getTitle() })).toBeVisible();
   });
 
   test("renders the default slot content before the title", async () => {

@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { Dialog } from "reka-ui/namespaced";
-import { toRef, useTemplateRef } from "vue";
+import { useId, useTemplateRef } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
-import { usePortal } from "../../composables/usePortal.ts";
+import { useModalDialog } from "../../composables/useModalDialog.ts";
 import Button from "../Button/Button.vue";
 
 export interface DialogProps {
@@ -13,7 +12,7 @@ export interface DialogProps {
   description?: string;
 
   /**
-   * Whether the dialog can be dismissed via close button, clicking outside, or pressing Escape.
+   * Whether a click outside the dialog and `Esc` close it. The close button always does.
    * @default true
    */
   dismissible?: boolean;
@@ -24,23 +23,22 @@ export interface DialogProps {
   fullscreen?: boolean;
 
   /**
-   * Render the dialog in a portal.
-   * @default true
+   * Called when the user closes the dialog with the close button, a click outside, or `Esc`.
+   * The dialog stays open if it returns `false`.
+   * The `close` function of the slots and `v-model:open` skip it.
    */
-  portal?: boolean | string | HTMLElement;
+  beforeClose?: () => boolean | Promise<boolean>;
 }
 
 export interface DialogEmits {
   close: [value?: unknown];
-  "after:enter": [];
+  /** The dialog is closed and its exit animation is over. */
   "after:leave": [];
 }
 
 export interface DialogSlots {
-  default(props: { open: boolean }): any;
   body(props: { close: (value?: unknown) => void }): any;
   footer(props: { close: (value?: unknown) => void }): any;
-  close?(props: { close: (value?: unknown) => void }): any;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -49,191 +47,174 @@ const open = defineModel<boolean>("open", { default: false });
 const props = withDefaults(defineProps<DialogProps>(), {
   dismissible: true,
   fullscreen: false,
-
-  portal: true,
 });
 const emit = defineEmits<DialogEmits>();
 const slots = defineSlots<DialogSlots>();
 
-const portalProps = usePortal(toRef(() => props.portal));
-
 const locale = useLocale();
+
+const titleId = useId();
+const descriptionId = useId();
+
+const contentRef = useTemplateRef<HTMLDialogElement>("content");
+
+const { rendered, dialogListeners } = useModalDialog({
+  dialog: contentRef,
+  open,
+  onCloseRequest: dismiss,
+  onAfterLeave: () => emit("after:leave"),
+});
 
 function close(value?: unknown) {
   emit("close", value);
   open.value = false;
 }
 
-const contentRef = useTemplateRef("content");
+let isCheckingClose = false;
+async function requestClose() {
+  // The buttons still react to clicks during the exit animation.
+  if (isCheckingClose || !open.value) return;
+
+  isCheckingClose = true;
+  try {
+    if (!props.beforeClose || (await props.beforeClose())) close();
+  } finally {
+    isCheckingClose = false;
+  }
+}
+
+function dismiss() {
+  if (props.dismissible) void requestClose();
+}
+
+// The dialog's children cover it completely, so only an event on the backdrop has the dialog itself as the target.
+// A press that starts inside, such as a text selection, and ends on the backdrop also fires `click` on the dialog.
+let isBackdropPressed = false;
+function onPointerdown(event: PointerEvent) {
+  isBackdropPressed = event.target === event.currentTarget;
+}
+function onClick(event: MouseEvent) {
+  if (isBackdropPressed && event.target === event.currentTarget) dismiss();
+}
+
 defineExpose({ contentRef });
 </script>
 
 <template>
-  <Dialog.Root v-model:open="open" modal>
-    <Dialog.Trigger as-child>
-      <slot :open="open" />
-    </Dialog.Trigger>
-
-    <Dialog.Portal v-bind="portalProps">
-      <Dialog.Overlay data-slot="overlay" :class="$style.overlay" />
-
-      <Dialog.Content
-        ref="content"
-        v-bind="$attrs"
-        :aria-describedby="description ? undefined : ''"
-        data-slot="content"
-        :class="[$style.content, { [$style.fullscreen]: fullscreen }]"
-        @pointer-down-outside="!dismissible && $event.preventDefault()"
-        @interact-outside="!dismissible && $event.preventDefault()"
-        @escape-key-down="!dismissible && $event.preventDefault()"
-        @after-enter="emit('after:enter')"
-        @after-leave="emit('after:leave')"
-      >
-        <header data-slot="header" :class="$style.header">
-          <div :class="$style.heading">
-            <Dialog.Title data-slot="title" :class="$style.title">
-              {{ title }}
-            </Dialog.Title>
-
-            <Dialog.Description v-if="description" data-slot="description" :class="$style.description">
-              {{ description }}
-            </Dialog.Description>
-          </div>
-
-          <Dialog.Close as-child>
-            <slot name="close" :close="close">
-              <Button
-                icon="close"
-                color="neutral"
-                variant="ghost"
-                size="md"
-                square
-                :aria-label="locale.messages.dialog.close"
-                data-slot="close"
-                :class="$style.close"
-              />
-            </slot>
-          </Dialog.Close>
-        </header>
-
-        <div data-slot="body" :class="$style.body">
-          <slot name="body" :close="close" />
+  <!-- The dialog renders in `body`, so that its key presses don't reach the app's shortcuts. -->
+  <Teleport to="body">
+    <dialog
+      v-if="rendered"
+      ref="content"
+      v-bind="$attrs"
+      :aria-labelledby="titleId"
+      :aria-describedby="description ? descriptionId : undefined"
+      data-slot="dialog"
+      :class="[$style.dialog, { [$style.fullscreen]: fullscreen }]"
+      v-on="dialogListeners"
+      @pointerdown="onPointerdown"
+      @click="onClick"
+    >
+      <header data-slot="dialog-header" :class="$style.dialogHeader">
+        <div data-slot="dialog-heading" :class="$style.dialogHeading">
+          <h2 :id="titleId" data-slot="dialog-title" :class="$style.dialogTitle">{{ title }}</h2>
+          <p v-if="description" :id="descriptionId" data-slot="dialog-description" :class="$style.dialogDescription">
+            {{ description }}
+          </p>
         </div>
 
-        <footer v-if="slots.footer" data-slot="footer" :class="$style.footer">
-          <slot name="footer" :close="close" />
-        </footer>
-      </Dialog.Content>
-    </Dialog.Portal>
-  </Dialog.Root>
+        <Button
+          icon="close"
+          color="neutral"
+          variant="ghost"
+          size="md"
+          square
+          :aria-label="locale.messages.dialog.close"
+          data-slot="dialog-close"
+          :class="$style.dialogClose"
+          @click="requestClose"
+        />
+      </header>
+
+      <div data-slot="dialog-body" :class="$style.dialogBody">
+        <slot name="body" :close="close" />
+      </div>
+
+      <footer v-if="slots.footer" data-slot="dialog-footer" :class="$style.dialogFooter">
+        <slot name="footer" :close="close" />
+      </footer>
+    </dialog>
+  </Teleport>
 </template>
 
 <style module>
-.overlay {
-  position: fixed;
-  inset: 0;
+.dialog {
+  composes: modal from "../../styles/modules/modal.css";
 
-  background-color: color-mix(in oklab, var(--background-color-elevated) 75%, transparent);
-
-  &[data-state="closed"] {
-    animation: global(fade-out) 200ms ease-in;
-  }
-
-  &[data-state="open"] {
-    animation: global(fade-in) 200ms ease-out;
-  }
-}
-
-.content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-
-  display: grid;
   grid-template-rows: auto 1fr auto;
 
   width: var(--container-lg);
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: var(--radius-lg);
 
-  background-color: var(--background-color-default);
-  box-shadow:
-    0 0 0 1px var(--border-color-default),
-    var(--shadow-lg);
+  /* `display` on the closed dialog would override the `display: none` of a closed `<dialog>`. */
+  &[open] {
+    display: grid;
+  }
 
   &.fullscreen {
-    inset: 0;
-    translate: none;
-
-    width: auto;
+    width: 100%;
     max-width: none;
+    height: 100%;
     max-height: none;
     border-radius: 0;
 
     box-shadow: none;
   }
-
-  &:focus {
-    outline-style: none;
-  }
-
-  &[data-state="closed"] {
-    animation: global(scale-out) 200ms ease-in;
-  }
-
-  &[data-state="open"] {
-    animation: global(scale-in) 200ms ease-out;
-  }
-
-  & > :not(:last-child) {
-    border-bottom: 1px solid var(--border-color-default);
-  }
 }
 
-.header {
+.dialog-header {
   display: flex;
   gap: calc(var(--spacing) * 1.5);
   align-items: center;
 
   min-height: calc(var(--spacing) * 14);
   padding: calc(var(--spacing) * 4);
+  border-bottom: 1px solid var(--border-color-default);
 }
 
-.heading {
+.dialog-heading {
   flex: 1;
 }
 
-.title {
+.dialog-title {
   font-weight: 600;
 }
 
-.description {
+.dialog-description {
   margin-top: calc(var(--spacing) * 1);
 
   font-size: var(--text-sm);
   color: var(--text-color-muted);
 }
 
-.close {
+.dialog-close {
   position: absolute;
   inset-inline-end: calc(var(--spacing) * 4);
   top: calc(var(--spacing) * 4);
 }
 
-.body {
+.dialog-body {
   overflow-y: auto;
 
   padding: calc(var(--spacing) * 4);
 }
 
-.footer {
+.dialog-footer {
   display: flex;
   gap: calc(var(--spacing) * 1.5);
   align-items: center;
   justify-content: flex-end;
 
   padding: calc(var(--spacing) * 4);
+  border-top: 1px solid var(--border-color-default);
 }
 </style>

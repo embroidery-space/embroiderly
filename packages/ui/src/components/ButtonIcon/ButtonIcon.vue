@@ -8,16 +8,14 @@ import Tooltip from "../Tooltip/Tooltip.vue";
 import type { TooltipProps } from "../Tooltip/Tooltip.vue";
 
 export interface ButtonIconProps
-  extends
-    Omit<ButtonProps, "label" | "leadingIcon" | "trailingIcon" | "leading" | "trailing" | "square">,
-    Pick<TooltipProps, "delayDuration" | "shortcut"> {
+  extends Omit<ButtonProps, "label" | "trailingIcon" | "square">, Pick<TooltipProps, "delayDuration" | "shortcut"> {
   /** The icon to display. */
   icon: string;
   /** The tooltip text. */
   tooltip: string;
 
   /** Additional options for the tooltip. */
-  tooltipOptions?: Omit<TooltipProps, "text" | "disabled" | "delayDuration">;
+  tooltipOptions?: Pick<TooltipProps, "side" | "align">;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -25,8 +23,8 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<ButtonIconProps>();
 const buttonProps = computed<Partial<ButtonProps>>(() => ({
   href: props.href,
-  target: props.href,
-  rel: props.rel,
+  target: props.target,
+  type: props.type,
 
   icon: props.icon,
 
@@ -35,9 +33,8 @@ const buttonProps = computed<Partial<ButtonProps>>(() => ({
   size: props.size,
 
   loading: props.loading,
+  loadingAuto: props.loadingAuto,
   disabled: props.disabled,
-
-  loadingIcon: props.loadingIcon,
 
   onClick: props.onClick,
 }));

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { clamp, round } from "es-toolkit";
 import { ref, watch } from "vue";
 
 import { useLocale } from "../../composables/useLocale.ts";
@@ -35,7 +36,9 @@ export interface InputDimensionsProps {
   heightInputOptions?: Omit<InputNumberProps, "modelValue" | "disabled">;
 }
 
+/** The width. Clearing the field restores the previous value. */
 const width = defineModel<number>("width");
+/** The height. Clearing the field restores the previous value. */
 const height = defineModel<number>("height");
 const props = withDefaults(defineProps<InputDimensionsProps>(), {
   orientation: "horizontal",
@@ -43,72 +46,81 @@ const props = withDefaults(defineProps<InputDimensionsProps>(), {
 
 const locale = useLocale();
 
-const aspectRatioLocked = ref(props.aspectRatio !== undefined);
-const storedAspectRatio = ref(props.aspectRatio);
+const storedAspectRatio = ref(toAspectRatio(props.aspectRatio));
+const aspectRatioLocked = ref(storedAspectRatio.value !== undefined);
 
 watch(
   () => props.aspectRatio,
   (newRatio) => {
-    if (newRatio !== undefined) {
+    const ratio = toAspectRatio(newRatio);
+    if (ratio !== undefined) {
       aspectRatioLocked.value = true;
-      storedAspectRatio.value = newRatio;
+      storedAspectRatio.value = ratio;
     }
   },
 );
 
-function calculateAspectRatio() {
-  if (width.value && height.value) {
-    return width.value / height.value;
-  }
-  return undefined;
+/** A ratio of an empty size (`NaN`, `0` or `Infinity`) can't keep proportions, so it counts as absent. */
+function toAspectRatio(ratio: number | undefined) {
+  return ratio !== undefined && Number.isFinite(ratio) && ratio > 0 ? ratio : undefined;
 }
 
 function toggleAspectRatioLock() {
   aspectRatioLocked.value = !aspectRatioLocked.value;
-  if (aspectRatioLocked.value) {
-    const calculated = calculateAspectRatio();
-    if (calculated) storedAspectRatio.value = calculated;
+  if (aspectRatioLocked.value && width.value && height.value) {
+    storedAspectRatio.value = toAspectRatio(width.value / height.value);
   }
 }
 
-function handleWidthChange(newWidth: number) {
-  width.value = newWidth;
+/** Fits a calculated dimension into the precision and the bounds of its field. */
+function fitToField(value: number, options: InputDimensionsProps["widthInputOptions"]) {
+  const precision = options?.formatOptions?.maximumFractionDigits ?? 0;
+  return clamp(
+    round(value, precision),
+    options?.min ?? Number.NEGATIVE_INFINITY,
+    options?.max ?? Number.POSITIVE_INFINITY,
+  );
+}
+
+// An empty field emits `null`. When it isn't passed on, the field restores the previous value.
+function onWidthChange(value: number | null | undefined) {
+  if (typeof value !== "number") return;
+
+  width.value = value;
   if (aspectRatioLocked.value && storedAspectRatio.value) {
-    height.value = Math.round(newWidth / storedAspectRatio.value);
+    height.value = fitToField(value / storedAspectRatio.value, props.heightInputOptions);
   }
 }
 
-function handleHeightChange(newHeight: number) {
-  height.value = newHeight;
+function onHeightChange(value: number | null | undefined) {
+  if (typeof value !== "number") return;
+
+  height.value = value;
   if (aspectRatioLocked.value && storedAspectRatio.value) {
-    width.value = Math.round(newHeight * storedAspectRatio.value);
+    width.value = fitToField(value * storedAspectRatio.value, props.widthInputOptions);
   }
 }
 </script>
 
 <template>
-  <div data-slot="root" :class="[$style.root, $style[`orientation-${orientation}`]]">
+  <div data-slot="input-dimensions" :class="[$style.inputDimensions, $style[`orientation-${orientation}`]]">
     <FormField v-bind="widthFieldOptions">
       <InputNumber
         v-bind="widthInputOptions"
         :disabled="disabled"
         :model-value="width"
-        @update:model-value="handleWidthChange($event!)"
+        @update:model-value="onWidthChange"
       />
     </FormField>
 
     <ButtonIcon
       :icon="aspectRatioLocked ? 'link' : 'unlink'"
-      :tooltip="
-        aspectRatioLocked
-          ? locale.messages.inputDimensions.unlockAspectRatio
-          : locale.messages.inputDimensions.lockAspectRatio
-      "
+      :tooltip="locale.messages.inputDimensions.lockAspectRatio"
       :color="aspectRatioLocked ? 'primary' : 'neutral'"
       variant="ghost"
       :disabled="disabled"
-      data-slot="lock-button"
-      :class="$style.lockButton"
+      data-slot="input-dimensions-lock-button"
+      :class="$style.inputDimensionsLockButton"
       :aria-pressed="aspectRatioLocked"
       @click="toggleAspectRatioLock"
     />
@@ -118,14 +130,14 @@ function handleHeightChange(newHeight: number) {
         v-bind="heightInputOptions"
         :disabled="disabled"
         :model-value="height"
-        @update:model-value="handleHeightChange($event!)"
+        @update:model-value="onHeightChange"
       />
     </FormField>
   </div>
 </template>
 
 <style module>
-.root {
+.input-dimensions {
   display: flex;
   gap: calc(var(--spacing) * 2);
 
@@ -138,7 +150,7 @@ function handleHeightChange(newHeight: number) {
   }
 }
 
-.lock-button {
+.input-dimensions-lock-button {
   .orientation-horizontal > & {
     align-self: flex-end;
 

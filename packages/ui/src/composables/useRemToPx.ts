@@ -1,28 +1,25 @@
-import { createSharedComposable } from "@vueuse/core";
-import { onMounted, onUnmounted, ref } from "vue";
+import { createSharedComposable, useMutationObserver } from "@vueuse/core";
+import { ref } from "vue";
 
 const DEFAULT_FONT_SIZE = 16;
 
+function getRootFontSize() {
+  const { fontSize } = getComputedStyle(document.documentElement);
+  return Number(fontSize.slice(0, -"px".length)) || DEFAULT_FONT_SIZE;
+}
+
 /** A shared composable that provides a utility to convert rem values to pixels by tracking the root font size. */
 export const useRemToPx = createSharedComposable(() => {
-  const rootFontSize = ref(DEFAULT_FONT_SIZE);
+  const rootFontSize = ref(getRootFontSize());
 
-  let observer: MutationObserver | undefined;
-  onMounted(() => {
-    observer = new MutationObserver(() => {
-      const style = getComputedStyle(document.documentElement);
-      rootFontSize.value = Number(style.fontSize) || DEFAULT_FONT_SIZE;
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["style", "class"],
-    });
+  useMutationObserver(document.documentElement, () => (rootFontSize.value = getRootFontSize()), {
+    attributes: true,
+    attributeFilter: ["style", "class"],
   });
-  onUnmounted(() => observer?.disconnect());
 
   function remToPx(rem: number) {
     return rem * rootFontSize.value;
   }
 
-  return { rootFontSize, remToPx };
+  return { remToPx };
 });

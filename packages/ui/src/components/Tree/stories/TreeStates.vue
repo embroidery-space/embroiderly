@@ -8,6 +8,7 @@ defineProps<{ items: TreeItem[] }>();
 <template>
   <div id="tree-states">
     <Tree :items="items" />
+    <Tree :items="items" model-value="petite" />
     <Tree :items="items" disabled />
   </div>
 </template>

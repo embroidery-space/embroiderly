@@ -3,7 +3,7 @@ import { BaseModal } from "./core/base.modal";
 /** Page object for the _Settings_ modal. */
 export class SettingsModal extends BaseModal {
   constructor() {
-    super(`//div[@role="dialog"][.//h2[text()="Settings"]]`);
+    super(`//dialog[.//h2[text()="Settings"]]`);
   }
 
   /** Opens the Settings modal via the Ctrl+Comma shortcut. */
@@ -40,7 +40,7 @@ export class SettingsModal extends BaseModal {
   /** Opens the theme select and picks the given option. */
   async selectTheme(label: string) {
     await this.themeSelect.click();
-    await $(`//div[@role="option"][normalize-space()="${label}"]`).click();
+    await $(`//li[@role="option"][normalize-space()="${label}"]`).click();
   }
 
   get scaleSelect() {
@@ -50,7 +50,7 @@ export class SettingsModal extends BaseModal {
   /** Opens the scale select and picks the given option. */
   async selectScale(label: string) {
     await this.scaleSelect.click();
-    await $(`//div[@role="option"][normalize-space()="${label}"]`).click();
+    await $(`//li[@role="option"][normalize-space()="${label}"]`).click();
   }
 
   get languageSelect() {
@@ -60,7 +60,7 @@ export class SettingsModal extends BaseModal {
   /** Opens the language select and picks the given option. */
   async selectLanguage(label: string) {
     await this.languageSelect.click();
-    await $(`//div[@role="option"][normalize-space()="${label}"]`).click();
+    await $(`//li[@role="option"][normalize-space()="${label}"]`).click();
   }
 
   /** Clicks the _Reset to defaults_ button in the modal footer. */
