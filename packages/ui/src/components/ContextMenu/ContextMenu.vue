@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useEventListener } from "@vueuse/core";
 import { computed, ref, useTemplateRef } from "vue";
 
 import { useShortcuts, extractShortcuts } from "../../composables/useShortcuts.ts";
@@ -54,6 +55,9 @@ function show(x: number, y: number, focus: MenuInitialFocus) {
   open.value = true;
 }
 
+/** The point of a `contextmenu` event whose mouse button is still pressed. */
+let pressedPoint: { x: number; y: number } | undefined;
+
 function onContextmenu(event: MouseEvent) {
   if (props.disabled || event.defaultPrevented) return;
   event.preventDefault();
@@ -61,8 +65,10 @@ function onContextmenu(event: MouseEvent) {
   // The browser's own menu is suppressed over this menu, and this menu must not move.
   if (isEventInMenu(event)) return;
 
+  // On Linux and macOS `contextmenu` fires on the press, and the light dismiss on the release would close a menu that is already open.
+  if (event.buttons) pressedPoint = { x: event.clientX, y: event.clientY };
   // A `contextmenu` while open moves the menu: right-click doesn't light-dismiss a popover in every engine.
-  show(event.clientX, event.clientY, "content");
+  else show(event.clientX, event.clientY, "content");
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -76,6 +82,19 @@ function onKeydown(event: KeyboardEvent) {
   const rect = (event.target as HTMLElement).getBoundingClientRect();
   show(rect.left, rect.bottom, "first");
 }
+
+useEventListener(
+  window,
+  "pointerup",
+  () => {
+    if (!pressedPoint) return;
+
+    const { x, y } = pressedPoint;
+    pressedPoint = undefined;
+    show(x, y, "content");
+  },
+  { capture: true },
+);
 </script>
 
 <template>

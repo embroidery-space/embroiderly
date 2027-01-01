@@ -1,4 +1,4 @@
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 
 import preview from "~storybook/preview.ts";
 import { renderWithLocalModel } from "~storybook/utils/render-with-local-model.ts";
@@ -12,16 +12,16 @@ import ListboxStates from "./stories/ListboxStates.vue";
 const COMPONENT_DOCS = `
 Follows the [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
 
-| Key                         | Action                                                                                 |
-| --------------------------- | -------------------------------------------------------------------------------------- |
-| \`Tab\`                     | Focuses the listbox and highlights the selected option, or the first one               |
-| \`ArrowDown\`/\`ArrowUp\`   | Highlights the next or previous option. In a grid, the option below or above            |
-| \`ArrowRight\`/\`ArrowLeft\` | In a grid, highlights the next or previous option                                      |
-| \`Home\`/\`PageUp\`         | Highlights the first option                                                            |
-| \`End\`/\`PageDown\`        | Highlights the last option                                                             |
-| \`Enter\`/\`Space\`         | Selects the highlighted option                                                         |
-| Printable characters        | Highlights the next option whose text starts with the typed characters                 |
-| \`Ctrl\` + \`A\`            | Selects all options (\`multiple\`)                                                     |
+| Key                          | Action                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| \`Tab\`                      | Focuses the listbox and highlights the last highlighted option, the selected one, or the first one |
+| \`ArrowDown\`/\`ArrowUp\`    | Highlights the next or previous option. In a grid, the option below or above                       |
+| \`ArrowRight\`/\`ArrowLeft\` | In a grid, highlights the next or previous option                                                  |
+| \`Home\`/\`PageUp\`          | Highlights the first option                                                                        |
+| \`End\`/\`PageDown\`         | Highlights the last option                                                                         |
+| \`Enter\`/\`Space\`          | Selects the highlighted option                                                                     |
+| Printable characters         | Highlights the next option whose text starts with the typed characters                             |
+| \`Ctrl\` + \`A\`             | Selects all options (\`multiple\`)                                                                 |
 
 With \`multiple\` and \`selectionBehavior: "replace"\`, \`Shift\` with a click or a navigation key selects a range, and \`Ctrl\` with a click toggles an option.
 `;
@@ -311,6 +311,34 @@ export const Highlighted = meta.story({
 
     await userEvent.keyboard("{ArrowDown}");
     await expect(args.onOptionHighlight).toHaveBeenLastCalledWith({ item: "Todo" });
+  },
+});
+
+export const FocusReturn = meta.story({
+  args: { items: months, modelValue: "Jan", style: "height: 6rem" },
+  tags: ["!autodocs", "!snapshot"],
+  render: (args) => ({
+    components: { ListboxDemo },
+    setup: () => ({ args }),
+    template: `<ListboxDemo v-bind="args" />`,
+  }),
+  async play({ canvas, userEvent }) {
+    const listbox = canvas.getByRole("listbox");
+    const may = canvas.getByRole("option", { name: "May" });
+
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}");
+    await expect(may).toHaveAttribute("data-highlighted");
+
+    listbox.scrollTop = listbox.scrollHeight;
+    const { scrollTop } = listbox;
+    await expect(scrollTop).toBeGreaterThan(0);
+
+    listbox.blur();
+    await waitFor(() => expect(may).not.toHaveAttribute("data-highlighted"));
+    listbox.focus();
+    await waitFor(() => expect(may).toHaveAttribute("data-highlighted"));
+    await expect(listbox.scrollTop).toBe(scrollTop);
   },
 });
 

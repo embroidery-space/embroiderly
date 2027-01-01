@@ -170,6 +170,22 @@ describe("CanvasZoomControls", () => {
 
       expect(onUpdateModelValue).toHaveBeenCalledWith(75);
     });
+
+    test("clearing the value keeps the current zoom", async () => {
+      const onUpdateModelValue = vi.fn();
+
+      const screen = await renderComponent(CanvasZoomControlsWrapper, {
+        props: { modelValue: 50, "onUpdate:modelValue": onUpdateModelValue },
+      });
+
+      const input = screen.getByRole("spinbutton");
+      // A click on the unfocused field selects its text.
+      await userEvent.click(input);
+      await userEvent.keyboard("{Backspace}{Tab}");
+
+      await expect.element(input).toHaveValue("50");
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
+    });
   });
 
   describe("input number keys", () => {

@@ -181,6 +181,33 @@ export const Typeahead = meta.story({
   },
 });
 
+const onAncestorKeydown = fn();
+
+export const HandledKeysStayInside = meta.story({
+  tags: ["!autodocs", "!snapshot"],
+  render: () => ({
+    components: { SelectDemo },
+    setup: () => ({ items, onAncestorKeydown }),
+    template: `<div @keydown="onAncestorKeydown"><SelectDemo :items="items" /></div>`,
+  }),
+  async play({ canvas, userEvent }) {
+    onAncestorKeydown.mockClear();
+    const combobox = canvas.getByRole("combobox");
+
+    combobox.focus();
+    // The first letter opens the popup, and the second one is typed in it.
+    await userEvent.keyboard("d");
+    await waitFor(() => expect(combobox).toHaveAttribute("aria-expanded", "true"));
+    await userEvent.keyboard("o{Escape}");
+    await expect(combobox).toHaveAttribute("aria-expanded", "false");
+    await expect(onAncestorKeydown).not.toHaveBeenCalled();
+
+    // The select doesn't handle the key, so an app shortcut still can.
+    await userEvent.keyboard("{F2}");
+    await expect(onAncestorKeydown).toHaveBeenCalledOnce();
+  },
+});
+
 export const Pointer = meta.story({
   tags: ["!autodocs", "!snapshot"],
   args: { items: richItems, "onUpdate:modelValue": fn() },

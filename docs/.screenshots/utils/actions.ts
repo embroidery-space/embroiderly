@@ -78,7 +78,7 @@ export function actions(language: Language) {
     async enterPaletteEditingMode() {
       await $(`aria/${$t(language, "palette-edit")}`).click();
       await $(`aria/${$t(language, "palette-catalog")}`)
-        .$(`//div[@role="listbox"][.//div[@role="group"]][.//div[@role="option"]]`)
+        .$(`//ul[@role="listbox"][.//li[@role="option"]]`)
         .waitForDisplayed();
       await setTimeout(100); // Wait for canvas to adjust its size.
     },
@@ -92,9 +92,8 @@ export function actions(language: Language) {
     /** Right-clicks the first option inside the listbox of the panel identified by `rootKey`. */
     async openPaletteContextMenu(rootKey: string) {
       await $(`aria/${$t(language, rootKey)}`)
-        .$(`//div[@role="listbox"]`)
-        .$(`//div[@role="group"]`)
-        .$(`//div[@role="option"]`)
+        .$(`//ul[@role="listbox"]`)
+        .$(`//li[@role="option"]`)
         .click({ button: "right" });
     },
 

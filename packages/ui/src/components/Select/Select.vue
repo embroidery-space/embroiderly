@@ -139,9 +139,7 @@ function onClosedKeydown(event: KeyboardEvent) {
 
 function onOpenKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") {
-    // An ancestor that listens for `Escape`, such as a dialog, must not close too.
     event.preventDefault();
-    event.stopPropagation();
     open.value = false;
   } else if (event.key === "Tab") {
     listbox.value?.selectHighlighted();
@@ -156,6 +154,9 @@ function onKeydown(event: KeyboardEvent) {
 
   if (open.value) onOpenKeydown(event);
   else onClosedKeydown(event);
+
+  // A handled key must not reach the ancestors: `Escape` would also close a dialog, and a typed letter would trigger an app shortcut.
+  if (event.defaultPrevented) event.stopPropagation();
 }
 </script>
 

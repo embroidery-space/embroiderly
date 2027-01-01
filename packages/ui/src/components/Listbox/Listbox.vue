@@ -228,8 +228,16 @@ function highlightSelected() {
   if (target) highlight(target);
 }
 
+/** The value that was highlighted when the listbox lost focus. */
+let previousHighlight: { value: unknown } | null = null;
+
 function onListboxFocus() {
-  if (!isPointerDown && !highlighted.value) highlightSelected();
+  if (isPointerDown || highlighted.value) return;
+
+  const previous = options.value.find(({ item }) => previousHighlight && isEqual(item.value, previousHighlight.value));
+  // Focus also returns after a context menu closes or the window is activated, and the list must keep its scroll position then.
+  if (previous) highlight(previous, { scroll: false });
+  else highlightSelected();
 }
 
 function onListboxKeydown(event: KeyboardEvent) {
@@ -274,6 +282,7 @@ function onListboxKeydown(event: KeyboardEvent) {
 function onFocusout(event: FocusEvent) {
   if (root.value?.contains(event.relatedTarget as Node | null)) return;
 
+  previousHighlight = highlightedValue.value;
   highlightedValue.value = null;
   validateField("blur");
 }
@@ -284,6 +293,13 @@ function onOptionClick(option: ListboxEntry, event: MouseEvent) {
   const previous = highlighted.value;
   highlight(option, { scroll: false });
   select(option, { range: event.shiftKey, toggle: event.ctrlKey || event.metaKey, fallbackAnchor: previous });
+}
+
+function onOptionContextmenu(option: ListboxEntry, event: MouseEvent) {
+  if (disabled.value) return;
+
+  highlight(option, { scroll: false });
+  emit("option-contextmenu", { originalEvent: event, item: option.item.value as T });
 }
 
 function onOptionPointermove(option: ListboxEntry) {
@@ -335,7 +351,7 @@ defineExpose({
         @pointermove="onOptionPointermove(entry)"
         @click="onOptionClick(entry, $event)"
         @dblclick="!disabled && emit('option-dblclick', { originalEvent: $event, item: entry.item.value as T })"
-        @contextmenu="!disabled && emit('option-contextmenu', { originalEvent: $event, item: entry.item.value as T })"
+        @contextmenu="onOptionContextmenu(entry, $event)"
       >
         <slot name="option" :item="entry.item" :selected="isOptionSelected(entry)">
           <Icon

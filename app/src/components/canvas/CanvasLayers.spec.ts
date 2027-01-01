@@ -252,6 +252,16 @@ describe("CanvasLayers", () => {
       await expect.element(screen.getByRole("menuitem", { name: "Remove Layer" })).toBeVisible();
     });
 
+    test("the menu stays open after the right mouse button is released", async () => {
+      const screen = await renderComponent(CanvasLayersWrapper, {
+        props: { modelValue: 0, layers: [new Layer(0)] },
+      });
+
+      await userEvent.click(screen.getByRole("tree"), { button: "right" });
+
+      await expect.element(screen.getByRole("menuitem", { name: "Add Layer" })).toBeVisible();
+    });
+
     test("remove item is disabled with a single layer", async () => {
       const screen = await renderComponent(CanvasLayersWrapper, {
         props: { modelValue: 0, layers: [new Layer(0)] },

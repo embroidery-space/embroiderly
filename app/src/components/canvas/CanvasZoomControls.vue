@@ -61,7 +61,7 @@ useShortcuts(() => ({
         :decrement="{ label: $t('canvas-zoom-out') }"
         :disabled="disabled"
         :class="$style.input"
-        @update:model-value="emit('update:model-value', $event!)"
+        @update:model-value="typeof $event === 'number' && emit('update:model-value', $event)"
       />
 
       <DropdownMenu :items="zoomOptions" :content="{ align: 'end' }" :disabled="disabled">

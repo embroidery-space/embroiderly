@@ -329,6 +329,52 @@ export const SubmenuHover = meta.story({
   },
 });
 
+export const SubmenuSelect = meta.story({
+  tags: ["!autodocs", "!snapshot"],
+  render: () => {
+    const grid = ref(false);
+    const rulers = ref(false);
+    const items = computed<DropdownMenuItem[]>(() => [
+      {
+        label: "View",
+        children: [grid, rulers].map((model, index) => ({
+          type: "checkbox",
+          label: ["Grid", "Rulers"][index]!,
+          checked: model.value,
+          onSelect(event: Event) {
+            event.preventDefault();
+            model.value = !model.value;
+          },
+        })),
+      },
+    ]);
+    return {
+      components: { DropdownMenuDemo },
+      setup: () => ({ items }),
+      template: `<DropdownMenuDemo :items="items" />`,
+    };
+  },
+  async play({ canvas, userEvent }) {
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter}{ArrowRight}");
+
+    const grid = canvas.getByRole("menuitemcheckbox", { name: "Grid" });
+    await expect(grid).toHaveFocus();
+
+    // The submenu stays open and keeps the highlight, although the change recreates all items.
+    await userEvent.keyboard("{Enter}");
+    await expect(grid).toHaveAttribute("aria-checked", "true");
+    await expect(grid).toBeVisible();
+
+    await userEvent.keyboard("{ArrowDown}");
+    const rulers = canvas.getByRole("menuitemcheckbox", { name: "Rulers" });
+    await expect(rulers).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(rulers).toHaveAttribute("aria-checked", "true");
+    await expect(rulers).toBeVisible();
+  },
+});
+
 const shortcutTriggeredOnSelect = fn();
 
 export const ShortcutTriggered = meta.story({

@@ -4,7 +4,7 @@ const SUBMENU_SWITCH_DELAY = 300;
 </script>
 
 <script setup lang="ts">
-import { ref, shallowRef, useId, useTemplateRef, watch } from "vue";
+import { computed, ref, useId, useTemplateRef, watch } from "vue";
 
 import { useAnchoredPopover } from "../../composables/useAnchoredPopover.ts";
 import type { PopoverAlign, PopoverPlacement, PopoverSide } from "../../composables/useAnchoredPopover.ts";
@@ -51,6 +51,11 @@ export interface MenuContentOptions {
 export type MenuInitialFocus = "first" | "last" | "content" | "none";
 
 type ElementGetter = () => HTMLElement | null | undefined;
+
+interface MenuEntry {
+  id: string;
+  item: MenuItem;
+}
 
 interface MenuContentProps extends PopoverPlacement {
   items: MenuItem[][];
@@ -103,10 +108,10 @@ const { contentAttrs } = useAnchoredPopover({
 
 // Item elements aren't reactive, because inline function refs reset them to `null` on every render.
 // A function ref also receives `null` when its element unmounts.
-const itemElements = new Map<MenuItem, HTMLElement>();
-function setItemElement(item: MenuItem, element: unknown) {
-  if (element instanceof HTMLElement) itemElements.set(item, element);
-  else itemElements.delete(item);
+const itemElements = new Map<string, HTMLElement>();
+function setItemElement(id: string, element: unknown) {
+  if (element instanceof HTMLElement) itemElements.set(id, element);
+  else itemElements.delete(id);
 }
 
 // A closed menu renders no items, so that its hidden items don't add to the page's text and DOM size.
@@ -116,24 +121,31 @@ watch(open, (isOpen) => {
   if (isOpen) rendered.value = true;
 });
 
-const highlighted = shallowRef<MenuItem | null>(null);
+const groups = computed<MenuEntry[][]>(() =>
+  props.items.map((group, groupIndex) =>
+    group.map((item, index) => ({ id: `${props.id}-${groupIndex}-${index}`, item })),
+  ),
+);
 
-const openSubmenu = shallowRef<MenuItem | null>(null);
+// The state is tracked by ID, because the item objects are recreated whenever a computed `items` changes.
+const highlightedId = ref<string | null>(null);
+
+const openSubmenuId = ref<string | null>(null);
 const submenuInitialFocus = ref<MenuInitialFocus>("none");
 
 const typeahead = useTypeahead();
 const hoverIntent = useHoverIntent();
 
-let pendingSubmenu: MenuItem | null | undefined;
+let pendingSubmenuId: string | null | undefined;
 watch(open, (isOpen) => {
   if (isOpen) return;
 
-  highlighted.value = null;
-  openSubmenu.value = null;
+  highlightedId.value = null;
+  openSubmenuId.value = null;
 
   hoverIntent.cancel();
 
-  pendingSubmenu = undefined;
+  pendingSubmenuId = undefined;
 
   typeahead.reset();
 });
@@ -142,92 +154,80 @@ function hasSubmenu(item: MenuItem) {
   return !!item.children?.length;
 }
 
-function getSubmenuId(groupIndex: number, index: number) {
-  return `${props.id}-${groupIndex}-${index}`;
+function getEnabledEntries() {
+  return groups.value.flat().filter(({ item }) => item.type !== "separator" && !item.disabled);
 }
 
-function getEnabledItems() {
-  return props.items.flat().filter((item) => item.type !== "separator" && !item.disabled);
-}
-
-function focusItem(item: MenuItem | undefined) {
-  const element = item && itemElements.get(item);
+function focusEntry(entry: MenuEntry | undefined) {
+  const element = entry && itemElements.get(entry.id);
   if (!element) return;
   element.focus({ preventScroll: true });
   element.scrollIntoView({ block: "nearest" });
 }
 
 function applyInitialFocus(focus: MenuInitialFocus) {
-  if (focus === "first") focusItem(getEnabledItems()[0]);
-  else if (focus === "last") focusItem(getEnabledItems().at(-1));
+  if (focus === "first") focusEntry(getEnabledEntries()[0]);
+  else if (focus === "last") focusEntry(getEnabledEntries().at(-1));
   else if (focus === "content") content.value?.focus({ preventScroll: true });
 }
 
-function setSubmenu(item: MenuItem | null, focus: MenuInitialFocus) {
+function setSubmenu(id: string | null, focus: MenuInitialFocus) {
   hoverIntent.cancel();
-  pendingSubmenu = undefined;
+  pendingSubmenuId = undefined;
   submenuInitialFocus.value = focus;
 
-  if (item && openSubmenu.value === item) {
+  if (id && openSubmenuId.value === id) {
     // The submenu is already open, so its `onShow` won't run again.
     if (focus === "first") {
-      const submenu = document.querySelector(`#${CSS.escape(findSubmenuId(item) ?? "")}`);
+      const submenu = document.querySelector(`#${CSS.escape(id)}`);
       submenu
         ?.querySelector<HTMLElement>(":scope > [role='group'] > [role^='menuitem']:not([aria-disabled='true'])")
         ?.focus();
     }
     return;
   }
-  openSubmenu.value = item;
+  openSubmenuId.value = id;
 }
 
-function findSubmenuId(item: MenuItem) {
-  for (const [groupIndex, group] of props.items.entries()) {
-    const index = group.indexOf(item);
-    if (index !== -1) return getSubmenuId(groupIndex, index);
-  }
-  return undefined;
-}
-
-function scheduleSubmenu(target: MenuItem | null) {
-  if (openSubmenu.value === target) {
+function scheduleSubmenu(id: string | null) {
+  if (openSubmenuId.value === id) {
     hoverIntent.cancel();
-    pendingSubmenu = undefined;
+    pendingSubmenuId = undefined;
     return;
   }
-  if (hoverIntent.isPending.value && pendingSubmenu === target) return;
+  if (hoverIntent.isPending.value && pendingSubmenuId === id) return;
 
-  pendingSubmenu = target;
-  hoverIntent.schedule(() => setSubmenu(target, "none"), openSubmenu.value ? SUBMENU_SWITCH_DELAY : SUBMENU_OPEN_DELAY);
+  pendingSubmenuId = id;
+  hoverIntent.schedule(() => setSubmenu(id, "none"), openSubmenuId.value ? SUBMENU_SWITCH_DELAY : SUBMENU_OPEN_DELAY);
 }
 
 function onSubmenuPointerMove() {
   hoverIntent.cancel();
-  pendingSubmenu = undefined;
+  pendingSubmenuId = undefined;
 }
 
-function onSubmenuUpdateOpen(item: MenuItem, isOpen: boolean) {
-  if (isOpen) openSubmenu.value = item;
-  else if (openSubmenu.value === item) openSubmenu.value = null;
+function onSubmenuUpdateOpen(id: string, isOpen: boolean) {
+  if (isOpen) openSubmenuId.value = id;
+  else if (openSubmenuId.value === id) openSubmenuId.value = null;
 }
 
-function onSubmenuNavigateOut(item: MenuItem, direction: "prev" | "next") {
+function onSubmenuNavigateOut(entry: MenuEntry, direction: "prev" | "next") {
   if (direction === "next") {
     emit("navigateOut", direction);
     return;
   }
   setSubmenu(null, "none");
-  focusItem(item);
+  focusEntry(entry);
 }
 
-function onItemClick(item: MenuItem, event: MouseEvent) {
+function onItemClick({ id, item }: MenuEntry, event: MouseEvent) {
   if (item.disabled) {
     event.preventDefault();
     return;
   }
   if (hasSubmenu(item)) {
     // A click from `Enter`/`Space` on a focused item has `detail` 0.
-    setSubmenu(item, event.detail === 0 ? "first" : "none");
+    setSubmenu(id, event.detail === 0 ? "first" : "none");
     return;
   }
 
@@ -237,13 +237,13 @@ function onItemClick(item: MenuItem, event: MouseEvent) {
   if (!selectEvent.defaultPrevented) emit("close");
 }
 
-function onItemPointerMove(item: MenuItem, event: PointerEvent) {
+function onItemPointerMove({ id, item }: MenuEntry, event: PointerEvent) {
   if (event.pointerType !== "mouse") return;
 
   const element = event.currentTarget as HTMLElement;
   if (!item.disabled && document.activeElement !== element) element.focus({ preventScroll: true });
 
-  scheduleSubmenu(!item.disabled && hasSubmenu(item) ? item : null);
+  scheduleSubmenu(!item.disabled && hasSubmenu(item) ? id : null);
 }
 
 function onItemPointerLeave(event: PointerEvent) {
@@ -252,11 +252,11 @@ function onItemPointerLeave(event: PointerEvent) {
 }
 
 function onFocusin(event: FocusEvent) {
-  if (event.target === content.value) highlighted.value = null;
+  if (event.target === content.value) highlightedId.value = null;
 }
 
 function onFocusout(event: FocusEvent) {
-  if (!content.value?.contains(event.relatedTarget as Node | null)) highlighted.value = null;
+  if (!content.value?.contains(event.relatedTarget as Node | null)) highlightedId.value = null;
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -264,12 +264,12 @@ function onKeydown(event: KeyboardEvent) {
   // Keys pressed in a submenu bubble up through its parent menus.
   if (target.closest("[role='menu']") !== content.value) return;
 
-  const item = highlighted.value ?? undefined;
-  const handled = handleKey(event, item);
+  const entry = groups.value.flat().find(({ id }) => id === highlightedId.value);
+  const handled = handleKey(event, entry);
   if (handled) event.stopPropagation();
 }
 
-function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
+function handleKey(event: KeyboardEvent, entry: MenuEntry | undefined) {
   const { key } = event;
 
   if (key === "Escape") {
@@ -284,9 +284,9 @@ function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
     return false;
   }
 
-  if (item && hasSubmenu(item) && (key === "ArrowRight" || key === "Enter" || key === " ")) {
+  if (entry && hasSubmenu(entry.item) && (key === "ArrowRight" || key === "Enter" || key === " ")) {
     event.preventDefault();
-    setSubmenu(item, "first");
+    setSubmenu(entry.id, "first");
     return true;
   }
 
@@ -298,19 +298,19 @@ function handleKey(event: KeyboardEvent, item: MenuItem | undefined) {
 
   if (key === "Enter" || key === " ") {
     event.preventDefault();
-    if (item) itemElements.get(item)?.click();
+    if (entry) itemElements.get(entry.id)?.click();
     return true;
   }
 
   if (isListNavigationKey(key)) {
     event.preventDefault();
-    if (openSubmenu.value) setSubmenu(null, "none");
-    focusItem(getListNavigationTarget(key, getEnabledItems(), item));
+    if (openSubmenuId.value) setSubmenu(null, "none");
+    focusEntry(getListNavigationTarget(key, getEnabledEntries(), entry));
     return true;
   }
 
   if (typeahead.isTypeaheadKey(event)) {
-    focusItem(typeahead.search(key, getEnabledItems(), item, (candidate) => candidate.label ?? ""));
+    focusEntry(typeahead.search(key, getEnabledEntries(), entry, ({ item }) => item.label ?? ""));
     return true;
   }
 
@@ -342,75 +342,88 @@ async function onToggle(event: Event) {
   >
     <template v-if="rendered">
       <div
-        v-for="(group, groupIndex) in items"
+        v-for="(group, groupIndex) in groups"
         :key="`group-${groupIndex}`"
         role="group"
         data-slot="menu-group"
         :class="$style.group"
       >
-        <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
-          <div v-if="item.type === 'separator'" role="separator" data-slot="menu-separator" :class="$style.separator" />
+        <template v-for="entry in group" :key="entry.id">
+          <div
+            v-if="entry.item.type === 'separator'"
+            role="separator"
+            data-slot="menu-separator"
+            :class="$style.separator"
+          />
 
           <template v-else>
             <component
-              :is="item.type === 'link' ? 'a' : 'div'"
-              :ref="(element: unknown) => setItemElement(item, element)"
-              :role="item.type === 'checkbox' || item.type === 'radio' ? `menuitem${item.type}` : 'menuitem'"
+              :is="entry.item.type === 'link' ? 'a' : 'div'"
+              :ref="(element: unknown) => setItemElement(entry.id, element)"
+              :role="
+                entry.item.type === 'checkbox' || entry.item.type === 'radio'
+                  ? `menuitem${entry.item.type}`
+                  : 'menuitem'
+              "
               tabindex="-1"
-              :aria-checked="item.type === 'checkbox' || item.type === 'radio' ? !!item.checked : undefined"
-              :aria-disabled="item.disabled ? true : undefined"
-              :aria-haspopup="hasSubmenu(item) ? 'menu' : undefined"
-              :aria-expanded="hasSubmenu(item) ? openSubmenu === item : undefined"
-              :aria-controls="hasSubmenu(item) && openSubmenu === item ? getSubmenuId(groupIndex, index) : undefined"
-              :href="item.type === 'link' ? item.href : undefined"
-              :target="item.type === 'link' ? item.target : undefined"
-              :rel="item.type === 'link' ? getLinkRel(item) : undefined"
-              :data-highlighted="highlighted === item ? '' : undefined"
+              :aria-checked="
+                entry.item.type === 'checkbox' || entry.item.type === 'radio' ? !!entry.item.checked : undefined
+              "
+              :aria-disabled="entry.item.disabled ? true : undefined"
+              :aria-haspopup="hasSubmenu(entry.item) ? 'menu' : undefined"
+              :aria-expanded="hasSubmenu(entry.item) ? openSubmenuId === entry.id : undefined"
+              :aria-controls="hasSubmenu(entry.item) && openSubmenuId === entry.id ? entry.id : undefined"
+              :href="entry.item.type === 'link' ? entry.item.href : undefined"
+              :target="entry.item.type === 'link' ? entry.item.target : undefined"
+              :rel="entry.item.type === 'link' ? getLinkRel(entry.item) : undefined"
+              :data-highlighted="highlightedId === entry.id ? '' : undefined"
               data-slot="menu-item"
               :class="$style.item"
-              @click="onItemClick(item, $event)"
-              @pointermove="onItemPointerMove(item, $event)"
+              @click="onItemClick(entry, $event)"
+              @pointermove="onItemPointerMove(entry, $event)"
               @pointerleave="onItemPointerLeave"
-              @focus="highlighted = item"
+              @focus="highlightedId = entry.id"
             >
               <Icon
-                v-if="item.loading"
+                v-if="entry.item.loading"
                 name="loader-circle"
                 aria-hidden="true"
                 data-slot="menu-item-leading-icon"
                 :class="[$style.itemLeadingIcon, $style.loading]"
               />
               <Icon
-                v-else-if="item.icon"
-                :name="item.icon"
+                v-else-if="entry.item.icon"
+                :name="entry.item.icon"
                 aria-hidden="true"
                 data-slot="menu-item-leading-icon"
                 :class="$style.itemLeadingIcon"
               />
 
-              <span v-if="item.label" data-slot="menu-item-label" :class="$style.itemLabel">{{ item.label }}</span>
+              <span v-if="entry.item.label" data-slot="menu-item-label" :class="$style.itemLabel">{{
+                entry.item.label
+              }}</span>
 
-              <span v-if="item.shortcut" data-slot="menu-item-kbd" :class="$style.itemKbd">
-                <Kbd v-for="(key, i) in parseShortcutDisplay(item.shortcut)" :key="i" :value="key" />
+              <span v-if="entry.item.shortcut" data-slot="menu-item-kbd" :class="$style.itemKbd">
+                <Kbd v-for="(key, i) in parseShortcutDisplay(entry.item.shortcut)" :key="i" :value="key" />
               </span>
 
               <!-- An unchecked radio item keeps the space of the check mark, so that the shortcuts of the group stay aligned. -->
               <Icon
-                v-if="item.type === 'radio' || (item.type === 'checkbox' && item.checked)"
+                v-if="entry.item.type === 'radio' || (entry.item.type === 'checkbox' && entry.item.checked)"
                 name="check"
                 aria-hidden="true"
                 data-slot="menu-item-trailing-icon"
-                :class="[$style.itemTrailingIcon, !item.checked && $style.unchecked]"
+                :class="[$style.itemTrailingIcon, !entry.item.checked && $style.unchecked]"
               />
               <Icon
-                v-else-if="hasSubmenu(item)"
+                v-else-if="hasSubmenu(entry.item)"
                 name="chevron-right"
                 aria-hidden="true"
                 data-slot="menu-item-trailing-icon"
                 :class="$style.itemTrailingIcon"
               />
               <Icon
-                v-else-if="item.type === 'link' && isExternalHref(item.href)"
+                v-else-if="entry.item.type === 'link' && isExternalHref(entry.item.href)"
                 name="link-external"
                 aria-hidden="true"
                 data-slot="menu-item-trailing-icon"
@@ -420,19 +433,19 @@ async function onToggle(event: Event) {
 
             <!-- The submenu stays a DOM descendant of this menu, which makes the browser nest its popover in this one. -->
             <MenuContent
-              v-if="hasSubmenu(item)"
-              :id="getSubmenuId(groupIndex, index)"
-              :open="openSubmenu === item"
-              :items="normalizeMenuItems(item.children)"
-              :anchor="() => itemElements.get(item)"
-              :return-focus="() => itemElements.get(item)"
+              v-if="hasSubmenu(entry.item)"
+              :id="entry.id"
+              :open="openSubmenuId === entry.id"
+              :items="normalizeMenuItems(entry.item.children)"
+              :anchor="() => itemElements.get(entry.id)"
+              :return-focus="() => itemElements.get(entry.id)"
               :initial-focus="submenuInitialFocus"
               side="right"
               align="start"
               :align-offset="-4"
-              @update:open="onSubmenuUpdateOpen(item, $event)"
+              @update:open="onSubmenuUpdateOpen(entry.id, $event)"
               @close="emit('close')"
-              @navigate-out="onSubmenuNavigateOut(item, $event)"
+              @navigate-out="onSubmenuNavigateOut(entry, $event)"
               @pointermove="onSubmenuPointerMove"
             />
           </template>

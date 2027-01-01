@@ -38,7 +38,7 @@ export class FabricModal extends BaseModal {
   }
 
   getUnitRadio(unit: "stitches" | "inches" | "mm" = "stitches") {
-    return this.unitRadioGroup.$(`//button[@role="radio" and @aria-label="${unit}"]`);
+    return this.unitRadioGroup.$(`//input[@type="radio" and @id=//label[normalize-space()="${unit}"]/@for]`);
   }
 
   get widthInput() {
