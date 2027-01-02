@@ -14,12 +14,10 @@ embroiderly/
 │   └── src-tauri/              # Tauri desktop shell
 ├── crates/
 │   ├── embroiderly-editor/     # Core editing engine
-│   ├── embroiderly-image/      # Pattern to image conversion
 │   ├── embroiderly-pattern/    # Domain data structures
 │   ├── embroiderly-parsers/    # Pattern file format parsers
 │   ├── embroiderly-tracing/    # Shared logging/tracing configuration
-│   ├── embroiderly-web/        # Shared Web API bindings for Wasm modules
-│   └── xsp-parsers/            # Low-level embroidery file format parsers
+│   └── embroiderly-web/        # Shared Web API bindings for Wasm modules
 ├── packages/
 │   ├── image-import/           # Image import (Wasm + Web Worker)
 │   ├── pdf-export/             # PDF export (Wasm + Web Worker)

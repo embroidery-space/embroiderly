@@ -17,7 +17,10 @@ Before starting, make sure you have everything needed to work on Embroiderly.
 1. Go to `app/` and create the `.env` file.
    Copy the contents of the [`.env.example`](app/.env.example) file and specify your own values.
 
-Once you are done, you can run the application via `pnpm app:dev` or build it via `pnpm app:build`.
+Once you are done, build the Wasm modules via `pnpm -r wasm:build-dev` and run the application via `pnpm app:dev`.
+The development server doesn't compile Rust, so rebuild the changed Wasm module yourself.
+
+To build the application for production, run `pnpm app:build`.
 
 ## Available Commands
 

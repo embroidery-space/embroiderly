@@ -4,7 +4,7 @@
 
   "associations": [{ "files": ["**/*.xml", "**/*.svg"], "language": "html" }],
 
-  "ignorePatterns": ["**/pkg/**"],
+  "ignorePatterns": ["**/pkg/**", ".claude/skills/skill-creator/**"],
 
   "sortImports": {
     "newlinesBetween": true,

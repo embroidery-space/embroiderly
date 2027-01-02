@@ -7,4 +7,5 @@
     "no-alt-text": false,
   },
   "gitignore": true,
+  "ignores": [".claude/skills/skill-creator/**"],
 }
