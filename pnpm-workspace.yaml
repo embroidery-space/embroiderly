@@ -80,7 +80,7 @@ catalog:
 
     # Documentation
     "@cssnr/vitepress-swiper": 0.3.1
-    "@vite-pwa/vitepress": 2.0.7
+    "@vite-pwa/vitepress": 2.0.8
     "magicast": 0.5.5
     "swiper": 14.5.0
     "vitepress": 2.0.0-alpha.21
@@ -168,3 +168,5 @@ supportedArchitectures:
     - linux
   cpu:
     - x64
+minimumReleaseAgeExclude:
+  - "@vite-pwa/vitepress@2.0.8"
