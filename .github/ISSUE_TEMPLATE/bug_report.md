@@ -1,6 +1,7 @@
 ---
 name: Bug Report
 about: Report a bug so we can fix it
+type: Bug Report
 assignees: niusia-ua
 ---
 
@@ -25,17 +26,13 @@ assignees: niusia-ua
 
 <!-- A clear and concise description of what _actually happened_. -->
 
-**Screenshots:**
+**Screenshots and Files:**
 
-<!-- If applicable, add screenshots or screen recordings to help explain your problem. -->
+<!-- If applicable, add screenshots, screen recordings, the pattern file, or logs to help explain your problem. -->
 
 **System Information:**
 
-<!-- You can obtain this information under Help -> About in the application menu. -->
-
-- Operating System: <!-- e.g. Windows 11 or Ubuntu 22.04 -->
-- Embroiderly Version: <!-- e.g. 0.3.0 -->
-- WebView version: <!-- e.g. 136.0.3240.92 -->
+<!-- Paste the text from Help -> About in the application menu. -->
 
 **Additional Context:**
 

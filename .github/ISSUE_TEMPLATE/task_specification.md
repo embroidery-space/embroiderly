@@ -1,6 +1,7 @@
 ---
 name: Task Specification
 about: Define the task to be completed
+type: Task
 assignees: niusia-ua
 ---
 
