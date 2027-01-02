@@ -283,8 +283,8 @@ catalogs:
       specifier: 2.0.0
       version: 2.0.0
     '@vite-pwa/vitepress':
-      specifier: 2.0.8
-      version: 2.0.8
+      specifier: 2.0.7
+      version: 2.0.7
     '@vitejs/plugin-vue':
       specifier: 6.1.2
       version: 6.1.2
@@ -767,7 +767,7 @@ importers:
         version: 0.3.1(swiper@14.5.0)(vue@3.5.48(typescript@6.0.3))
       '@vite-pwa/vitepress':
         specifier: 'catalog:'
-        version: 2.0.8(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(magicast@0.5.5)(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))(vitepress@2.0.0-alpha.21(@types/node@24.19.5)(esbuild@0.28.2)(fuse.js@7.5.0)(jiti@2.7.0)(postcss@8.5.35)(sortablejs@1.15.7)(terser@5.51.4)(tsx@4.23.18)(typescript@6.0.3)(yaml@2.9.1))
+        version: 2.0.7(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(magicast@0.5.5)(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))(vitepress@2.0.0-alpha.21(@types/node@24.19.5)(esbuild@0.28.2)(fuse.js@7.5.0)(jiti@2.7.0)(postcss@8.5.35)(sortablejs@1.15.7)(terser@5.51.4)(tsx@4.23.18)(typescript@6.0.3)(yaml@2.9.1))
       swiper:
         specifier: 'catalog:'
         version: 14.5.0
@@ -3841,8 +3841,8 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@vite-pwa/vitepress@2.0.8':
-    resolution: {integrity: sha512-redWm/D8xXG+ymupy0anPh0H4E23hrzKGg1Dzpj02GBWhSKtTTqz+6m+IqsD91kFZLz80sNJ+gQcg5UNprXNDA==}
+  '@vite-pwa/vitepress@2.0.7':
+    resolution: {integrity: sha512-/darJ6e2oWjsHxki1guQE4RlSOhr0WlI8+mFDtcWH7ihW7KicLKFNzdkFXXXIzFDHzPSyR1QMdacNS0keocxeg==}
     engines: {node: '>=22.14.0'}
     peerDependencies:
       '@vite-pwa/assets-generator': ^1.0.0 || ^2.0.0
@@ -11034,7 +11034,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vite-pwa/vitepress@2.0.8(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(magicast@0.5.5)(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))(vitepress@2.0.0-alpha.21(@types/node@24.19.5)(esbuild@0.28.2)(fuse.js@7.5.0)(jiti@2.7.0)(postcss@8.5.35)(sortablejs@1.15.7)(terser@5.51.4)(tsx@4.23.18)(typescript@6.0.3)(yaml@2.9.1))':
+  '@vite-pwa/vitepress@2.0.7(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(magicast@0.5.5)(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))(vitepress@2.0.0-alpha.21(@types/node@24.19.5)(esbuild@0.28.2)(fuse.js@7.5.0)(jiti@2.7.0)(postcss@8.5.35)(sortablejs@1.15.7)(terser@5.51.4)(tsx@4.23.18)(typescript@6.0.3)(yaml@2.9.1))':
     dependencies:
       '@unplugin-pwa/core': 0.0.13(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(magicast@0.5.5)(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))
       '@unplugin-pwa/inspector': 0.0.13
