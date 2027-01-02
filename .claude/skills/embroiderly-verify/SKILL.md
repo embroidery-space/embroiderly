@@ -44,7 +44,6 @@ graph LR
 | --------------------- | ----------------------------- |
 | `embroiderly`         | `app/src-tauri/`              |
 | `embroiderly_editor`  | `crates/embroiderly-editor/`  |
-| `embroiderly_image`   | `crates/embroiderly-image/`   |
 | `embroiderly_parsers` | `crates/embroiderly-parsers/` |
 | `embroiderly_pattern` | `crates/embroiderly-pattern/` |
 | `embroiderly_tracing` | `crates/embroiderly-tracing/` |
