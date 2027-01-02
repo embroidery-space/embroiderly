@@ -65,8 +65,9 @@ export default defineConfigWithVueTs(
     extends: [vitest.configs["recommended"]],
   },
   {
-    files: ["app/src/**/*.spec.ts"],
+    files: ["app/src/**/*.test.ts"],
     rules: {
+      "vitest/expect-expect": ["error", { assertFunctionNames: ["expect*"] }],
       "no-restricted-syntax": [
         "error",
         {

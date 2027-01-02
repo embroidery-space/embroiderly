@@ -13,9 +13,9 @@ export const TESTS_TEMP_PATH = path.join(ROOT_PATH, "app", "tests", ".tmp");
 
 export const sharedConfig = {
   specs: [
-    "./tests/e2e/specs/pattern-file-management.spec.ts",
-    "./tests/e2e/specs/pattern-info-management.spec.ts",
-    "./tests/e2e/specs/app-settings.spec.ts",
+    "./tests/e2e/specs/pattern-file-management.test.ts",
+    "./tests/e2e/specs/pattern-info-management.test.ts",
+    "./tests/e2e/specs/app-settings.test.ts",
   ],
   reporters: ["spec"],
 

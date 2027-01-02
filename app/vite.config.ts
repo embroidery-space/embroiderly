@@ -86,11 +86,11 @@ export default defineConfig({
       {
         test: {
           name: "unit",
-          include: ["./src/**/*.spec.ts"],
+          include: ["./src/**/*.test.ts"],
           exclude: [
-            "./src/components/**/*.spec.ts",
-            "./src/settings/components/**/*.spec.ts",
-            "./src/fabric/components/**/*.spec.ts",
+            "./src/components/**/*.test.ts",
+            "./src/settings/components/**/*.test.ts",
+            "./src/fabric/components/**/*.test.ts",
           ],
         },
       },
@@ -99,9 +99,9 @@ export default defineConfig({
         test: {
           name: "components",
           include: [
-            "./src/components/**/*.spec.ts",
-            "./src/settings/components/**/*.spec.ts",
-            "./src/fabric/components/**/*.spec.ts",
+            "./src/components/**/*.test.ts",
+            "./src/settings/components/**/*.test.ts",
+            "./src/fabric/components/**/*.test.ts",
           ],
           setupFiles: ["vitest-browser-vue", "./tests/components/vitest.setup.ts"],
           browser: {
