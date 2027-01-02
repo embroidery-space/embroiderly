@@ -163,11 +163,17 @@ allowBuilds:
   vue-demi: false
   workerd: false
 
+permissions:
+  pixi.js:
+    skills: true
+  posthog-js:
+    skills: true
+  storybook-addon-vis:
+    skills: [review-image-snapshot-failures]
+
 supportedArchitectures:
   os:
     - win32
     - linux
   cpu:
     - x64
-minimumReleaseAgeExclude:
-  - "@vite-pwa/vitepress@2.0.8"
