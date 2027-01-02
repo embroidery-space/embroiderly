@@ -7,7 +7,7 @@ There are no `ComponentName.spec.ts` files.
 Composables and utils are the exception.
 They get plain Vitest specs with no story: `*.spec.ts` in `packages/ui/src/composables/`, `*.test.ts` in `packages/ui/src/utils/`.
 
-Kit tests run in Edge and Firefox.
+Kit tests run in Chrome and Firefox.
 There is no WebKit project.
 
 ## Story Files
@@ -63,7 +63,7 @@ Run the whole suite only when a change reaches many components (tokens, shared c
 
 ## Baselines
 
-Baselines live in `packages/ui/__vis__/<firefox|edge>/__baselines__/<Component>/` and are committed.
+Baselines live in `packages/ui/__vis__/<firefox|chrome>/__baselines__/<Component>/` and are committed.
 A story without a baseline fails its test.
 Add `-u` to the same filtered command to write missing and changed baselines, then re-run it without `-u` to confirm they pass.
 
