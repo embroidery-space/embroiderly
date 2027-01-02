@@ -1,0 +1,7 @@
+name: embroidery-space/trusted-owners
+version: 0.0.1
+library: true
+extensionTargets:
+  codeql/actions-all: "*"
+dataExtensions:
+  - models/**/*.yml
