@@ -6,7 +6,6 @@
     "tauri": "tauri",
     "|----- APPLICATION -----|": "",
     "app:dev": "pnpm -F @embroiderly/app dev",
-    "app:prod": "pnpm -F @embroiderly/app prod",
     "app:build": "pnpm -r wasm:build && pnpm -F @embroiderly/app build",
     "|----- DOCUMENTATION ----|": "",
     "docs:dev": "pnpm -F @embroiderly/docs dev",
