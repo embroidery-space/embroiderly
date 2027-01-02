@@ -96,6 +96,7 @@ catalog:
     "eslint-plugin-vue": 10.14.0
     "eslint-plugin-wdio": 9.31.3
     "eslint-plugin-yml": 3.10.1
+    "lint-staged": 17.7.1
     "markdownlint-cli2": 0.25.0
     "oxfmt": 0.85.0
     "oxlint": 1.100.0
