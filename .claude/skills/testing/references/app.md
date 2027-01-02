@@ -2,7 +2,7 @@
 
 ## Files
 
-Tests live next to the source in `<source>.spec.ts`.
+Tests live next to the source in `<source>.test.ts`.
 
 `app/vite.config.ts` splits the tests into two Vitest projects by path:
 
@@ -22,7 +22,7 @@ It sets up what the component needs:
 - `pinia` provides a testing store with stubbed actions.
 
 Wrap the component in `App` from `@embroiderly/ui` when it uses tooltips, menus, or dialogs.
-Follow `app/src/components/canvas/CanvasLayers.spec.ts`.
+Follow `app/src/components/canvas/CanvasLayers.test.ts`.
 
 - Find elements by role and accessible name, as a user or a screen reader would.
   Names match by substring, so pass `exact: true` when one name contains another.
