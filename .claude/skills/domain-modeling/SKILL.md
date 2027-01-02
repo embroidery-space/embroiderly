@@ -7,8 +7,6 @@ description: >
 user-invocable: false
 ---
 
-# Domain Modeling
-
 Actively build and sharpen the project's domain model as you design.
 This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary down the moment it crystallises.
 
