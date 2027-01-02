@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "opusplan",
+  "effortLevel": "medium",
+  "autoCompactEnabled": false,
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint-staged:*)",
+      "Bash(pnpm check-types:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm -F:*)",
+      "Bash(pnpm --filter:*)",
+      "Bash(pnpm -r:*)",
+      "Bash(pnpm --recursive:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo nextest:*)"
+    ],
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/target/**)",
+      "Read(**/dist/**)",
+      "Read(**/pkg/**)",
+      "Read(**/gen/**)",
+      "Read(**/cache/**)",
+      "Read(**/logs/**)",
+      "Read(**/storybook-static/**)",
+      "Read(**/.tmp/**)",
+      "Read(**/.wrangler/**)"
+    ]
+  }
+}
